@@ -60,7 +60,7 @@ class ScoringOutreach(unittest.TestCase):
             self.assertEqual([int(r['total']) for r in scored], sorted([int(r['total']) for r in scored], reverse=True))
             drafts = outreach_stage(run)
             self.assertEqual(check_file(run / '06_drafts.csv'), [])
-            self.assertEqual(collections.Counter(r['draft_status'] for r in drafts), {'DRAFT': 6, 'NO_DRAFT': 2})
+            self.assertEqual(collections.Counter(r['draft_status'] for r in drafts), {'DRAFT': 7, 'NO_DRAFT': 1})
             for r in scored:
                 for k, v in next(x for x in fixture() if x['domain'] == r['domain']).items():
                     self.assertEqual(r[k], v)
@@ -88,9 +88,9 @@ class ScoringOutreach(unittest.TestCase):
         r = score_row(dict(base, persona_status='RESEARCH_HOLD', persona_role='', signal_score='30'))
         self.assertEqual((r['total'], r['tier']), ('80', 'B'))
         self.assertIn('caps at B', r['tier_reason'])
-        self.assertEqual(score_row(dict(base, own_product_tech='safebase'))['tier'], 'C')
-        self.assertIn('EXCLUDED', score_row(dict(base, own_product_tech='drata'))['tier_reason'])
-        self.assertEqual(score_row(dict(base, competitor_tech='vanta'))['total'], score_row(base)['total'])
+        self.assertEqual(score_row(dict(base, own_product_tech='loopster'))['tier'], 'C')
+        self.assertIn('EXCLUDED', score_row(dict(base, own_product_tech='loopster'))['tier_reason'])
+        self.assertEqual(score_row(dict(base, competitor_tech='clay'))['total'], score_row(base)['total'])
 
     def test_invalid_and_unknown_inputs(self):
         base = fixture()[0]
@@ -98,13 +98,13 @@ class ScoringOutreach(unittest.TestCase):
             with self.assertRaises(ValueError):
                 score_row(dict(base, **changes))
         self.assertEqual(score_row(dict(base, industry='', hq_location='', employee_count=''))['fit_score'], '10')
-        for changes in [dict(company_name='Vanta'), dict(domain='gitlab.com'), dict(employee_count='9'), dict(industry='Staffing'), dict(domain='')]:
+        for changes in [dict(company_name='Clay'), dict(domain='salescaptain.com'), dict(employee_count='1'), dict(industry='Staffing'), dict(domain='')]:
             self.assertIn('EXCLUDED', score_row(dict(base, **changes))['tier_reason'])
 
     def test_outreach_gates_and_validation(self):
         base = score_row(fixture()[0])
         self.assertIsNone(draft_row(dict(base, tier='B')))
-        for changes in [dict(persona_status='UNVERIFIED'), dict(observed_fact=''), dict(observed_fact='Maybe a new tool is needed'), dict(observed_fact_url='javascript:alert(1)'), dict(observed_fact_signal='fake'), dict(signal_list=''), dict(email=''), dict(own_product_tech='drata'), dict(observed_fact='I hope this finds you well today'), dict(observed_fact='A ' * 90)]:
+        for changes in [dict(persona_status='UNVERIFIED'), dict(observed_fact=''), dict(observed_fact='Maybe a new tool is needed'), dict(observed_fact_url='javascript:alert(1)'), dict(observed_fact_signal='fake'), dict(signal_list=''), dict(email=''), dict(own_product_tech='loopster'), dict(observed_fact='I hope this finds you well today'), dict(observed_fact='A ' * 90)]:
             self.assertEqual(draft_row(dict(base, **changes))['draft_status'], 'NO_DRAFT')
         r = draft_row(base)
         for changes in [dict(subject='one two three four five six'), dict(body='a ' * 90), dict(body='Could synergy help?'), dict(body='A risk — could it help?'), dict(fact_used='invented'), dict(body='No question.')]:

@@ -13,7 +13,7 @@
       "recipient_effort": "Confirm the workflow details relevant to your team.",
       "cta": "Would an outline be useful?",
       "signal_ids": [
-        "hire_grc"
+        "hire_gtm_engineer"
       ],
       "persona_roles": [
         "PRIMARY"
@@ -44,7 +44,7 @@
       "recipient_effort": "Confirm the workflow details relevant to your team.",
       "cta": "Would an outline be useful?",
       "signal_ids": [
-        "hire_grc"
+        "hire_gtm_engineer"
       ],
       "persona_roles": [
         "PRIMARY"
@@ -79,7 +79,7 @@
       "recipient_effort": "Confirm the workflow details relevant to your team.",
       "cta": "Would an outline be useful?",
       "signal_ids": [
-        "hire_grc"
+        "hire_gtm_engineer"
       ],
       "persona_roles": [
         "PRIMARY"

@@ -4,7 +4,7 @@ Source: sixteen screenshots supplied by the user on 2026-11-25 of Eric Nowoslaws
 
 ## Choose from inputs, not from a favorite template
 
-Build a brief before writing: sender/company, actual offer and terms, target company and buyer role, desired job outcome, verified recipient fact, available comparable proof, actual assets, sequence position, previous touches, CTA preference and constraints. Identify what is missing. Keep an internal source and date for each claim, outside the email. Use the relevant company's context, not Drata context for an unrelated sender. The seven-day/pay-per-qualified-positive-reply offer belongs only to the sender/campaign that approved it.
+Build a brief before writing: sender/company, actual offer and terms, target company and buyer role, desired job outcome, verified recipient fact, available comparable proof, actual assets, sequence position, previous touches, CTA preference and constraints. Identify what is missing. Keep an internal source and date for each claim, outside the email. Use the relevant company's context, not another company's context for an unrelated sender. The seven-day/pay-per-qualified-positive-reply offer belongs only to the sender/campaign that approved it.
 
 Select one main mechanism and at most one supporting mechanism. A plain clear offer is better than a manufactured benchmark or irrelevant famous customer. Select the least demanding pattern supported by the evidence:
 

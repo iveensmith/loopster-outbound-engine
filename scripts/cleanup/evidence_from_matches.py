@@ -1,9 +1,9 @@
-"""Build cleanup evidence from Drata pages that were checked against this run's own candidates.
+"""Build cleanup evidence from the company's own customer and partner pages that were checked against this run's own candidates.
 
   evidence_from_matches.py names runs/ID                    -> JSON list of {company_name, domain} to paste into a page query
   evidence_from_matches.py build runs/ID matches.json OUT   -> OUT.csv (domain,reason,source_ref) + EVIDENCE GAP lines in run.log.md
 
-matches.json: [{"source": url, "reason": "existing_customer|drata_partner|competitor",
+matches.json: [{"source": url, "reason": "existing_customer|partner|competitor",
                 "names": ["names found on that page"], "read": true, "complete": true}]
   read=false      the page could not be read          -> logged as an EVIDENCE GAP
   complete=false  the page lists only a subset        -> logged as an EVIDENCE GAP (a miss proves nothing)"""

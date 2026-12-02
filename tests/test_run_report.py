@@ -10,8 +10,8 @@ class Report(unittest.TestCase):
     def test_flags_and_sections(self):
         d = pathlib.Path(tempfile.mkdtemp())
         write(d, "03_signals.csv", [
-            {"company_name": "A", "signal_score": "12", "signals_checked": "hire_grc;trust_gap", "signal_list": "hire_grc|2026-11-10|https://a|ats", "observed_fact": "x", "own_product_tech": "", "competitor_tech": "vanta", "evidence_notes": "dropped funding: stale"},
-            {"company_name": "B", "signal_score": "0", "signals_checked": "hire_grc", "signal_list": "", "observed_fact": "", "own_product_tech": "safebase", "competitor_tech": "", "evidence_notes": ""}])
+            {"company_name": "A", "signal_score": "12", "signals_checked": "hire_gtm_engineer;sender_stack", "signal_list": "hire_gtm_engineer|2026-11-10|https://a|ats", "observed_fact": "x", "own_product_tech": "", "competitor_tech": "vanta", "evidence_notes": "dropped funding: stale"},
+            {"company_name": "B", "signal_score": "0", "signals_checked": "hire_gtm_engineer", "signal_list": "", "observed_fact": "", "own_product_tech": "safebase", "competitor_tech": "", "evidence_notes": ""}])
         write(d, "04_personas.csv", [
             {"canonical_domain": "a.com", "persona_status": "RESEARCH_HOLD", "persona_role": "", "person_name": "", "title": "", "person_linkedin_url": "", "email": "", "email_source": "", "email_status": "NOT_FOUND", "verification_notes": "tried clay", "signal_score": "12"}])
         (d / "run.log.md").write_text("- Credits: Firecrawl 40\n")

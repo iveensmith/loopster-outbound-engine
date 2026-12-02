@@ -71,37 +71,24 @@ def normalize(ats, payload):
     return out
 
 # ---- classification rules (deterministic; the agent reviews the quoted evidence) ----
-ENGINEERING = re.compile(r"\b(engineer\w*|developer|software|sre|devops|detection|appsec|application security|product security|offensive|red team|penetration|researcher|architect|intern)\b", re.I)
-GRC_STRICT = re.compile(r"\b(grc|compliance|governance|third[- ]party risk|vendor risk|information security risk|cyber(?:security)? risk|it risk|technology risk|security assurance|ciso|chief information security officer|head of (?:information |it |cyber)?security|director,? (?:of )?(?:information |it |cyber)?security|vp,? (?:of )?(?:information |it |cyber)?security|security (?:program|compliance) (?:manager|lead|analyst))\b", re.I)
-NOT_GRC = re.compile(r"\b(gtm|go[- ]to[- ]market|sales|revenue|marketing|partner(?:ship)?s?|customer success|people|hr|aml|bsa|kyc|sanctions|fraud|anti[- ]money|financial crimes?|trade compliance|credit risk|market risk|trust (?:and|&) safety)\b", re.I)
-SALES_TECH = re.compile(r"\b(sales engineer|solutions? (?:engineer|consultant|architect)|revenue operations|rfp)\b", re.I)
-QUESTIONNAIRE = re.compile(r"\b(security questionnaires?|due diligence questionnaires?|ddq|rfps?|rfis?|vendor security (?:review|assessment)s?)\b", re.I)
-ENTERPRISE_SALES = re.compile(r"\b(enterprise|strategic|named accounts?|large accounts?|major accounts?)\b.*\b(account executive|sales|sales engineer)\b|\b(account executive|sales)\b.*\b(enterprise|strategic)\b", re.I)
-NOT_SALES_ROLE = re.compile(r"\b(operations|program manager|enablement|marketing|recruit\w*|finance|legal|support|success)\b", re.I)
-COMPETITOR_PATTERNS = {"archer": r"\bArcher\b"}
-FRAMEWORKS = re.compile(r"\b(soc ?2(?: type (?:1|2|i|ii))?|iso ?27001|iso ?42001|iso ?27701|fedramp|hipaa|hitrust|pci[- ]dss|pci|cmmc|nist (?:800-53|csf|ai rmf)|dora)\b", re.I)
-BURST_DAYS, FRAMEWORK_DAYS, BURST_MIN = 45, 60, 2
+BUILDER = re.compile(r"\b(?:gtm|go[- ]to[- ]market|growth|revenue|sales|marketing)\s+(?:engineer\w*|operations|ops|automation)\b|\bclay\s+(?:expert|engineer|specialist|builder|operator)\b|\brevops\b|\blead\s+(?:research\w*|generation\s+(?:specialist|analyst))\b|\boutbound\s+(?:specialist|manager|lead|strategist|operator)\b|\b(?:growth|gtm)\s+(?:operator|hacker)\b", re.I)
+GTM_ANY = re.compile(BUILDER.pattern + r"|\b(?:sdr|bdr|sales development|business development representative|demand generation|head of (?:growth|outbound|demand)|growth (?:marketer|manager|lead))\b", re.I)
+INTERN = re.compile(r"\b(intern|internship|student|apprentice)\b", re.I)
+SENDER_TOOLS = re.compile(r"\b(heyreach|instantly(?:\.ai)?|smartlead(?:\.ai)?)\b", re.I)
+BUILD_TOOLS = re.compile(r"\b(claude code|cursor|model context protocol|mcp server|n8n)\b|(?-i:\bMCP\b)", re.I)
+COMPETITOR_PATTERNS = {"clay": r"(?-i:\bClay\b)", "cargo": r"(?-i:\bCargo\.so\b)", "apollo": r"(?-i:\bApollo\.io\b)"}
+BURST_DAYS, BURST_MIN = 45, 2
 
 def _competitor_regex():
     names = sorted(tech_lists()["competitor"])
     parts = [COMPETITOR_PATTERNS.get(n, r"\b" + re.escape(n).replace("\\-", "[- ]?") + r"\b") for n in names]
     return re.compile("|".join(parts), re.I), names
 
-def is_grc_title(title):
-    if NOT_GRC.search(title): return False
-    if ENGINEERING.search(title) and not re.search(r"\b(grc|compliance)\b", title, re.I): return False
-    return bool(GRC_STRICT.search(title))
+def is_builder_title(title):
+    return bool(BUILDER.search(title)) and not INTERN.search(title)
 
-AML_TEXT = re.compile(r"\b(aml|bsa|ofac|sanctions|kyc|fraud|anti[- ]money|financial crimes?|suspicious activity)\b", re.I)
-GRC_TEXT = re.compile(r"\b(soc ?2|iso ?27001|grc|information security|vendor risk|third[- ]party risk|security compliance|hipaa|pci)\b", re.I)
-
-def is_regulator_facing_role(title, text):
-    """'Regulatory compliance' roles are about banking/health regulators unless the text shows security GRC work."""
-    return bool(re.search(r"\bregulatory\b", title, re.I)) and not GRC_TEXT.search(text)
-
-def is_financial_crimes_role(text):
-    """A 'compliance' posting that is really AML/BSA/fraud work, not security GRC (Drata's buyers)."""
-    return len(AML_TEXT.findall(text)) >= 3 and len(GRC_TEXT.findall(text)) == 0
+def is_gtm_title(title):
+    return bool(GTM_ANY.search(title)) and not INTERN.search(title)
 
 def snippet(text, pat, width=90):
     m = pat.search(text)
@@ -111,33 +98,27 @@ def snippet(text, pat, width=90):
 
 def candidates(postings, as_of):
     table, comp_re, _ = signal_table(), *_competitor_regex()
-    cands, grc_posts = {}, []
+    cands, gtm_posts = {}, []
     for p in postings:
         try: age = (as_of - datetime.date.fromisoformat(p["posted"])).days
         except ValueError: continue
-        hits = []
-        if is_grc_title(p["title"]) and not is_financial_crimes_role(p["text"]) and not is_regulator_facing_role(p["title"], p["text"]):
-            hits.append(("hire_grc", p["title"])); grc_posts.append((age, p))
-        m = comp_re.search(p["title"] + " " + p["text"])
-        if m: hits.append(("tool_in_job", snippet(p["title"] + " " + p["text"], comp_re)))
-        if SALES_TECH.search(p["title"]) and QUESTIONNAIRE.search(p["text"]): hits.append(("questionnaire_pain", snippet(p["text"], QUESTIONNAIRE)))
-        if ENTERPRISE_SALES.search(p["title"]) and not NOT_SALES_ROLE.search(p["title"]): hits.append(("upmarket", p["title"]))
+        hits, full = [], p["title"] + " " + p["text"]
+        if is_builder_title(p["title"]): hits.append(("hire_gtm_engineer", p["title"]))
+        if is_gtm_title(p["title"]): gtm_posts.append((age, p))
+        if comp_re.search(full): hits.append(("tool_in_job", snippet(full, comp_re)))
+        if is_gtm_title(p["title"]) and SENDER_TOOLS.search(full): hits.append(("sender_stack", snippet(full, SENDER_TOOLS)))
+        if is_gtm_title(p["title"]) and BUILD_TOOLS.search(full): hits.append(("mcp_builder", snippet(full, BUILD_TOOLS)))
         for sid, ev in hits:
             if 0 <= age <= table[sid]["window"]:
                 c = cands.get(sid)
                 if c is None or p["posted"] > c["date"]:
                     cands[sid] = {"id": sid, "date": p["posted"], "url": p["url"], "date_source": "ats", "title": p["title"], "evidence": ev}
-    # hiring_burst: two or more distinct qualifying GRC/security/compliance roles in the last BURST_DAYS days
-    recent = sorted([(a, p) for a, p in grc_posts if 0 <= a <= BURST_DAYS], key=lambda x: x[0])
+    # hiring_burst: two or more distinct GTM, SDR, outbound or RevOps roles in the last BURST_DAYS days
+    recent = sorted([(a, p) for a, p in gtm_posts if 0 <= a <= BURST_DAYS], key=lambda x: x[0])
     titles = list(dict.fromkeys(p["title"] for _, p in recent))
     if len(titles) >= BURST_MIN:
         a, p = recent[0]
         cands["hiring_burst"] = {"id": "hiring_burst", "date": p["posted"], "url": p["url"], "date_source": "ats", "title": p["title"], "evidence": f"{len(titles)} roles in {BURST_DAYS} days: " + "; ".join(titles[:5])}
-    # framework_in_progress: a qualifying role whose text names a compliance framework
-    fw = [(a, p) for a, p in grc_posts if 0 <= a <= FRAMEWORK_DAYS and FRAMEWORKS.search(p["text"])]
-    if fw:
-        a, p = min(fw, key=lambda x: x[0])
-        cands["framework_in_progress"] = {"id": "framework_in_progress", "date": p["posted"], "url": p["url"], "date_source": "ats", "title": p["title"], "evidence": snippet(p["text"], FRAMEWORKS)}
     return list(cands.values())
 
 CAREER_PATHS = ["/careers", "/jobs", "/company/careers", "/about/careers", "/join-us", "/careers/"]
@@ -146,7 +127,7 @@ CAREER_LINK = re.compile(r"career|jobs?\b|join|hiring|work-with-us", re.I)
 def discover_boards(domain, get=None):
     """Find ATS board links on the company's own site (careers pages and homepage links). Returns detect()-style dicts."""
     if get is None:
-        from trust import fetch as get
+        from web import fetch as get
     pages, found = [], []
     for path in CAREER_PATHS:
         st, final, html = get(f"https://{domain}{path}")
@@ -201,7 +182,7 @@ def scan(domain, as_of, name=None, slug=None, ats=None):
         return {"found": False, "domain": domain, "unsupported_systems": unsupported, "note": note + "; hiring ids stay unchecked unless you read the postings another way"}
     return {"found": True, "domain": domain, "ats": a, "slug": s, "postings": len(posts), "undated": sum(not p["posted"] for p in posts),
             "signal_list": ";".join(f"{c['id']}|{c['date']}|{c['url']}|ats" for c in candidates(posts, as_of)),
-            "candidates": candidates(posts, as_of), "checked": ["hire_grc", "tool_in_job", "questionnaire_pain", "upmarket", "hiring_burst", "framework_in_progress"]}
+            "candidates": candidates(posts, as_of), "checked": ["hire_gtm_engineer", "tool_in_job", "hiring_burst", "mcp_builder", "sender_stack"]}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)

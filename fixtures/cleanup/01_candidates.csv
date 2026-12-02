@@ -6,8 +6,8 @@ Mock Customer,customer.example,,Software,US,150,fixture,synthetic-Mock-Customer
 Mock Parked,parked.example,,Software,US,150,fixture,synthetic-Mock-Parked
 Mock Large,large.example,,Software,US,5001,fixture,synthetic-Mock-Large
 Mock Partner,partner.example,,Software,US,150,fixture,synthetic-Mock-Partner
-Mock Agency,agency.example,,Advertising Agency,US,120,fixture,synthetic-Mock-Agency
-Mock Boundary,boundary.example,,Software,US,10-30,fixture,synthetic-Mock-Boundary
+Mock Agency,agency.example,,Staffing and Recruiting,US,120,fixture,synthetic-Mock-Agency
+Mock Boundary,boundary.example,,Software,US,1-30,fixture,synthetic-Mock-Boundary
 Mock No Website,,,Software,US,150,fixture,synthetic-Mock-No-Website
 Mock Firm 1,firm-1.example,,Software,US,150,fixture,synthetic-Mock-Firm-1
 Mock Firm 2,firm-2.example,,Software,US,150,fixture,synthetic-Mock-Firm-2

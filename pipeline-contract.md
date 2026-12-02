@@ -22,7 +22,7 @@ Lists are semicolon-separated. Dates are ISO `YYYY-MM-DD`. Empty means unknown, 
 | tech_stack | `slug;slug` of all technologies detected |
 | must_have_tech_hits | integer: count of technologies from the Positive list in `brain/context/signals.md` |
 | competitor_tech | `slug;slug` from the Competitor tech list |
-| own_product_tech | `slug;slug` of Drata's own products detected (SafeBase, Drata). Non-empty means an existing customer: cleanup and scoring should exclude the account |
+| own_product_tech | `slug;slug` of the company's own products detected (Loopster). Non-empty means an existing customer: cleanup and scoring should exclude the account |
 | signal_list | `signal_id|YYYY-MM-DD|url|date_source;...` using the ids in the signals table; date_source is ats, page, press or observed (aggregator dates are rejected) |
 | signals_checked | `id;id` of every signal id the agent actually checked, hits or not; unchecked ids are reported so scores are never silently understated |
 | signal_score | integer 0-30, computed by `scripts/signals/score_signals.py`, never by hand |

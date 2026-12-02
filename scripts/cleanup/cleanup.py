@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 COLUMNS = ("company_name", "domain", "linkedin_url", "industry", "hq_location",
            "employee_count", "source", "source_ref")
 EVIDENCE_REASONS = {
-    "competitor", "existing_customer", "drata_partner", "parked_domain",
+    "competitor", "existing_customer", "partner", "parked_domain",
     "agency_or_staffing", "b2c_without_security_reviews", "franchise_location",
     "subsidiary_of_excluded_parent", "needs_check",
 }
@@ -51,6 +51,12 @@ def icp_rules(path):
                     names[name_key(alias)] = reason
     low, high = (int(value.replace(",", "")) for value in size.groups())
     return low, high, names
+
+
+def excluded_words(path):
+    """Industry words that drop a company, from the '- Excluded industry words:' line of icp.md (none if the line is absent)."""
+    line = re.search(r"^- Excluded industry words: (.+?)\.(?: \[|$)", path.read_text(encoding="utf-8"), re.M)
+    return [name_key(w) for w in line[1].split(",") if name_key(w)] if line else []
 
 
 def read_csv(path, fields):
@@ -98,7 +104,7 @@ def size_check(value, low, high):
     return "", start < low or end > high
 
 
-def classify(row, domain, low, high, names, evidence, named_domains):
+def classify(row, domain, low, high, names, evidence, named_domains, excluded=()):
     if not row["domain"].strip():
         return "missing_website", False
     for reason, source in sorted(evidence.get(domain, ())):
@@ -110,11 +116,8 @@ def classify(row, domain, low, high, names, evidence, named_domains):
     if domain in named_domains:
         return named_domains[domain], False
     industry = name_key(row["industry"])
-    if industry in {
-        "agency", "advertising agency", "marketing agency", "digital agency",
-        "staffing agency", "staffing and recruiting", "staffing recruiting",
-    }:
-        return f"agency_or_staffing: {row['industry']}", False
+    if any(re.search(rf"\b{re.escape(word)}\b", industry) for word in excluded):
+        return f"excluded_industry: {row['industry']}", False
     reason, ambiguous_size = size_check(row["employee_count"], low, high)
     needs_check = (ambiguous_size or not domain or not row["company_name"].strip()
                    or not row["industry"].strip() or not row["hq_location"].strip()
@@ -124,6 +127,7 @@ def classify(row, domain, low, high, names, evidence, named_domains):
 
 def cleanup(run_dir, icp_path, evidence_paths):
     low, high, names = icp_rules(icp_path)
+    excluded = excluded_words(icp_path)
     evidence = evidence_from(evidence_paths)
     rows = list(read_csv(run_dir / "01_candidates.csv", COLUMNS))
     domains = [canonical_domain(row["domain"]) for row in rows]
@@ -136,7 +140,7 @@ def cleanup(run_dir, icp_path, evidence_paths):
     groups = {}
     clean = {}
     for index, (row, domain) in enumerate(zip(rows, domains)):
-        reason, needs_check = classify(row, domain, low, high, names, evidence, named_domains)
+        reason, needs_check = classify(row, domain, low, high, names, evidence, named_domains, excluded)
         if reason:
             dropped[index] = reason
             continue

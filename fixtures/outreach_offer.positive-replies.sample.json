@@ -1,10 +1,10 @@
 {
   "approved": true,
-  "source_ref": "User-confirmed offer wording, 2026-11-25. Synthetic target for drafting tests only; not a Drata offer. Rate and campaign-specific qualification must be agreed before live use.",
+  "source_ref": "User-confirmed offer wording, 2026-11-25. Synthetic target for drafting tests only; not a Loopster offer. Rate and campaign-specific qualification must be agreed before live use.",
   "offer": "We can run a seven-day test with no upfront fee.",
   "seller_work": "You only pay when someone matching your agreed ICP replies with interest.",
   "recipient_effort": "We agree qualification beforehand. No qualified positive replies, no charge.",
   "cta": "Would you be open to trying it?",
-  "signal_ids": ["hire_grc"],
+  "signal_ids": ["hire_gtm_engineer"],
   "persona_roles": ["PRIMARY"]
 }

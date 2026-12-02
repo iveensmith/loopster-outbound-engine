@@ -5,90 +5,84 @@ import ats
 TODAY = datetime.date(2026, 11, 25)
 
 GH = {"jobs": [
-    {"title": "Third Party Risk Manager", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/1", "first_published": "2026-11-06T10:00:00-05:00",
-     "updated_at": "2026-11-24T10:00:00-05:00", "departments": [{"name": "Risk"}], "content": "&lt;p&gt;Own our TPRM program. We use &lt;b&gt;Vanta&lt;/b&gt; today.&lt;/p&gt;"},
-    {"title": "Product Security Engineer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/2", "first_published": "2026-11-10T10:00:00-05:00", "content": "&lt;p&gt;Appsec.&lt;/p&gt;"},
-    {"title": "Staff Strategic Operations Program Manager - GTM", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/3", "first_published": "2026-11-05T10:00:00-05:00", "content": ""},
-    {"title": "Solutions Engineer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/4", "first_published": "2026-11-01T10:00:00-05:00",
-     "content": "&lt;p&gt;You will answer security questionnaires and RFPs for prospects.&lt;/p&gt;"},
-    {"title": "BSA/AML Compliance Officer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/5", "first_published": "2026-11-10T10:00:00-05:00", "content": ""},
-    {"title": "Head of Compliance", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/6", "first_published": "2026-06-01T10:00:00-05:00", "content": ""},  # outside 60d window
+    {"title": "GTM Engineer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/1", "first_published": "2026-11-06T10:00:00-05:00",
+     "updated_at": "2026-11-24T10:00:00-05:00", "departments": [{"name": "Growth"}], "content": "&lt;p&gt;Build workflows in &lt;b&gt;Clay&lt;/b&gt; and Claude Code. We send with Instantly.&lt;/p&gt;"},
+    {"title": "Sales Development Representative", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/2", "first_published": "2026-11-10T10:00:00-05:00", "content": "&lt;p&gt;Outbound.&lt;/p&gt;"},
+    {"title": "Software Engineer", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/3", "first_published": "2026-11-05T10:00:00-05:00", "content": "&lt;p&gt;Backend.&lt;/p&gt;"},
+    {"title": "GTM Intern", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/5", "first_published": "2026-11-10T10:00:00-05:00", "content": ""},
+    {"title": "Revenue Operations Manager", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/6", "first_published": "2026-06-01T10:00:00-05:00", "content": ""},  # outside the 60 day window
 ]}
 ASHBY = {"jobs": [
-    {"title": "Account Executive, Enterprise", "jobUrl": "https://jobs.ashbyhq.com/acme/9", "publishedAt": "2026-10-06T08:00:00.000+00:00", "department": "GTM", "descriptionPlain": "Sell.", "isListed": True},
-    {"title": "Unlisted GRC Lead", "jobUrl": "https://jobs.ashbyhq.com/acme/10", "publishedAt": "2026-11-10T08:00:00.000+00:00", "descriptionPlain": "", "isListed": False},
+    {"title": "Growth Engineer", "jobUrl": "https://jobs.ashbyhq.com/acme/9", "publishedAt": "2026-10-06T08:00:00.000+00:00", "department": "Growth", "descriptionPlain": "Build.", "isListed": True},
+    {"title": "Unlisted GTM Engineer", "jobUrl": "https://jobs.ashbyhq.com/acme/10", "publishedAt": "2026-11-10T08:00:00.000+00:00", "descriptionPlain": "", "isListed": False},
 ]}
-GEM = [{"title": "Senior Strategic Sales Engineer - West", "absolute_url": "https://jobs.gem.com/acme/7", "first_published_at": "2026-11-16T18:00:00.000Z", "updated_at": "2026-11-20T00:00:00.000Z",
-        "departments": [{"name": "Sales"}], "content_plain": "Sell to strategic accounts."}]
+GEM = [{"title": "Outbound Specialist", "absolute_url": "https://jobs.gem.com/acme/7", "first_published_at": "2026-11-16T18:00:00.000Z", "updated_at": "2026-11-20T00:00:00.000Z",
+        "departments": [{"name": "Sales"}], "content_plain": "Run outbound."}]
 
 class Normalize(unittest.TestCase):
     def test_greenhouse_uses_first_published_not_updated_at(self):
         p = ats.normalize("greenhouse", GH)[0]
         self.assertEqual(p["posted"], "2026-11-06")
-        self.assertIn("Own our TPRM program. We use Vanta today.", p["text"])  # escaped html decoded and stripped
+        self.assertIn("Build workflows in Clay and Claude Code. We send with Instantly.", p["text"])  # escaped html decoded and stripped
     def test_ashby_skips_unlisted_and_gem_dates(self):
-        a = ats.normalize("ashby", ASHBY); self.assertEqual([x["title"] for x in a], ["Account Executive, Enterprise"])
+        a = ats.normalize("ashby", ASHBY); self.assertEqual([x["title"] for x in a], ["Growth Engineer"])
         self.assertEqual(ats.normalize("gem", GEM)[0]["posted"], "2026-11-16")
 
 class Classify(unittest.TestCase):
     def test_title_rules(self):
-        for t in ["Third Party Risk Manager", "Head of Information Security", "Security Compliance Engineer", "GRC Analyst", "Director of Compliance"]:
-            self.assertTrue(ats.is_grc_title(t), t)
-        for t in ["Product Security Engineer", "BSA/AML Compliance Officer", "Senior Credit Risk Analyst", "Detection and Response Engineer", "Trust & Safety Lead", "Software Engineer"]:
-            self.assertFalse(ats.is_grc_title(t), t)
+        for t in ["GTM Engineer", "Growth Engineer", "Clay Expert", "Revenue Operations Manager", "Outbound Specialist", "Lead Researcher", "Head of GTM Engineering"]:
+            self.assertTrue(ats.is_builder_title(t), t)
+        for t in ["Software Engineer", "Account Executive", "GTM Intern", "Customer Success Manager", "Staff Accountant"]:
+            self.assertFalse(ats.is_builder_title(t), t)
+        for t in ["SDR", "Sales Development Representative", "Head of Growth", "Demand Generation Manager"]:
+            self.assertTrue(ats.is_gtm_title(t), t)
+        self.assertFalse(ats.is_gtm_title("Growth Intern"))
     def test_candidates_from_greenhouse(self):
         c = {x["id"]: x for x in ats.candidates(ats.normalize("greenhouse", GH), TODAY)}
-        self.assertEqual(c["hire_grc"]["title"], "Third Party Risk Manager")
-        self.assertEqual(c["hire_grc"]["date"], "2026-11-06")
-        self.assertIn("Vanta", c["tool_in_job"]["evidence"])
-        self.assertEqual(c["questionnaire_pain"]["title"], "Solutions Engineer")
-        self.assertNotIn("upmarket", c)  # the ops program manager in GTM is not enterprise selling
+        self.assertEqual(c["hire_gtm_engineer"]["title"], "GTM Engineer")
+        self.assertEqual(c["hire_gtm_engineer"]["date"], "2026-11-06")
+        self.assertIn("Clay", c["tool_in_job"]["evidence"])
+        self.assertIn("Instantly", c["sender_stack"]["evidence"])
+        self.assertIn("Claude Code", c["mcp_builder"]["evidence"])
+        self.assertIn("hiring_burst", c)   # GTM Engineer and the SDR are two distinct roles inside 45 days
     def test_window_and_noise_excluded(self):
         titles = [x["title"] for x in ats.candidates(ats.normalize("greenhouse", GH), TODAY)]
-        self.assertNotIn("Head of Compliance", titles)       # 177 days, window is 60
-        self.assertNotIn("Product Security Engineer", titles)
-        self.assertNotIn("BSA/AML Compliance Officer", titles)
-    def test_upmarket_ashby_and_gem(self):
-        self.assertEqual(ats.candidates(ats.normalize("ashby", ASHBY), TODAY)[0]["id"], "upmarket")
-        self.assertEqual(ats.candidates(ats.normalize("gem", GEM), TODAY)[0]["title"], "Senior Strategic Sales Engineer - West")
+        self.assertNotIn("Revenue Operations Manager", titles)  # 177 days, window is 60
+        self.assertNotIn("Software Engineer", titles)
+        self.assertNotIn("GTM Intern", titles)
+    def test_ashby_skips_unlisted_and_gem_outbound(self):
+        self.assertEqual(ats.candidates(ats.normalize("ashby", ASHBY), datetime.date(2026, 11, 1))[0]["id"], "hire_gtm_engineer")
+        self.assertEqual(ats.candidates(ats.normalize("gem", GEM), TODAY)[0]["title"], "Outbound Specialist")
+    def test_competitor_names_need_the_right_form(self):
+        def ids(text): return [c["id"] for c in ats.candidates([{"title": "GTM Engineer", "url": "u", "posted": "2026-11-18", "department": "", "text": text}], TODAY)]
+        self.assertIn("tool_in_job", ids("You will build in Clay."))
+        self.assertNotIn("tool_in_job", ids("We shape clay pots on weekends."))          # lowercase word, not the tool
+        self.assertNotIn("tool_in_job", ids("We ship cargo across the Atlantic."))        # Cargo only counts as cargo.so
 
-LEVER = [{"text": "VP Enterprise Sales", "hostedUrl": "https://jobs.lever.co/acme/1", "createdAt": 1788905281510,
-          "categories": {"department": "Sales"}, "descriptionPlain": "Lead enterprise sales.", "additionalPlain": ""}]
-AML = {"jobs": [{"title": "Compliance Analyst", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/8", "first_published": "2026-11-17T10:00:00-05:00",
-                 "content": "&lt;p&gt;Review AML alerts, BSA and OFAC cases, KYC and fraud escalations.&lt;/p&gt;"},
-                {"title": "Compliance Analyst", "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/9", "first_published": "2026-11-17T10:00:00-05:00",
-                 "content": "&lt;p&gt;Run SOC 2 and ISO 27001 audits; manage vendor risk.&lt;/p&gt;"}]}
-
+LEVER = [{"text": "Revenue Operations Manager", "hostedUrl": "https://jobs.lever.co/acme/1", "createdAt": 1788905281510,
+          "categories": {"department": "Sales"}, "descriptionPlain": "Run revenue operations.", "additionalPlain": ""}]
 class LeverAndGuessing(unittest.TestCase):
     def test_lever_dates_come_from_createdAt_ms(self):
         p = ats.normalize("lever", LEVER)[0]
-        self.assertEqual((p["title"], p["posted"], p["department"]), ("VP Enterprise Sales", "2026-09-08", "Sales"))
-        self.assertEqual(ats.candidates(ats.normalize("lever", LEVER), datetime.date(2026, 11, 25))[0]["id"], "upmarket")
-    def test_aml_compliance_role_is_not_grc_but_soc2_role_is(self):
-        c = ats.candidates(ats.normalize("greenhouse", AML), TODAY)
-        self.assertEqual([x["url"][-1] for x in c if x["id"] == "hire_grc"], ["9"])
-    def test_regulatory_compliance_needs_security_grc_text(self):
-        def post(text): return [{"title": "Head of Regulatory Compliance - Brazil", "url": "u", "posted": "2026-11-18", "department": "", "text": text}]
-        self.assertEqual([c["id"] for c in ats.candidates(post("Liaise with the central bank and licensing authorities."), TODAY)], [])
-        self.assertEqual([c["id"] for c in ats.candidates(post("Own our SOC 2 and ISO 27001 programs."), TODAY)], ["hire_grc", "framework_in_progress"])
+        self.assertEqual((p["title"], p["posted"], p["department"]), ("Revenue Operations Manager", "2026-09-08", "Sales"))
+        self.assertEqual(ats.candidates(ats.normalize("lever", LEVER), datetime.date(2026, 10, 20))[0]["id"], "hire_gtm_engineer")
     def test_slug_guesses_include_hyphenated_name(self):
         tried = []
         def fake_fetch(a, s, timeout=20):
             tried.append((a, s))
-            if (a, s) == ("ashby", "allica-bank"): return {"jobs": [{"title": "Head of Compliance", "jobUrl": "u", "publishedAt": "2026-11-10T00:00:00Z", "descriptionPlain": "x", "isListed": True}]}
+            if (a, s) == ("ashby", "acme-growth"): return {"jobs": [{"title": "GTM Engineer", "jobUrl": "u", "publishedAt": "2026-11-10T00:00:00Z", "descriptionPlain": "x", "isListed": True}]}
             raise OSError("no")
         real, ats.fetch = ats.fetch, fake_fetch
         try:
-            a, s_, posts = ats.find_board("allica.bank", name="Allica Bank")
+            a, s_, posts = ats.find_board("acme-growth.io", name="Acme Growth")
         finally:
             ats.fetch = real
-        self.assertEqual((a, s_, len(posts)), ("ashby", "allica-bank", 1))
+        self.assertEqual((a, s_, len(posts)), ("ashby", "acme-growth", 1))
 
 class SiteDiscovery(unittest.TestCase):
-    def test_gtm_and_sales_governance_is_not_a_grc_hire(self):
-        for t in ["Manager, GTM Governance", "Sales Compliance Analyst", "Revenue Governance Lead", "Partnerships Governance Manager"]:
-            self.assertFalse(ats.is_grc_title(t), t)
-        self.assertTrue(ats.is_grc_title("Senior Compliance Program Manager, GRC"))
+    def test_non_gtm_titles_are_not_builder_roles(self):
+        for t in ["Manager, Legal Governance", "Sales Compliance Analyst", "Partnerships Lead", "Finance Operations Lead"]:
+            self.assertFalse(ats.is_builder_title(t), t)
     def test_board_found_from_careers_page_links_when_guessing_fails(self):
         pages = {"https://acme.com/careers": '<a href="https://boards.greenhouse.io/embed/job_board?for=acmeinc">Open roles</a>' + "x" * 50}
         get = lambda url: (200, url, pages[url]) if url in pages else (404, url, "")
@@ -107,7 +101,7 @@ class SiteDiscovery(unittest.TestCase):
         calls = []
         def fake_fetch(a, s_, timeout=20):
             calls.append((a, s_))
-            if (a, s_) == ("greenhouse", "acmeinc"): return {"jobs": [{"title": "Head of GRC", "absolute_url": "u", "first_published": "2026-11-10T00:00:00Z", "content": ""}]}
+            if (a, s_) == ("greenhouse", "acmeinc"): return {"jobs": [{"title": "GTM Engineer", "absolute_url": "u", "first_published": "2026-11-10T00:00:00Z", "content": ""}]}
             raise OSError("no")
         pages = {"https://acme.com/careers": 'https://boards.greenhouse.io/acmeinc'}
         get = lambda url: (200, url, pages[url]) if url in pages else (404, url, "")

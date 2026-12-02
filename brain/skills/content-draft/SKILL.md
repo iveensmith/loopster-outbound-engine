@@ -1,6 +1,6 @@
 ---
 name: content-draft
-description: Draft a post, email or blog outline in Drata voice from an insight in knowledge/. Use for non-outbound content.
+description: Draft a post, email or blog outline in the company voice (brain/context/voice.md) from an insight in knowledge/. Use for non-outbound content.
 ---
 # content-draft
 **Reads:** context/voice.md, context/positioning.md, knowledge/insights/

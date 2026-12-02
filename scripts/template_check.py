@@ -8,7 +8,7 @@ agents (edit the prompts) and code (re-point the rules). --strict exits 1 while 
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 brand = json.loads((ROOT / "brain/company.json").read_text(encoding="utf-8"))["brand"]
-TERMS = [brand, "SafeBase", "Vanta", "Secureframe", "SOC 2", "GRC", "ISO 27001", "trust center"]
+TERMS = [brand] + [t for t in json.loads((ROOT / "brain/company.json").read_text(encoding="utf-8")).get("market_terms", [])]
 RX = re.compile("|".join(re.escape(t) for t in TERMS), re.I)
 SKIP = {"tests", "fixtures", "runs", "private", ".git", "docs", "__pycache__"}
 groups = {"brain (rebuild with the brainstarter skill)": [], "agents (edit the prompts in .claude/)": [], "code (re-point the rules in scripts/)": [], "root docs": []}
@@ -25,7 +25,7 @@ for g, items in groups.items():
     print(f"\n{g}: {len(items)} files")
     for n, rel in sorted(items, reverse=True)[:25]: print(f"  {n:4d}  {rel}")
     if len(items) > 25: print(f"  ... and {len(items) - 25} more")
-for p in ROOT.rglob("*.md"):
+for p in (q for q in ROOT.rglob("*.md") if q.is_file()):
     if set(p.relative_to(ROOT).parts) & SKIP or p.name == "TEMPLATE.md": continue
     total_brand += len(re.findall(re.escape(brand), p.read_text(encoding="utf-8", errors="ignore"), re.I))
 print(f"\nbrand '{brand}' appears {total_brand} times in markdown outside tests, fixtures and docs")

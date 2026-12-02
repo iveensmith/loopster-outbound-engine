@@ -176,9 +176,9 @@ def notes_for(item, contact, row):
     bits = [f"pattern {item.get('pattern_id')}", f"angle: {(item.get('angle') or {}).get('pillar')}: {(item.get('angle') or {}).get('why_it_matters')}",
             f"hook signal {item.get('hook_signal')}", 'context: ' + ', '.join(item.get('context_used') or [])]
     bits.append('capability source: ' + ((item.get('offer') or {}).get('source_ref') or ''))
-    if (item.get('offer') or {}).get('status') == 'proposed': bits.append('PROPOSED OFFER, not yet approved by a human: confirm Drata can deliver it (' + (item['offer'].get('seller_work') or '') + ') before any send')
+    if (item.get('offer') or {}).get('status') == 'proposed': bits.append('PROPOSED OFFER, not yet approved by a human: confirm ' + BRAND + ' can deliver it (' + (item['offer'].get('seller_work') or '') + ') before any send')
     if (item.get('risks') or '').strip(): bits.append('risk: ' + item['risks'].strip())
-    if item.get('proof'): bits.append(f"uses published Drata proof ({item['proof'].get('customer')}): needs customer-marketing approval before any send")
+    if item.get('proof'): bits.append(f"uses published {BRAND} proof ({item['proof'].get('customer')}): needs customer-marketing approval before any send")
     if contact.get('persona_status') != 'VERIFIED': bits.append(f"contact is {contact.get('persona_status')}: confirm employment before sending")
     if (contact.get('persona_role') or '') == 'SECONDARY': bits.append('secondary buyer role')
     return ' | '.join(bits)

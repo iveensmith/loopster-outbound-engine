@@ -4,9 +4,9 @@ sys.path.insert(0, str(ROOT / "scripts/outreach")); sys.path.insert(0, str(ROOT 
 import draft_outreach as d
 
 URL = "https://trust.unlimit.com/"
-SIG = "hire_grc|2026-11-25|https://trust.unlimit.com/|observed"
+SIG = "hire_gtm_engineer|2026-11-25|https://trust.unlimit.com/|observed"
 def row(fact, body=None, subject="unlimit trust center"):
-    r = dict(observed_fact=fact, observed_fact_url=URL, observed_fact_signal="hire_grc", signal_list=SIG,
+    r = dict(observed_fact=fact, observed_fact_url=URL, observed_fact_signal="hire_gtm_engineer", signal_list=SIG,
              fact_used=fact, fact_url=URL, subject=subject, body=body or "")
     return r
 

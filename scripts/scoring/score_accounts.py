@@ -33,6 +33,24 @@ def icp_lists():
     return split(ind.group(1), ','), split(ind.group(2), ','), sorted(tiers, reverse=True)
 
 
+def size_rules():
+    """Size bands from icp.md ('Size 5-50 earns 15; 2-4 or 51-200 earns 11; other known sizes earn 5; unknown earns 0; under 2 excluded')."""
+    text = (ROOT / 'brain/context/icp.md').read_text(encoding='utf-8')
+    m = re.search(r'Size (.+?) earns 15; (.+?) earns 11; other known sizes earn 5; unknown earns 0; under (\d+) excluded', text, re.S)
+    if not m:
+        raise ValueError('icp.md: size bands not found in the expected format')
+    ranges = lambda part: [(int(lo), int(hi)) for lo, hi in re.findall(r'(\d+)\s*-\s*(\d+)', part)]
+    return ranges(m.group(1)), ranges(m.group(2)), int(m.group(3))
+
+
+def excluded_industry_words():
+    """Words that exclude an industry label, from the '- Excluded industry words:' line of icp.md (none if absent)."""
+    text = (ROOT / 'brain/context/icp.md').read_text(encoding='utf-8')
+    line = next((x for x in text.splitlines() if x.startswith('- Excluded industry words:')), '')
+    body = line.split(':', 1)[1].split('[source')[0].strip().rstrip('.') if line else ''
+    return [w.strip().lower() for w in body.split(',') if w.strip()]
+
+
 def exclusion(row):
     if row.get('own_product_tech', '').strip():
         return 'existing customer (own_product_tech)'
@@ -48,12 +66,14 @@ def exclusion(row):
                 if key and (norm(row.get('company_name', '')) == key or ''.join(key.split()) in domain):
                     return label.lower()
     employees = integer(row, 'employee_count', optional=True)
-    if employees is not None and employees < 10:
-        return 'under 10 FTE'
+    minimum = size_rules()[2]
+    if employees is not None and employees < minimum:
+        return f'under {minimum} FTE'
     if not (row.get('domain', '').strip() or row.get('canonical_domain', '').strip()):
         return 'no website'
-    if re.search(r'\b(agency|agencies|staffing)\b', row.get('industry', ''), re.I):
-        return 'agency or staffing firm'
+    words = excluded_industry_words()
+    if words and re.search(r'\b(' + '|'.join(re.escape(w) for w in words) + r')\b', row.get('industry', ''), re.I):
+        return 'excluded industry (' + ', '.join(words) + ')'
     return ''
 
 
@@ -72,7 +92,8 @@ def company_fit(r):
     core, adjacent, geo_tiers = icp_lists()
     industry_points = 15 if industry in core else 8 if industry in adjacent else 0
     size = integer(r, 'employee_count', optional=True)  # strict on purpose: a malformed count halts scoring
-    size_points = 0 if size is None else 15 if 100 <= size <= 999 else 11 if 20 <= size <= 99 or 1000 <= size <= 10000 else 5
+    full, mid, _ = size_rules()
+    size_points = 0 if size is None else 15 if any(lo <= size <= hi for lo, hi in full) else 11 if any(lo <= size <= hi for lo, hi in mid) else 5
     geo = norm(r.get('hq_location', ''))
     contains = lambda names: any(re.search(r'\b' + re.escape(x) + r'\b', geo) for x in names)
     geo_points = next((points for points, names in geo_tiers if contains(sorted(names))), 0)

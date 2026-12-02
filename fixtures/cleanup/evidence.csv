@@ -2,4 +2,4 @@ domain,reason,source_ref
 rival.example,competitor,synthetic fixture rival
 customer.example,existing_customer,synthetic fixture customer
 parked.example,parked_domain,synthetic fixture parking notice
-partner.example,drata_partner,synthetic fixture directory
+partner.example,partner,synthetic fixture directory

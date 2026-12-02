@@ -3,11 +3,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/outreach"))
 import author_copy as a
 
-ROW = dict(company_name="Acme", domain="acme.example", canonical_domain="acme.example", tier="A", persona_status="VERIFIED", persona_role="PRIMARY", person_name="Pat Lee", title="Chief Information Security Officer", email="pat@acme.example", email_status="FOUND", signal_list="hire_grc|2026-11-10|https://acme.example/jobs/1|ats")
+ROW = dict(company_name="Acme", domain="acme.example", canonical_domain="acme.example", tier="A", persona_status="VERIFIED", persona_role="PRIMARY", person_name="Pat Lee", title="Chief Information Security Officer", email="pat@acme.example", email_status="FOUND", signal_list="hire_gtm_engineer|2026-11-10|https://acme.example/jobs/1|ats")
 HOOK = "Acme is hiring a Senior Compliance Program Manager."
 VALUE = "Continuous evidence collection across frameworks."
 BODY = "Hi Pat, could collecting audit evidence once instead of requesting it again help your team?"
-ITEM = dict(domain="acme.example", pattern_id="clear_offer", subject="repeat evidence requests", body=BODY, hook=HOOK, hook_signal="hire_grc", value_statement=VALUE, offer=dict(deliverable="Reuse audit evidence", seller_work="Documented automation", recipient_effort="Interest reply", status="proposed"), risks="Unconfirmed need", angle=dict(pillar="Automate the grind",why_it_matters="Evidence reuse"), context_used=["brain/context/positioning.md","brain/context/personas/ciso-security-leader.md",*a.EMAIL_SKILL_CONTEXT])
+ITEM = dict(domain="acme.example", pattern_id="clear_offer", subject="repeat evidence requests", body=BODY, hook=HOOK, hook_signal="hire_gtm_engineer", value_statement=VALUE, offer=dict(deliverable="Reuse audit evidence", seller_work="Documented automation", recipient_effort="Interest reply", status="proposed"), risks="Unconfirmed need", angle=dict(pillar="Automate the grind",why_it_matters="Evidence reuse"), context_used=["brain/context/positioning.md","brain/context/personas/ciso-security-leader.md",*a.EMAIL_SKILL_CONTEXT])
 F2 = "Hi Pat, approved security answers can also support customer questionnaires. Is reducing that review work a priority?"
 F3 = "Pat, this is my final email about evidence collection. Is this useful to explore, or should I leave it here?"
 ITEM["followups"]=[dict(touch=2,subject="customer security answers",body=F2,pillar="Prove trust faster"),dict(touch=3,subject="last note from me",body=F3,pillar="Automate the grind")]
@@ -41,9 +41,9 @@ class Author(unittest.TestCase):
         for text,match in [(BODY+" Save 90 days.","unsupported number"),(BODY+" Visit acme.com.","links"),(BODY+" A game-changer.","banned"),("Can we schedule a call?","meeting ask")]:
             self.assertTrue(any(match in e for e in self.errs(body=text)))
     def test_proof_must_be_supported(self):
-        proof=dict(customer="Instacart",figure="375 hours")
-        self.assertEqual(self.errs(pattern_id="result_first",proof=proof,body="Instacart saved 375 hours on custom questionnaires. Would that outcome matter to your team?"),[])
-        self.assertTrue(any("not in that customer" in e for e in self.errs(proof=dict(customer="Instacart",figure="900 hours"))))
+        proof=dict(customer="Prospeqt",figure="at least 2x")
+        self.assertEqual(self.errs(pattern_id="result_first",proof=proof,body="Prospeqt says build speed is up at least 2x. Would that outcome matter to your team?"),[])
+        self.assertTrue(any("not in that customer" in e for e in self.errs(proof=dict(customer="Prospeqt",figure="900 hours"))))
         self.assertTrue(any("needs a proof point" in e for e in self.errs(pattern_id="result_first")))
     def test_outcome_and_offer_remain_internal(self):
         self.assertTrue(any("value_statement is required" in e for e in self.errs(value_statement="")))

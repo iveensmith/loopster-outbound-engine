@@ -16,19 +16,25 @@ from pattern_rules import PATTERNS, pattern_problems
 ADDS = 'subject body fact_used fact_url draft_status no_draft_reason'.split()
 # Hypotheses and questions, never additional assertions about the recipient.
 ANGLES = {
-    'hire_grc': ('Evidence ownership', 'Evidence collection could add manual work as the team grows.', 'Who owns audit evidence today?'),
-    'tool_in_job': ('Audit tooling', 'Cross-framework evidence mapping could become harder as requirements grow.', 'How is your current tooling handling evidence mapping?'),
-    'competitor_trust_center': ('Trust tooling', 'Keeping shared evidence current could add work across frameworks.', 'How is your current trust tooling handling that?'),
-    'questionnaire_pain': ('Security questionnaires', 'Repeated questionnaires could pull time from sales engineering.', 'Could a self-serve Trust Center and AI-assisted answers help?'),
-    'trust_gap': ('Sharing security evidence', 'Sharing reports manually could slow security reviews.', 'Would a self-serve Trust Center help?'),
-    'new_framework': ('Framework evidence', 'Another framework could mean collecting the same evidence twice.', 'How are you mapping evidence across frameworks?'),
-    'funding': ('Enterprise readiness', 'Enterprise security reviews could add evidence requests as you grow.', 'How are you preparing evidence for those reviews?'),
-    'upmarket': ('Enterprise security reviews', 'Enterprise buyers could introduce more compliance evidence requests.', 'How are you preparing for SOC 2 requests?'),
-    'ai_launch': ('AI governance evidence', 'AI adoption could introduce new governance evidence requirements.', 'Is ISO 42001 evidence mapping on your radar?'),
-    'new_leader': ('Reviewing audit tooling', 'A tooling review could uncover manual evidence work.', 'Is evidence automation part of your current review?'),
-    'vendor_list': ('Vendor risk reviews', 'Vendor assessments could become harder to maintain manually.', 'How are you keeping third-party risk reviews current?'),
-    'reg_event': ('Compliance deadlines', 'New deadlines could put pressure on evidence collection.', 'How are you preparing evidence for the deadline?'),
-    'competitor_sunset': ('Audit tooling migration', 'A migration could disrupt audit evidence continuity.', 'How are you planning to preserve evidence during the transition?'),
+    'hire_gtm_engineer': ('Data stack for new seat', 'A new GTM builder often inherits a credit budget and row limits.', 'Who decides the data stack for that seat?'),
+    'hiring_burst': ('Staffing outbound', 'A hiring wave in GTM roles often means the stack is being chosen now.', 'Is the data stack part of that plan?'),
+    'new_leader': ('Reviewing the outbound stack', 'A new growth or RevOps leader often reviews tools in the first months.', 'Is data cost part of that review?'),
+    'funding': ('First outbound build', 'Fresh funding can mean the first real outbound budget.', 'How are you planning the data side of outbound?'),
+    'new_offering': ('Stack for a new service', 'A new GTM service can mean a fresh stack choice.', 'Have you picked the data tool for it yet?'),
+    'client_growth': ('Data cost per client', 'More clients can mean data cost grows with every new client.', 'How is data cost tracking per client today?'),
+    'credit_pain': ('Credit costs', 'Per-credit data can squeeze margin as lists grow.', 'Would a flat data cost change your margins?'),
+    'tool_change': ('Changing the data tool', 'A tool change is a natural time to compare data cost models.', 'What is driving the change?'),
+    'competitor_change': ('Pricing change at your tool', 'A pricing or limit change can reopen the tool decision.', 'Has the change affected your plan?'),
+    'gtm_content': ('Build content', 'Publishing build content often means workflows are productised.', 'Do you reuse those workflows across clients?'),
+    'conference': ('Event follow-up', 'Event season often brings new list-building work.', 'Is list building part of the follow-up?'),
+    'acquisition': ('Stack consolidation', 'An acquisition can mean two data stacks to merge.', 'How are you planning to consolidate data tools?'),
+    'tool_in_job': ('Data tooling', 'A named tool in a posting can mean a per-credit bill that grows with volume.', 'How is that bill tracking as volume grows?'),
+    'clay_user': ('Credit-based tooling', 'Two credit meters can make costs hard to predict as lists grow.', 'How predictable is that bill month to month?'),
+    'sender_stack': ('Feeding the sender', 'A sending stack needs a steady supply of verified contacts.', 'Where do the verified contacts come from today?'),
+    'mcp_builder': ('Building in code', 'Code-first teams often hit UI and row limits.', 'Do row limits ever slow your builds?'),
+    'multi_client': ('Running many clients', 'Many clients can mean many separate data bills.', 'Do clients share one data budget?'),
+    'data_margin': ('Data inside the price', 'Per-lead pricing makes every data credit a margin cost.', 'How do you track data cost per booked meeting?'),
+    'directory_listing': ('Active operator', 'Listed operators often run several client programs.', 'How many clients do you run at once?'),
 }
 
 

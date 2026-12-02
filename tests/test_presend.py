@@ -4,7 +4,7 @@ import presend_check as p
 
 D = dict(company_name="Acme", canonical_domain="acme.example", email="pat@acme.example", email_status="FOUND", person_name="Pat Lee", persona_status="VERIFIED",
          body="Hi Pat, Acme is hiring a manager. We can help.", fact_url="https://acme.example/jobs/1", own_product_tech="", draft_notes="",
-         signal_list="hire_grc|2026-11-10|https://acme.example/jobs/1|ats")
+         signal_list="hire_gtm_engineer|2026-11-10|https://acme.example/jobs/1|ats")
 B = p.blocked_names()
 D.update(person_linkedin_url="https://www.linkedin.com/in/pat-lee-123", subject="hi", followup_2_body="", followup_3_body="", hq_location="Austin, United States")
 
@@ -12,7 +12,7 @@ class Presend(unittest.TestCase):
     def v(self, **kw): return p.check(dict(D, **kw), B, {}, True)
     def test_clean_draft(self): self.assertEqual(self.v()[0], "send as is")
     def test_blocked_company_and_customer(self):
-        self.assertEqual(self.v(company_name="Brex")[0], "drop"); self.assertEqual(self.v(own_product_tech="drata")[0], "drop")
+        self.assertEqual(self.v(company_name="Clay")[0], "drop"); self.assertEqual(self.v(own_product_tech="loopster")[0], "drop")
     def test_email_rules(self):
         self.assertEqual(self.v(email="")[0], "drop"); self.assertEqual(self.v(email="pat@other.example")[0], "drop")
     def test_greeting_must_match_contact(self):

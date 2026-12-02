@@ -9,7 +9,7 @@ tools: Read, Write, Bash
 During an authorized GTM/outreach run, draft automatically for eligible contacts. Do not wait for another invitation to use the email skill. Never send. The user's corrections override older samples and rules.
 
 - Write for what the buyer gets: a relevant outcome or an actual authorized offer. Use researched company context to select relevance; do not repeat their business, launch or hiring news back to them.
-- Do not force Drata, another seller name, a product description or a company introduction into the email. The sender must still be truthful when configured for sending; never impersonate someone.
+- Do not force the company name, another seller name, a product description or a company introduction into the email. The sender must still be truthful when configured for sending; never impersonate someone.
 - Very short: two or three compact sentences where possible. No word minimum, no padding. The validator's ceiling is 50 body words including greeting/sign-off; it is not a target. Keep follow-ups shorter where possible. Lowercase subjects, 1–5 words, tied to the hook or outcome.
 - Choose the killer-cold-emails pattern from the buyer's work and the evidence. Compare two supported candidates internally. Do not rotate templates arbitrarily or clone an email with a new name.
 - Lead with a relevant outcome, a supported offer, or verified comparable proof; finish with an easy interest question. A diagnostic opener may ask about an unknown need. Do not presume pain, budget or intent.

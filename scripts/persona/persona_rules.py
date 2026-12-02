@@ -2,9 +2,7 @@
 import re, pathlib
 
 PERSONAS_DIR = pathlib.Path(__file__).resolve().parents[2] / "brain/context/personas"
-ALIASES = {"ciso": "chief information security officer", "cro": "chief revenue officer", "revops": "revenue operations"}
-ENGINEER = re.compile(r"\b(engineer\w*|architect\w*|developer|devops|sre|software|detection|appsec|red team|penetration)\b", re.I)
-GTM = re.compile(r"\b(gtm|go[- ]to[- ]market|sales|revenue|marketing|partnerships?|customer success)\b", re.I)
+ALIASES = {"ceo": "chief executive officer", "cro": "chief revenue officer", "revops": "revenue operations", "coo": "chief operating officer"}
 BLOCK = re.compile(r"\b(intern|recruit\w*|advisor|adviser|former|ex-|consultant|student|assistant|assistants|chief of staff|coordinator|administrative)\b", re.I)
 
 def norm(s):
@@ -25,11 +23,13 @@ def load_personas(directory=PERSONAS_DIR):
         titles_line = re.search(r"\*\*Typical titles:\*\*\s*(.+)", text)
         if not (role_line and titles_line):
             continue
+        excl_line = re.search(r"\*\*Exclude title words:\*\*\s*(.+)", text)  # optional: titles with these words never match this persona
         sig_line = re.search(r"\*\*Best for signals:\*\*\s*(.+)", text)
         sigs = [x.strip() for x in (sig_line.group(1) if sig_line else "").split(",") if re.fullmatch(r"[a-z_]+", x.strip())]
         titles = [norm(t) for t in titles_line.group(1).split(",") if norm(t)]
         titles += [norm(ALIASES[t]) for t in list(titles) if t in ALIASES]
-        out.append({"signals": sigs, "file": f.stem, "role": "SECONDARY" if role_line.group(1).strip().lower().startswith("secondary") else "PRIMARY", "titles": titles})
+        excl = [w.strip().lower() for w in (excl_line.group(1) if excl_line else "").split(",") if w.strip()]
+        out.append({"exclude": excl, "signals": sigs, "file": f.stem, "role": "SECONDARY" if role_line.group(1).strip().lower().startswith("secondary") else "PRIMARY", "titles": titles})
     return out
 
 def match_title(title, personas=None):
@@ -64,10 +64,8 @@ def match_title(title, personas=None):
         return None
     hits.sort(key=lambda h: h[:3])
     p = hits[0][3]
-    if p["file"] in ("ciso-security-leader", "grc-trust-leader", "compliance-officer") and ENGINEER.search(title) and not re.search(r"\b(grc|compliance)\b", title, re.I):
-        return None  # "Director, Security Engineering" runs engineers, not the compliance budget
-    if p["file"] != "sales-revops-leader" and GTM.search(title):
-        return None  # "Head of Compliance GTM" is a go-to-market role, not a compliance buyer
+    if any(re.search(r"\b" + re.escape(w) + r"\b", title, re.I) for w in p.get("exclude", [])):
+        return None  # the persona file lists title words that mean a different job (for example an engineering role)
     return p["file"], p["role"]
 
 

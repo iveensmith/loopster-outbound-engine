@@ -8,41 +8,44 @@ from score_signals import score_row
 TODAY = datetime.date(2026, 11, 25)
 T, TECH = signal_table(), tech_lists()
 
-def posting(title, days_ago, text="Own audits."):
+def posting(title, days_ago, text="Own outbound."):
     d = (TODAY - datetime.timedelta(days=days_ago)).isoformat()
     return {"title": title, "url": f"https://x.example/{title.replace(' ', '-')}", "posted": d, "department": "", "text": text}
 
 class NewSignals(unittest.TestCase):
     def ids(self, posts): return [c["id"] for c in ats.candidates(posts, TODAY)]
     def test_hiring_burst_needs_two_distinct_recent_roles(self):
-        one = [posting("GRC Analyst", 5)]
-        two = one + [posting("Security Compliance Manager", 20)]
-        old = one + [posting("Security Compliance Manager", 60)]
+        one = [posting("GTM Engineer", 5)]
+        two = one + [posting("Sales Development Representative", 20)]
+        old = one + [posting("Sales Development Representative", 60)]
         self.assertNotIn("hiring_burst", self.ids(one)); self.assertIn("hiring_burst", self.ids(two)); self.assertNotIn("hiring_burst", self.ids(old))
         c = [c for c in ats.candidates(two, TODAY) if c["id"] == "hiring_burst"][0]
         self.assertIn("2 roles in 45 days", c["evidence"]); self.assertEqual(c["date_source"], "ats")
     def test_same_title_twice_is_not_a_burst(self):
-        self.assertNotIn("hiring_burst", self.ids([posting("GRC Analyst", 5), posting("GRC Analyst", 9)]))
-    def test_framework_in_progress_reads_the_posting_text(self):
-        self.assertIn("framework_in_progress", self.ids([posting("GRC Analyst", 5, "You will run our SOC 2 Type II and ISO 27001 audits.")]))
-        self.assertNotIn("framework_in_progress", self.ids([posting("GRC Analyst", 5, "You will own risk processes.")]))
-        self.assertNotIn("framework_in_progress", self.ids([posting("Sales Executive", 5, "We are SOC 2 compliant.")]))
+        self.assertNotIn("hiring_burst", self.ids([posting("GTM Engineer", 5), posting("GTM Engineer", 9)]))
+    def test_mcp_builder_reads_the_posting_text_of_gtm_roles_only(self):
+        self.assertIn("mcp_builder", self.ids([posting("GTM Engineer", 5, "You will build workflows with Claude Code and our MCP server.")]))
+        self.assertNotIn("mcp_builder", self.ids([posting("GTM Engineer", 5, "You will own list building.")]))
+        self.assertNotIn("mcp_builder", self.ids([posting("Account Executive", 5, "We use Claude Code internally.")]))
     def test_new_signal_types_and_labels(self):
-        for sid in ("hiring_burst", "first_compliance_owner", "framework_in_progress", "new_leader", "funding", "acquisition", "tool_change", "conference"):
-            self.assertEqual(T[sid]["type"], "trigger", sid); self.assertTrue(T[sid]["label"] and T[sid]["label"] != sid)
+        triggers = ("hire_gtm_engineer", "hiring_burst", "new_leader", "funding", "new_offering", "client_growth", "credit_pain", "tool_change", "competitor_change", "gtm_content", "conference", "acquisition")
+        contexts = ("tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing")
+        for sid in triggers: self.assertEqual(T[sid]["type"], "trigger", sid); self.assertTrue(T[sid]["label"] and T[sid]["label"] != sid)
+        for sid in contexts: self.assertEqual(T[sid]["type"], "context", sid)
+        self.assertEqual(set(T), set(triggers) | set(contexts))
     def test_combined_bonus_adds_points_inside_the_cap(self):
         run = lambda s: score_row({"signal_list": s, "tech_stack": ""}, T, TECH, TODAY)
-        a = "funding|2026-11-10|https://n.example/f|press"; b = "upmarket|2026-11-12|https://j.example/u|ats"
-        self.assertEqual(run(a)["signal_score"], "6"); self.assertEqual(run(a + ";" + b)["signal_score"], "15")  # 6 + 5 + bonus 4
-        self.assertIn("unblocked_deal(+4)", run(a + ";" + b)["evidence_notes"])
-        self.assertEqual(set(compound_table()), {"unblocked_deal", "audit_pain", "program_build"})
+        a = "clay_user|2026-11-10|https://a.example/tools|observed"; b = "credit_pain|2026-11-12|https://p.example/post|page"
+        self.assertEqual(run(a)["signal_score"], "6"); self.assertEqual(run(a + ";" + b)["signal_score"], "18")  # 6 + 8 + bonus 4
+        self.assertIn("credit_squeeze(+4)", run(a + ";" + b)["evidence_notes"])
+        self.assertEqual(set(compound_table()), {"credit_squeeze", "agency_scaling", "build_in_code"})
     def test_upcoming_conference_counts_but_other_future_dates_do_not(self):
         run = lambda s: score_row({"signal_list": s, "tech_stack": ""}, T, TECH, TODAY)
         self.assertEqual(run("conference|2026-12-08|https://e.example/c|page")["signal_score"], "3")      # 13 days ahead
         self.assertEqual(run("conference|2027-03-01|https://e.example/c|page")["signal_score"], "0")      # beyond 60 days
-        self.assertEqual(run("hire_grc|2026-12-08|https://e.example/j|ats")["signal_score"], "0")         # future posting is invalid
+        self.assertEqual(run("hire_gtm_engineer|2026-12-08|https://e.example/j|ats")["signal_score"], "0")  # future posting is invalid
     def test_total_stays_capped_at_30(self):
-        s = ";".join(f"{i}|2026-11-20|https://e.example/{i}|ats" for i in ("hiring_burst", "first_compliance_owner", "tool_change", "new_leader", "hire_grc"))
+        s = ";".join(f"{i}|2026-11-20|https://e.example/{i}|ats" for i in ("hiring_burst", "credit_pain", "tool_change", "new_leader", "new_offering"))
         self.assertEqual(score_row({"signal_list": s, "tech_stack": ""}, T, TECH, TODAY)["signal_score"], "30")
 
 if __name__ == "__main__":
@@ -52,11 +55,11 @@ if __name__ == "__main__":
 class LeadAndSeen(unittest.TestCase):
     def test_lead_trigger_prefers_fresh_then_points(self):
         from brain_lists import lead_trigger
-        s = "hire_grc|2026-10-20|https://a.example/j|ats;acquisition|2026-11-20|https://a.example/a|press;competitor_trust_center|2026-11-25|https://t.example|observed"
+        s = "hire_gtm_engineer|2026-10-20|https://a.example/j|ats;acquisition|2026-11-20|https://a.example/a|press;clay_user|2026-11-25|https://t.example|observed"
         self.assertEqual(lead_trigger(s, T, TODAY), ("acquisition", "2026-11-20"))      # fresh beats a heavier but older trigger; context never leads
-        old = "hire_grc|2026-10-01|https://a.example/j|ats;acquisition|2026-08-01|https://a.example/a|press"
-        self.assertEqual(lead_trigger(old, T, TODAY)[0], "hire_grc")                      # nothing fresh: most points
-        self.assertIsNone(lead_trigger("competitor_trust_center|2026-11-25|https://t.example|observed", T, TODAY))
+        old = "hire_gtm_engineer|2026-10-01|https://a.example/j|ats;acquisition|2026-08-01|https://a.example/a|press"
+        self.assertEqual(lead_trigger(old, T, TODAY)[0], "hire_gtm_engineer")                      # nothing fresh: most points
+        self.assertIsNone(lead_trigger("clay_user|2026-11-25|https://t.example|observed", T, TODAY))
     def test_seen_memory(self):
         import tempfile, csv, os, time
         sys.path.insert(0, str(ROOT / "scripts/discovery"))

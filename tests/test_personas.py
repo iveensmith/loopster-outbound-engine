@@ -5,59 +5,47 @@ from validate_personas import check
 
 class Titles(unittest.TestCase):
     def test_matches(self):
-        self.assertEqual(match_title("Chief Information Security Officer"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("CISO"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("Head of GRC & Compliance"), ("grc-trust-leader", "PRIMARY"))
-        self.assertEqual(match_title("IT Director"), ("it-director", "SECONDARY"))
+        self.assertEqual(match_title("Founder"), ("gtm-agency-founder", "PRIMARY"))
+        self.assertEqual(match_title("Co-Founder & CEO"), ("gtm-agency-founder", "PRIMARY"))
+        self.assertEqual(match_title("GTM Engineer"), ("gtm-engineer", "PRIMARY"))
+        self.assertEqual(match_title("Head of Growth"), ("growth-outbound-leader", "PRIMARY"))
+        self.assertEqual(match_title("Head of Revenue Operations"), ("sales-revops-leader", "SECONDARY"))
         self.assertEqual(match_title("VP Sales"), ("sales-revops-leader", "SECONDARY"))
-    def test_titles_seen_in_live_run(self):
-        self.assertEqual(match_title("Head of Information Security"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("Chief Compliance Officer"), ("compliance-officer", "SECONDARY"))  # regulatory, not the usual buyer
-        self.assertEqual(match_title("Director, Compliance"), ("compliance-officer", "SECONDARY"))
-        self.assertEqual(match_title("Head of Security Assurance"), ("grc-trust-leader", "PRIMARY"))
-        self.assertEqual(match_title("Security Compliance Manager"), ("grc-trust-leader", "PRIMARY"))
-        self.assertEqual(match_title("Head of IT Security"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("Head of Product Compliance"), None)  # product role, not a GRC buyer
-        self.assertEqual(match_title("Information Security GRC"), None)    # individual contributor
-        self.assertEqual(match_title("IT Audit Leader"), None)
-
-    def test_floqast_titles_from_int_3(self):
-        self.assertEqual(match_title("VP Information Security & Compliance"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("Director, Risk & Compliance"), ("compliance-officer", "SECONDARY"))
-        self.assertEqual(match_title("Sr Director of Governance Risk and Compliance"), ("grc-trust-leader", "PRIMARY"))  # governance, risk and compliance is GRC
-        self.assertEqual(match_title("Director of Risk and Compliance"), ("compliance-officer", "SECONDARY"))
-        self.assertIsNone(match_title("Head of Compliance GTM"))            # go-to-market role
-        self.assertIsNone(match_title("Director of Sales Compliance"))
-        self.assertEqual(match_title("VP Sales"), ("sales-revops-leader", "SECONDARY"))  # sales persona itself still matches
-
+    def test_more_titles(self):
+        self.assertEqual(match_title("Agency Owner"), ("gtm-agency-founder", "PRIMARY"))
+        self.assertEqual(match_title("Head of GTM Engineering"), ("gtm-engineer", "PRIMARY"))
+        self.assertEqual(match_title("Head of Outbound"), ("growth-outbound-leader", "PRIMARY"))
+        self.assertEqual(match_title("Director of Demand Generation"), ("growth-outbound-leader", "PRIMARY"))
+        self.assertEqual(match_title("Sales Operations Manager"), ("sales-revops-leader", "SECONDARY"))
+        self.assertIsNone(match_title("Marketing Manager"))      # no persona lists it
+        self.assertIsNone(match_title("Customer Success Manager"))
     def test_vice_president_is_vp(self):
-        self.assertEqual(match_title("Vice President, Information Security & Compliance"), ("ciso-security-leader", "PRIMARY"))  # Clay's long form (FloQast)
-        self.assertEqual(match_title("Vice President of Security"), ("ciso-security-leader", "PRIMARY"))
-        self.assertEqual(match_title("Senior Vice President, Information Security"), ("ciso-security-leader", "PRIMARY"))  # an SVP is at least a VP
-        self.assertEqual(match_title("EVP Security"), ("ciso-security-leader", "PRIMARY"))
+        self.assertEqual(match_title("Vice President of Growth"), ("growth-outbound-leader", "PRIMARY"))
+        self.assertEqual(match_title("Senior Vice President, Revenue Operations"), ("sales-revops-leader", "SECONDARY"))  # an SVP is at least a VP
         self.assertEqual(match_title("V.P. Sales"), ("sales-revops-leader", "SECONDARY"))
-
-    def test_engineering_roles_are_not_security_buyers(self):
-        for t in ["Director, Security Engineering", "Head of Security Architecture", "Director of Detection Engineering"]:
-            self.assertIsNone(match_title(t), t)
-        self.assertEqual(match_title("Security Compliance Engineer Manager"), None)  # no persona title matches it anyway
-        self.assertEqual(match_title("Director of Security"), ("ciso-security-leader", "PRIMARY"))
-
     def test_blocked_and_unknown(self):
-        for t in ["Security Intern", "Recruiter, Security", "Former CISO", "Marketing Manager", "", "Security Advisor"]:
+        for t in ["Growth Intern", "Recruiter, Growth", "Former Founder", "", "GTM Advisor", "Executive Assistant to the Founder", "Chief of Staff to the CEO"]:
             self.assertIsNone(match_title(t), t)
     def test_primary_beats_secondary(self):
-        self.assertEqual(match_title("Head of IT and Security"), ("ciso-security-leader", "PRIMARY"))
+        self.assertEqual(match_title("Head of Growth and Revenue Operations"), ("growth-outbound-leader", "PRIMARY"))
+    def test_a_persona_can_exclude_title_words(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            pathlib.Path(d, "x.md").write_text("**Role in deal:** Primary\n**Typical titles:** Head of Sales\n**Exclude title words:** engineer, enablement\n")
+            ps = load_personas(d)
+            self.assertEqual(match_title("Head of Sales", ps), ("x", "PRIMARY"))
+            self.assertIsNone(match_title("Head of Sales Enablement", ps))
 
 class Preference(unittest.TestCase):
     def test_signal_to_persona(self):
-        self.assertEqual(preferred_persona("hire_grc"), "grc-trust-leader")
-        self.assertEqual(preferred_persona("trust_gap"), "ciso-security-leader")
-        self.assertIsNone(preferred_persona("questionnaire_pain_unknown"))
-        self.assertIsNone(preferred_persona("hire_grc", [p for p in load_personas() if p["role"] == "SECONDARY"]))
+        self.assertEqual(preferred_persona("hire_gtm_engineer"), "growth-outbound-leader")
+        self.assertEqual(preferred_persona("mcp_builder"), "gtm-engineer")
+        self.assertEqual(preferred_persona("client_growth"), "gtm-agency-founder")
+        self.assertIsNone(preferred_persona("unknown_signal"))
+        self.assertIsNone(preferred_persona("hire_gtm_engineer", [p for p in load_personas() if p["role"] == "SECONDARY"]))
 
 def row(**k):
-    base = dict(canonical_domain="acme.com", persona_status="VERIFIED", persona_role="PRIMARY", person_name="A B", title="CISO",
+    base = dict(canonical_domain="acme.com", persona_status="VERIFIED", persona_role="PRIMARY", person_name="A B", title="Founder",
                 person_linkedin_url="https://linkedin.com/in/ab", email="a@acme.com", email_source="clay", email_status="FOUND",
                 verification_notes="Clay: current role confirmed 2026-11", signal_score="12", employment_sources="1", role_start="2024-03")
     base.update(k); return base
@@ -74,7 +62,7 @@ class Validate(unittest.TestCase):
     def errs(self, *rows): return check(list(rows), as_of=__import__('datetime').date(2026, 11, 25))
     def test_good_rows(self):
         self.assertEqual(self.errs(row()), [])
-        self.assertEqual(self.errs(row(persona_status="RESEARCH_HOLD", persona_role="", person_name="", title="", person_linkedin_url="", email="", email_source="", email_status="NOT_FOUND", verification_notes="Clay, Sumble: no security or GRC titles")), [])
+        self.assertEqual(self.errs(row(persona_status="RESEARCH_HOLD", persona_role="", person_name="", title="", person_linkedin_url="", email="", email_source="", email_status="NOT_FOUND", verification_notes="Clay, Sumble: no growth or GTM titles")), [])
     def test_guessed_email_rejected(self):
         self.assertTrue(any("never guess" in e for e in self.errs(row(email_source=""))))
         self.assertTrue(any("never guess" in e for e in self.errs(row(email_source="pattern-guess"))))
@@ -93,12 +81,11 @@ class Validate(unittest.TestCase):
         self.assertTrue(any("employment_sources" in e for e in self.errs(row(employment_sources="0"))))
 
     def test_a_secondary_buyer_must_fit_the_signal(self):
-        sales = dict(title="VP Sales EMEA", persona_role="SECONDARY", observed_fact_signal="trust_gap")
+        sales = dict(title="VP Sales EMEA", persona_role="SECONDARY", observed_fact_signal="mcp_builder")
         self.assertTrue(any("does not fit the observed signal" in e for e in self.errs(row(**sales))))
-        self.assertEqual(self.errs(row(title="VP Sales EMEA", persona_role="SECONDARY", observed_fact_signal="questionnaire_pain")), [])
-        self.assertEqual(self.errs(row(title="IT Director", persona_role="SECONDARY", observed_fact_signal="trust_gap")), [])  # generic persona fits any signal
+        self.assertEqual(self.errs(row(title="VP Sales EMEA", persona_role="SECONDARY", observed_fact_signal="hiring_burst")), [])
         self.assertEqual(self.errs(row(**dict(sales, persona_status="UNVERIFIED", email="", email_source="", email_status="SKIPPED_LOW_SIGNAL", signal_score="3"))), [])
-        self.assertFalse(fits_signal("sales-revops-leader", "trust_gap")); self.assertTrue(fits_signal("it-director", "trust_gap"))
+        self.assertFalse(fits_signal("sales-revops-leader", "mcp_builder")); self.assertTrue(fits_signal("sales-revops-leader", "hiring_burst"))
 
     def test_company_linkedin_url_never_trips_a_hold_row(self):
         hold = row(persona_status="RESEARCH_HOLD", persona_role="", person_name="", title="", person_linkedin_url="", email="", email_source="",
@@ -116,10 +103,3 @@ class Validate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class GrcExpansion(unittest.TestCase):
-    def test_governance_risk_compliance_is_grc(self):
-        from persona_rules import match_title
-        for t in ("Sr Director of Governance Risk and Compliance", "Director, Governance, Risk & Compliance"):
-            self.assertEqual(match_title(t), ("grc-trust-leader", "PRIMARY"), t)

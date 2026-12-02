@@ -37,8 +37,8 @@ class CleanupTests(unittest.TestCase):
                 {row["domain"]: row["reason"].split(":", 1)[0] for row in dropped},
                 {"anchor.example": "duplicate_canonical_domain",
                  "rival.example": "competitor", "customer.example": "existing_customer",
-                 "parked.example": "parked_domain", "large.example": "employee_count_outside_20_5000",
-                 "partner.example": "drata_partner", "agency.example": "agency_or_staffing",
+                 "parked.example": "parked_domain", "large.example": "employee_count_outside_2_200",
+                 "partner.example": "partner", "agency.example": "excluded_industry",
                  "": "missing_website"},
             )
             self.assertEqual([row["company_name"] for row in clean if row["needs_check"] == "true"],
