@@ -26,7 +26,7 @@ class ScoreSignals(unittest.TestCase):
         self.assertIn("no why-now trigger", r["evidence_notes"])
 
     def test_signal_types(self):
-        self.assertEqual({k for k, v in T.items() if v["type"] == "context"}, {"tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing", "clay_partner_outbound", "scripts_off_clay", "quality_guarantee"})
+        self.assertEqual({k for k, v in T.items() if v["type"] == "context"}, {"tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing", "clay_partner_outbound", "scripts_off_clay", "quality_guarantee", "website_visit"})
         from brain_lists import why_now
         self.assertEqual(why_now("hire_gtm_engineer|2026-11-10|https://a.com/j|ats;sender_stack|2026-11-25|https://a.com|observed", T), ["hire_gtm_engineer (2026-11-10)"])
 

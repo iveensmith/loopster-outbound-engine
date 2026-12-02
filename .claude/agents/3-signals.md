@@ -47,7 +47,8 @@ Sumble `FindMatchAndEnrichOrganizations` costs ~3 credits per company and `GetOr
 5. **Write** `03_signals_raw.csv`: all columns from 02 plus `tech_stack`, `signal_list`, `signals_checked`, `observed_fact`, `observed_fact_signal`, `observed_fact_url`, `evidence_notes` (tool failures, what you could not check, why).
 6. **Score with the script** (never by hand):
    `python3 scripts/signals/score_signals.py runs/<run-id>/03_signals_raw.csv runs/<run-id>/03_signals.csv --as-of <today>`
-   It drops stale, unsourced, aggregator-dated or malformed signals, caps at 30, and fills `signal_score`, `must_have_tech_hits`, `competitor_tech`. It prints coverage per signal id.
+   If the run specifies signal exports, pass each as `--feed <export>`. Pass `--reply-history <export>` when the run supplies send outcomes. See the README for input schemas. Import account-level website visits from first-party analytics only and keep them out of observed facts and outreach copy.
+   The script drops stale, unsourced, aggregator-dated or malformed signals, caps at 30, and fills `signal_score`, `must_have_tech_hits`, `competitor_tech`. It prints coverage per signal id.
 7. **Log** to `run.log.md`: rows in/out, the coverage table the script printed, rows with an observed_fact, Sumble and Firecrawl credits used, tool failures. If a pattern suggests a new signal or a wrong weight, add an `emerging` note in `brain/knowledge/insights/` and a line in `brain/knowledge/log.md`.
 
 ## Lead signal and evidence habits (adopted 2026-11-26 from the external skills review)

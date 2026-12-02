@@ -29,7 +29,7 @@ class NewSignals(unittest.TestCase):
         self.assertNotIn("mcp_builder", self.ids([posting("Account Executive", 5, "We use Claude Code internally.")]))
     def test_new_signal_types_and_labels(self):
         triggers = ("hire_gtm_engineer", "hiring_burst", "new_leader", "funding", "new_offering", "client_growth", "credit_pain", "tool_change", "competitor_change", "gtm_content", "conference", "acquisition", "clay_legacy_plan", "clay_community_question")
-        contexts = ("tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing", "clay_partner_outbound", "scripts_off_clay", "quality_guarantee")
+        contexts = ("tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing", "clay_partner_outbound", "scripts_off_clay", "quality_guarantee", "website_visit")
         for sid in triggers: self.assertEqual(T[sid]["type"], "trigger", sid); self.assertTrue(T[sid]["label"] and T[sid]["label"] != sid)
         for sid in contexts: self.assertEqual(T[sid]["type"], "context", sid)
         self.assertEqual(set(T), set(triggers) | set(contexts))

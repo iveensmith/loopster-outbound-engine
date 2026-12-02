@@ -5,9 +5,11 @@ Usage: score_signals.py <in.csv> <out.csv> [--as-of YYYY-MM-DD]
 Input columns needed: tech_stack (slugs), signal_list ("id|date|url|date_source;..."), signals_checked ("id;id"), plus any prior columns.
 Writes: must_have_tech_hits, competitor_tech, signal_list (stale/invalid removed), signal_score, and appends to evidence_notes.
 """
-import csv, sys, datetime, argparse, pathlib
+import csv, sys, datetime, argparse, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from brain_lists import signal_table, tech_lists, slugify, trigger_points, compound_table, lead_trigger
+from signal_inputs import merge_feeds, reply_weights
+from fractions import Fraction
 
 CAP = 30
 FUTURE_OK = {"conference": 60}  # forward-looking signals: an event up to this many days AFTER the as-of date still counts, as fresh
@@ -26,6 +28,8 @@ def score_row(row, table, techs, as_of):
         if sid in table: checked.add(sid)
         if dsrc not in DATE_SOURCES:
             notes.append(f"dropped {sid}: date_source '{dsrc}' not in {sorted(DATE_SOURCES)} (aggregator dates are not accepted)"); continue
+        if sid == "website_visit" and dsrc != "observed":
+            notes.append("dropped website_visit: requires an observed date"); continue
         if sid not in table:
             notes.append(f"dropped unknown signal id '{sid}'"); continue
         if not url.startswith("http"):
@@ -85,6 +89,7 @@ def check_fact(r):
         r["evidence_notes"] += "; observed_fact and url must both be set: cleared"
         r["observed_fact"] = r["observed_fact_url"] = ""
     kept_ids = {x.split("|")[0] for x in (r.get("signal_list") or "").split(";") if x}
+    kept_ids.discard("website_visit")
     if r.get("observed_fact") and (r.get("observed_fact_signal") or "") not in kept_ids:
         r["evidence_notes"] += f"; observed_fact cleared: signal '{r.get('observed_fact_signal')}' is not among scored signals"
         r["observed_fact"] = r["observed_fact_url"] = ""
@@ -95,13 +100,27 @@ def check_fact(r):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--as-of")
+    ap.add_argument("--feed", action="append", default=[], help="Normalized local or HTTPS signal CSV; repeatable")
+    ap.add_argument("--reply-history", help="Local or HTTPS send-level reply history CSV")
     a = ap.parse_args()
     as_of = datetime.date.fromisoformat(a.as_of) if a.as_of else datetime.date.today()
     table, techs = signal_table(), tech_lists()
     if not table:
         sys.exit("no signals table found in brain/context/signals.md")
-    with open(a.inp, newline="", encoding="utf-8") as f:
+    with open(a.inp, newline="", encoding="utf-8-sig") as f:
         rd = csv.DictReader(f); rows = list(rd); cols = rd.fieldnames or []
+    try:
+        if a.feed and not {"domain", "canonical_domain"}.intersection(cols):
+            raise ValueError("account CSV must contain domain or canonical_domain to join feeds")
+        merge_feeds(rows, a.feed, table, DATE_SOURCES, as_of)
+        weights = reply_weights(a.reply_history, table, as_of) if a.reply_history else {}
+    except (OSError, ValueError, csv.Error) as error:
+        ap.error(f"signal inputs: {error}")
+    calibration = {}
+    for sid, (multiplier, replies, sends) in sorted(weights.items()):
+        points = int(table[sid]["points"] * multiplier + Fraction(1, 2))
+        table[sid]["points"] = points
+        calibration[sid] = {"replies": replies, "sends": sends, "multiplier": float(multiplier), "points": points}
     for c in ["tech_stack","must_have_tech_hits","competitor_tech","own_product_tech","signal_list","signals_checked","signal_score","observed_fact","observed_fact_signal","observed_fact_url","evidence_notes"]:
         if c not in cols: cols.append(c)
     for r in rows:
@@ -109,6 +128,11 @@ def main():
         check_fact(r)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    if a.reply_history:
+        sidecar = pathlib.Path(a.out).with_suffix(".weights.json")
+        sidecar.write_text(json.dumps({"as_of": as_of.isoformat(), "signals": calibration}, indent=2) + "\n", encoding="utf-8")
+    else:
+        pathlib.Path(a.out).with_suffix(".weights.json").unlink(missing_ok=True)
     print(f"scored {len(rows)} rows; with score>0: {sum(int(r['signal_score'])>0 for r in rows)}")
     for sid in table:
         n = sum(sid in (r["signals_checked"] or "").split(";") for r in rows)

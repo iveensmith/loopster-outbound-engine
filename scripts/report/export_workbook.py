@@ -43,10 +43,11 @@ def signal_points(r, table, as_of):
     checked = {x for x in (r.get("signals_checked") or "").split(";") if x} | set(hits)
     return {i: hits.get(i, 0 if i in checked else "n/c") for i in table}
 
-def signals_grid(rows, as_of):
+def signals_grid(rows, as_of, table=None):
     """One row per company: a points column per signal id, then a detail column per signal id.
     Points are what score_signals.py awarded (triggers older than 30 days earn half). 0 = checked, no hit; n/c = not checked."""
-    table = signal_table(); ids = list(table)
+    table = signal_table() if table is None else table
+    ids = list(table)
     head = ["company_name", "tier", "total", "signal_score", "why_now_triggers"] + [f"pts_{i}" for i in ids] + [f"detail_{i}" for i in ids]
     out = [head]
     for r in rows:
@@ -88,6 +89,13 @@ def build(run, as_of=None):
             row.update(decision="", edited_subject="", edited_body="", reviewer_notes="")
             review.append(row)
     table = signal_table()
+    calibration_path = run / "03_signals.weights.json"
+    if calibration_path.exists():
+        calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
+        as_of = datetime.date.fromisoformat(calibration["as_of"])
+        for sid, weight in calibration["signals"].items():
+            if sid in table:
+                table[sid]["points"] = weight["points"]
     for row in review:
         row["tech_stack_list"] = (row.get("tech_stack") or "").replace(";", ", ")
         row["pts_technographic"] = min(int(row.get("must_have_tech_hits") or 0), 2) * 5
@@ -105,7 +113,7 @@ def build(run, as_of=None):
     cols += [c for c in extra + ["decision", "edited_subject", "edited_body", "reviewer_notes", "contact_rank", "draft_notes", "followup_2_subject", "followup_2_body", "followup_3_subject", "followup_3_body"] if c not in cols]
     g = grid(review, cols)
     g[0] = [HEADERS.get(c, c) for c in g[0]]  # readable headers; the underlying ids stay in the scripts
-    tabs = {"Review": g, "Signals": signals_grid(review, as_of), "Signal guide": guide_grid(table)}
+    tabs = {"Review": g, "Signals": signals_grid(review, as_of, table), "Signal guide": guide_grid(table)}
     contacts = read(run / "04_contacts.csv")
     if contacts: tabs["Contacts"] = grid(contacts, list(contacts[0].keys()))
     dropped = read(run / "02_dropped.csv")

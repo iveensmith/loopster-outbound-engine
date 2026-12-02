@@ -9,7 +9,7 @@ def slugify(name):
 def signal_table(path=SIGNALS_MD):
     """Return {id: {'points': int, 'window': int, 'type': 'trigger'|'context'}} from the signals table."""
     out = {}
-    for line in pathlib.Path(path).read_text().splitlines():
+    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
         if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -17,6 +17,14 @@ def signal_table(path=SIGNALS_MD):
             kind = cells[7].lower() if len(cells) > 7 else "context"
             out[cells[0]] = {"window": int(cells[4]), "points": int(cells[5]), "type": kind if kind in ("trigger", "context") else "context",
                              "label": cells[8] if len(cells) > 8 and cells[8] else cells[0], "meaning": cells[1], "source": cells[2], "play": cells[6]}
+    if out:
+        out.setdefault("website_visit", {
+            "window": 14, "points": 3, "type": "context",
+            "label": "Account website visit",
+            "meaning": "An account-level visit recorded by first-party analytics",
+            "source": "First-party account analytics export",
+            "play": "Prioritize the account internally",
+        })
     return out
 
 FRESH_DAYS = 30  # a trigger this young earns full points; older (still in window) earns half, rounded up
@@ -36,7 +44,7 @@ def why_now(signal_list, table=None, as_of=None):
 
 def tech_lists(path=SIGNALS_MD):
     """Return {'positive': set(slugs), 'competitor': set(slugs)} from the Tech stack bullets."""
-    text = pathlib.Path(path).read_text()
+    text = pathlib.Path(path).read_text(encoding="utf-8")
     res = {"positive": set(), "competitor": set(), "own": set(), "negative_text": ""}
     for line in text.splitlines():
         m = re.match(r"- \*\*(Positive|Competitor tech|Own product|Negative)[^*]*\*\*:?\s*(.*)", line)
@@ -59,7 +67,7 @@ def tech_lists(path=SIGNALS_MD):
 def compound_table(path=SIGNALS_MD):
     """{id: {'requires': [signal ids], 'bonus': int, 'label': str, 'meaning': str}} from the 'Combined signals' table."""
     out, on = {}, False
-    for line in pathlib.Path(path).read_text().splitlines():
+    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
         if line.startswith("## "): on = line.startswith("## Combined signals")
         if not on or not line.startswith("|"): continue
         c = [x.strip() for x in line.strip().strip("|").split("|")]
