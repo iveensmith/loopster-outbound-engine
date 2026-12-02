@@ -3,6 +3,7 @@ All files in `runs/<run-id>/`. CSV, UTF-8, one row per company unless noted. Kee
 
 | Stage | File | Adds columns |
 |---|---|---|
+| S strategy (optional) | 00a_segment.md, 00b_thesis.md | markdown, no CSV columns; validated by `scripts/strategy/check_strategy.py` (candidate table with scored criteria and arithmetic, sourced numbers, proof limited to the positioning.md proof table). Run with `/gtm-thesis <run-id>`; stage 1 reads 00a_segment.md when present |
 | 0 lookalike (optional) | 00_win_profile.json/.md, lookalike_page.json, 01a_lookalikes.csv | no change to stage 1 columns; lookalike_page.json is an extra candidate page (lane `lookalike`) that discovery merges, and its `source_ref` ends `lookalike of <won domain> (score N): <traits>`. Input is `private/closed-won.csv` (gitignored) |
 | 1 discovery | 01_candidates.csv | company_name, domain, linkedin_url, industry, hq_location, employee_count, source, source_ref |
 | 2 cleanup | 02_clean.csv + 02_dropped.csv | (02_dropped: domain, reason) ; dedupe_key=normalized domain; adds canonical_domain |

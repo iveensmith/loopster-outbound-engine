@@ -15,6 +15,7 @@ Pipeline: discovery → cleanup → signals → persona → scoring → outreach
 
 ## Run
 `/gtm-run <run-id> <optional notes>` — runs stages 1–6, then stops at the review gate.
+`/gtm-thesis <run-id> <notes>` — optional strategy step: chooses a segment, defines buyer and problem, writes the campaign thesis (00a_segment.md, 00b_thesis.md); sends nothing.
 `/gtm-approve <run-id>` — only after you've edited `runs/<run-id>/07_review.csv`.
 
 ## Building the brain
