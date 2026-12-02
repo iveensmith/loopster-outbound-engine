@@ -1,5 +1,6 @@
 # Voice
 **Brand voice (public):** direct, builder-to-builder, confident about price and data, no corporate gloss; leads with numbers and a plain offer ("Unlimited data & GTM orchestration for one flat fee"). [source: https://loopster.ai]
+**Recorded observations (Iconic GTM Brain import, 2026-12-02):** punchy, direct and builder-friendly; short claims such as "No credits, no limits" and "Free when we already have it"; plain money terms (real dollars, at cost, flat fee). These are style observations, not an approved brand manual; keep product and pricing claims tied to [value-proposition](value-proposition.md) and customer outcomes to [case-studies](case-studies.md).
 **Outbound voice [assumption]:** sounds like a GTM operator who builds in tables and code talking to another one. Short, specific, a little dry. No hype, no feature tour, no guesses about their business.
 
 ## Current style (user rule, 2026-11-30)

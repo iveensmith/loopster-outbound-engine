@@ -9,4 +9,5 @@
 **Language they use:** tables, columns, waterfall, enrichment, MCP, API, Claude Code, Cursor, functions, rate limits
 **Verification rules (pipeline):** currently at the company (confirmed within 6 months); title matches the list above; work email from a provider, never guessed. If no person passes the first two, mark RESEARCH_HOLD.
 **Disqualify:** students, interns, recruiters, anyone at a competitor or a Loopster partner.
+**Evidence (Iconic GTM Brain, medium confidence):** testimonials describe faster building without the UI (Prospeqt: build speed up at least 2x), MCP-first workflows and no fear of usage-based bills; API and MCP let them run Loopster from code or Claude. The Brain lists the titles GTM engineer and GTM operator.
 **Sources:** [source: https://loopster.ai testimonials, Prospeqt "MCP first"; https://loopster.ai/gtm-teams]. Everything else is [assumption].

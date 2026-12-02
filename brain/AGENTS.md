@@ -7,9 +7,9 @@
 | Who to target, tiers, anti-ICP, scoring rubric | [icp](context/icp.md) |
 | Buying signals, tech stack, weights | [signals](context/signals.md); ranked ideas and monitors in [signals-alpha](context/signals-alpha.md) |
 | Who the buyer is and how to verify them | [personas/](context/personas/) |
-| What we say and proof we can cite | [positioning](context/positioning.md) |
+| What we say and proof we can cite | [positioning](context/positioning.md), [value-proposition](context/value-proposition.md), [case-studies](context/case-studies.md) |
 | How to write | [voice](context/voice.md), [examples/](examples/) |
-| Competitor angles | [competitors/](context/competitors/) |
+| Competitor angles | [competitors/](context/competitors/README.md) |
 | Tools and system of record | [stack](context/stack.md) |
 | Goals this quarter | [priorities](context/priorities.md) |
 | Deal stages | [sales-process](context/sales-process.md) |

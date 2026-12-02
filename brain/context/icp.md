@@ -2,6 +2,9 @@
 **Who buys:** GTM and lead-generation agencies and the lean teams that do outbound for themselves: companies that build lists, enrich contacts and run sequences at volume, and feel the cost of per-credit data. Loopster says it is built "for GTM agencies and SMB teams" and for GTM engineers who build with the API and MCP. [source: https://loopster.ai FAQ and /agencies]
 **Size bands:** agencies 2-50 people; in-house GTM teams at B2B startups and SMBs 10-200 people; enterprise RevOps is out (Loopster itself says Clay fits enterprise RevOps better). [source: https://loopster.ai/vs/clay; bands are [assumption]]
 
+## Evidence and interpretation (Iconic GTM Brain import, 2026-12-02)
+Buying-trigger intent is inferred, not verified. The Brain supplies no validated employee-count, revenue or geography cutoffs, so every band below is an [assumption]. Heads of Sales and VPs of Sales appear in Loopster's demo prospect lists; that is illustrative demo data and does not establish them as confirmed buyers. G2 positions Loopster for small and medium-sized businesses that need lead generation and enrichment (medium confidence); agency and GTM-engineer fit is high confidence (testimonials from SalesCaptain, Understory, Workflows, Scalantec and Prospeqt). Raw copy: knowledge/imports/iconic-gtm-brain-2026-12-02/ICP.md.
+
 ## Fit tiers (company fit, before signals)
 | Fit tier | Profile | Why | Likely plan |
 |---|---|---|---|
@@ -24,6 +27,7 @@ Outbound at volume, credit-based data tools (Clay and similar), a sending stack 
 - Existing customers, public logos: SalesCaptain, Understory, Workflows, Scalantec, Prospeqt. [source: https://loopster.ai testimonials]
   [assumption] Customer count is unpublished. Export the real customer and trial-account domains from the CRM or billing before the first real run.
 - Loopster partners, parent and integration vendors (never cold-contact): HeyReach, Instantly, Smartlead, Upscale Outreach, Findymail, Icypeas, FullEnrich, BetterContact, Wiza, Surfe, Aviato, Blitz, AI Ark, Up2Data, Reverse Contact, PredictLeads, Kitt, Reoon, ClearoutPhone, Apify, MillionVerifier, Forager, Pipecorn, Signaliz, GetLeads. [source: https://loopster.ai/integrations]
+- Excluded industry words: staffing, recruiting. [source: assumption]
 - Other disqualifiers: under 2 people, no website, B2C with no outbound motion, subsidiaries of excluded parents, anyone on an affiliate or partner agreement.
 - Not in scope: agencies are the PRIMARY ICP here, so the earlier "agencies and staffing firms" disqualifier must not be applied. Staffing and recruiting firms stay out.
 

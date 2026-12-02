@@ -1,7 +1,10 @@
 # Positioning
 **Category:** GTM orchestration platform with included contact data. [source: https://loopster.ai]
 **Value prop:** Build lists, enrich for free and run any GTM play on one flat monthly fee: no credits, no meter, contact data included, vendors at cost. [source: https://loopster.ai]
-**Claims to avoid:** "unlimited" without "under the Fair Use Policy"; "57% cheaper than Clay" is Loopster's own median over 36 lookups, quote only with that qualifier; do not promise data coverage in a country or industry (not published); do not quote trial terms or API limits (Loopster's pages disagree). [source: loopster.ai/vs/clay, getsales.io profile]
+**Claims to avoid:** "unlimited" without "under the Fair Use Policy"; "57% cheaper than Clay" is Loopster's own median over 36 lookups, quote only with that qualifier; do not promise data coverage in a country or industry (not published); do not say "unlimited rows" without the plan figures (site says unlimited rows, workspaces, tables and seats while plans cap rows at 50K, 200K or unlimited); do not quote trial terms or API limits (Loopster's pages disagree). [source: loopster.ai/vs/clay, getsales.io profile]
+
+## Recorded positioning (Iconic GTM Brain import, 2026-12-02)
+No credits, no meter, no limits; data included; vendor data at real cost. Customers contrast it with Clay's credit model, citing 200K rows vs 50K and MCP-first working. Paid premium vendor data and signals remain separate from the flat platform fee. Treat these as recorded claims. Product detail: [value-proposition](value-proposition.md); evidence: [case-studies](case-studies.md); comparisons: [competitors](competitors/README.md).
 
 ## Messaging pillars
 1. **Data is included, so margins are predictable:** free, verified work and personal emails from Loopster Data on every plan; only premium vendors cost extra, shown in dollars before each run. [source: https://loopster.ai]

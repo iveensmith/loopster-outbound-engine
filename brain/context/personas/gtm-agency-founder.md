@@ -9,4 +9,5 @@
 **Language they use:** margins, cost per lead, cost per booked meeting, workflows, waterfall, enrichment, client workspaces, deliverability
 **Verification rules (pipeline):** currently at the company (confirmed within 6 months); title matches the list above; work email from a provider, never guessed. If no person passes the first two, mark RESEARCH_HOLD.
 **Disqualify:** interns, recruiters, advisors, freelancers with no company, anyone at a competitor or a Loopster partner.
-**Sources:** [source: https://loopster.ai/agencies, testimonials from SalesCaptain, Understory, Workflows, Scalantec]. Triggers, objections and language beyond the sources are [assumption].
+**Evidence (Iconic GTM Brain, medium confidence):** Workflows says it is the first tool that protects and even increases their margins; Scalantec says fixed pricing makes scaling easier to plan; unlimited workspaces suit multi-client work.
+**Sources:** [source: https://loopster.ai/agencies, testimonials from SalesCaptain, Understory, Workflows, Scalantec; austinheaton.com review]. Triggers, objections and language beyond the sources are [assumption].

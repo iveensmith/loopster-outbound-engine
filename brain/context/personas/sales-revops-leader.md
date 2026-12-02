@@ -9,4 +9,4 @@
 **Language they use:** CRM hygiene, enrichment, routing, sync, stack consolidation
 **Verification rules (pipeline):** currently at the company (confirmed within 6 months); title matches the list above; work email from a provider, never guessed. If no person passes the first two, mark RESEARCH_HOLD.
 **Disqualify:** interns, recruiters, advisors, anyone at a competitor or a Loopster partner.
-**Sources:** [assumption] persona drawn from Loopster's integrations (HubSpot, Salesforce, Attio) and GTM-team page; confirm.
+**Sources:** [assumption] Heads of Sales and VPs of Sales appear in Loopster's demo prospect lists, which is illustrative demo data, not confirmed buyers. Persona drawn from Loopster's integrations (HubSpot, Salesforce, Attio) and GTM-team page; confirm.
