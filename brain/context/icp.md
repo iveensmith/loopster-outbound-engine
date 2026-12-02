@@ -27,7 +27,7 @@ Outbound at volume, credit-based data tools (Clay and similar), a sending stack 
 - Existing customers, public logos: SalesCaptain, Understory, Workflows, Scalantec, Prospeqt. [source: https://loopster.ai testimonials]
   [assumption] Customer count is unpublished. Export the real customer and trial-account domains from the CRM or billing before the first real run.
 - Loopster partners, parent and integration vendors (never cold-contact): HeyReach, Instantly, Smartlead, Upscale Outreach, Findymail, Icypeas, FullEnrich, BetterContact, Wiza, Surfe, Aviato, Blitz, AI Ark, Up2Data, Reverse Contact, PredictLeads, Kitt, Reoon, ClearoutPhone, Apify, MillionVerifier, Forager, Pipecorn, Signaliz, GetLeads. [source: https://loopster.ai/integrations]
-- Excluded industry words: staffing, recruiting. [source: assumption]
+- Excluded industry words: staffing, recruiting, recruiter, talent solutions. They apply to the industry label and, in discovery, to the company description. [source: assumption; loopster-1 pilot found staffing firms in the hiring lane]
 - Other disqualifiers: under 2 people, no website, B2C with no outbound motion, subsidiaries of excluded parents, anyone on an affiliate or partner agreement.
 - Not in scope: agencies are the PRIMARY ICP here, so the earlier "agencies and staffing firms" disqualifier must not be applied. Staffing and recruiting firms stay out.
 
@@ -56,5 +56,5 @@ These lanes are drafted from Loopster's pages and have not been measured. [assum
 - Drop as noise: investment firms and rows whose `size` bucket starts above 5,000.
 
 ## Discovery ranking keywords
-Clay's filters already force industry, size and country, so most rows tie on company fit. Discovery breaks ties with the company's description: each distinct term below found adds one point (max 3), best first. [assumption: tune against review outcomes]
-- Positive terms: outbound, lead generation, cold email, LinkedIn, GTM, go-to-market, appointment setting, Clay, SDR, demand generation, revenue operations, enrichment
+Clay's filters already force industry, size and country, so most rows tie on company fit, and the pilot (loopster-1) showed lane evidence alone returns off-ICP companies (any firm with an open sales role). Discovery therefore ranks by the company's own description first: each distinct term below found adds one point (max 3), and that outranks lane weight; lane weight, then company fit, break ties. [assumption: tune against review outcomes]
+- Positive terms: outbound, lead generation, cold email, LinkedIn, GTM, go-to-market, appointment setting, Clay, SDR, demand generation, revenue operations, enrichment, business development, prospecting, sales automation

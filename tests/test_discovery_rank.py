@@ -52,6 +52,15 @@ class Rank(unittest.TestCase):
         self.assertEqual(both[1], ["hiring", "tech"]); self.assertTrue(both[2]["source_ref"].endswith("| lanes: hiring, tech"))
         self.assertEqual(len([1 for _, _, x in ranked if x["company_name"] == "Both"]), 1)
 
+    def test_description_language_outranks_lane_weight_and_staffing_is_noise(self):
+        def r(n, d, lanes, desc): return dict(row(n, d, "Business Consulting and Services", "Austin, United States", "30"), lanes=lanes, description=desc)
+        page = [r("Hirer", "hirer.com", ["hiring"], "Cloud software for hospitals."),
+                r("Agency", "agency.com", ["fit"], "Outbound lead generation and cold email for B2B teams."),
+                r("Recruiter", "rec.com", ["hiring"], "We are a staffing and recruiting partner for outbound lead generation roles.")]
+        ranked, dropped = rc.rank([page])
+        self.assertEqual([x["company_name"] for _, _, x in ranked], ["Agency", "Hirer"])   # 3 keyword hits beat a hiring lane with none
+        self.assertEqual([n for n, _ in dropped], ["Recruiter"])
+
     def test_noise_is_dropped(self):
         pe = dict(row("Thoma Bravo", "tb.com", "Financial Services", "Chicago, United States", "337"), description="The world's largest software-focused investment firm with $170B in assets under management.")
         parent = dict(row("Roper", "roper.com", "Software Development", "Sarasota, United States", "406"), size="10,001+")

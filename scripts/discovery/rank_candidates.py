@@ -17,7 +17,7 @@ write_candidates.py then takes the first N."""
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/scoring")); sys.path.insert(0, str(ROOT / "scripts/cleanup"))
-from score_accounts import company_fit, exclusion
+from score_accounts import company_fit, exclusion, excluded_industry_words
 from cleanup import canonical_domain
 
 def keyword_terms():
@@ -43,6 +43,9 @@ def size_floor(bucket):
 
 def noise_reason(row):
     if NOISE.search(row.get("description", "") or ""): return "investment firm, not an operating company"
+    words = excluded_industry_words()  # icp.md "Excluded industry words" also apply to the description (staffing and recruiting firms post sales roles for clients)
+    hit = next((w for w in words if re.search(r"\b" + re.escape(w) + r"\b", row.get("description", "") or "", re.I)), None)
+    if hit: return f"description names an excluded industry word ({hit})"
     if size_floor(row.get("size", "")) > 5000: return f"size bucket {row['size']} (parent company sharing the name)"
     return ""
 
@@ -76,7 +79,7 @@ def rank(pages):
     for key, m in merged.items():
         row, lanes = m["row"], m["lanes"]
         fit, hits = fit_of(row), keyword_hits(row, terms)
-        score = sum(weights.get(l, 0) for l in lanes) * 1000 + fit * 10 + hits
+        score = hits * 10000 + sum(weights.get(l, 0) for l in lanes) * 1000 + fit * 10  # ICP language in the description ranks first; lane evidence second
         out = {k: v for k, v in row.items() if k not in ("description", "lanes", "size")}
         if lanes:
             out["source_ref"] = f"{out['source_ref']} | lanes: {', '.join(sorted(lanes))}"
