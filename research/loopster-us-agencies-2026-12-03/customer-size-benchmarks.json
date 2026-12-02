@@ -1,0 +1,79 @@
+{
+  "checked_on": "2026-12-03",
+  "public_customer_source": "https://loopster.ai/",
+  "benchmarks": [
+    {
+      "name": "SalesCaptain",
+      "linkedin": "https://www.linkedin.com/company/salescaptainio",
+      "public_profile_size": "11-50",
+      "provider_range": "11 to 50",
+      "source": "Loopster homepage public testimonial + Firecrawl company profile + GetLeads company enrichment via Treg",
+      "checked_on": "2026-12-03",
+      "conflict": null
+    },
+    {
+      "name": "Understory",
+      "linkedin": "https://www.linkedin.com/company/understory-agency",
+      "public_profile_size": "11-50",
+      "provider_range": "11 to 50",
+      "source": "Loopster homepage public testimonial + Firecrawl company profile + GetLeads company enrichment via Treg",
+      "checked_on": "2026-12-03",
+      "conflict": null
+    },
+    {
+      "name": "Workflows",
+      "linkedin": "https://www.linkedin.com/company/workflows-io",
+      "public_profile_size": "11-50",
+      "provider_range": "11 to 50",
+      "source": "Loopster homepage public testimonial + Firecrawl company profile + GetLeads company enrichment via Treg",
+      "checked_on": "2026-12-03",
+      "conflict": null
+    },
+    {
+      "name": "Scalantec",
+      "linkedin": "https://www.linkedin.com/company/scalantec",
+      "public_profile_size": "11-50",
+      "provider_range": "1 to 10",
+      "source": "Loopster homepage public testimonial + Firecrawl company profile + GetLeads company enrichment via Treg",
+      "checked_on": "2026-12-03",
+      "conflict": "Provider 1–10 vs public profile 11–50; use profile 11–50."
+    },
+    {
+      "name": "Prospeqt",
+      "linkedin": "https://www.linkedin.com/company/prospeqt",
+      "public_profile_size": "1-10",
+      "provider_range": "1 to 10",
+      "source": "Loopster homepage public testimonial + Firecrawl company profile + GetLeads company enrichment via Treg",
+      "checked_on": "2026-12-03",
+      "conflict": null
+    }
+  ],
+  "interpretation": "4/5 matched public profiles show 11–50, 1/5 shows 1–10. Small public testimonial sample; not representative of all customers.",
+  "provider_calls": [
+    {
+      "company": "SalesCaptain",
+      "call_id": "8b338d7945244f178a30a873169d8feb",
+      "cost_usd": 0.0009
+    },
+    {
+      "company": "Understory",
+      "call_id": "35f9ac48c175422b931dd7f5d7309bfc",
+      "cost_usd": 0.0009
+    },
+    {
+      "company": "Workflows",
+      "call_id": "a42b7ac6003242b1a1383b784543a4f2",
+      "cost_usd": 0.0009
+    },
+    {
+      "company": "Scalantec",
+      "call_id": "a787cf08911042c188e139d5bb514cb3",
+      "cost_usd": 0.0009
+    },
+    {
+      "company": "Prospeqt",
+      "call_id": "aee61d1f05714f45bd9cf0a8eaef7766",
+      "cost_usd": 0.0009
+    }
+  ]
+}

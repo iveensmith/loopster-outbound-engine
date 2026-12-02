@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-02",
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-12-02"
+  },
+  "boolean_meaning": "True means evidence meets the named test; false means not confirmed, not absence. See status, source and coverage. Leadgen supported may use a provider date corroborated by live employer board.",
+  "records": [
+    {
+      "id": "US01",
+      "team": true,
+      "roles": [],
+      "hiring": "No relevant vacancy within 30 days verified in job index or public hiring searches.",
+      "hire": "No relevant 30-day hire found in provider snapshot or public announcements; snapshot has 8 profiles.",
+      "used": "Blitz; LeadMagic; FullEnrich; BounceBan; Clay; Claude/Anthropic API; Exa; EmailBison (primary agency sender); Instantly; Lemlist; Smartlead (one remaining client); Apollo (firmographics, not email enrichment); Supabase; Slack; Trigger.dev",
+      "supported": "Client CRMs: HubSpot, Salesforce, Attio, Pipedrive. ZoomInfo and Lusha explicitly DROPPED; HeyReach appears as a logo, not confirmed active.",
+      "sources": [
+        "https://astragtm.io/playbooks/gtm-tech-stack"
+      ],
+      "angle": "Already uses a free first-pass source (Blitz) and verification. Test incremental email coverage before paid fallback steps; do not assume all data costs money or claim universal savings.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "Astra GTM",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US02",
+      "team": true,
+      "roles": [
+        {
+          "title": "Go to Market (GTM) Engineer",
+          "open": true,
+          "url": "https://beanstalk-consulting.jobs.growhire.com/jobs/cm8xj72se013w95o9kg1gml3s",
+          "category": "gtm",
+          "date": null
+        },
+        {
+          "title": "Business Development Representative",
+          "open": true,
+          "url": "https://beanstalk-consulting.jobs.growhire.com/jobs/cmfgyudwz0a1ts23h7h5ug2su",
+          "category": "leadgen",
+          "date": null
+        }
+      ],
+      "hiring": "Live GTM Engineer and BDR roles; original posting dates absent. Older Clay community post is from September 2025, so not a 30-day trigger.",
+      "hire": "No relevant 30-day hire verified; 33 provider profiles checked.",
+      "used": "Clay; Apollo; Plusvibe; EmailBison; Smartlead; ChatGPT; Claude. Prospeo described by Dean as primary email finder on 2026-06-26 (dated self-report).",
+      "supported": "AI Ark Expert; HeyReach Expert; Smartlead Certified Partner; Clay Artisan badge. Badges show expertise/partnership, not proof of paid internal subscriptions.",
+      "sources": [
+        "https://beanstalk-consulting.jobs.growhire.com/jobs/cm8xj72se013w95o9kg1gml3s",
+        "https://beanstalk-consulting.jobs.growhire.com/",
+        "https://www.beanstalkconsulting.co/",
+        "https://www.linkedin.com/posts/deanfiacco_most-email-finders-charge-you-whether-the-activity-7476250455917027328-XxgP"
+      ],
+      "angle": "Optimize cost per usable email before the paid waterfall; Smartlead delivery is explicitly in the job description. Hiring is current, but not proven newly posted.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "Beanstalk Consulting",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US03",
+      "team": true,
+      "roles": [],
+      "hiring": "June 2026 founder Clay/GTM hiring post and older Clay community roles found; none verified within this 30-day window.",
+      "hire": "19 provider profiles checked, including current GTM engineers with February/July 2026 starts; no November/December hire confirmed.",
+      "used": "Clay expertise evidenced by hiring and partner listing; OpenAI and LangSmith described in current engineer profile (provider self-report, not a subscription audit).",
+      "supported": "Specific email finder and sending platform not verified. Do not fill unknowns with Apollo, Prospeo or AI Ark.",
+      "sources": [
+        "https://www.linkedin.com/posts/scottlichtenstein_buyersight-is-recruiting-a-gtm-engineer-to-activity-7470468922534817792-BNSt",
+        "https://www.clay.com/en/experts/partner/buyersight/contact",
+        "https://www.linkedin.com/in/gabesanto"
+      ],
+      "angle": "Repeatable, clean client lists for existing GTM engineering workflow; no new-team or new-hire claim.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "BuyerSight",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US04",
+      "team": false,
+      "roles": [],
+      "hiring": "No relevant recent vacancy verified. Founder AI-SDR commentary and mentions of hiring elsewhere are not Leadbird vacancies.",
+      "hire": "No relevant recent hire verified. Employee source returned only one profile, so team coverage is limited.",
+      "used": "Discolike; LeadMagic; ClearOut; Apollo; FindyMail; MillionVerifier; Scrubby; OpenAI; Quicklines; Clay, explicitly shown in own delivery pipeline.",
+      "supported": "Smartlead Certified Partner, HubSpot Solutions Partner, Salesforce Partner and LeadMagic badge. ZoomInfo appears in a comparison describing typical agencies, not Leadbird's own pipeline.",
+      "sources": [
+        "https://leadbird.io/"
+      ],
+      "angle": "Useful contact coverage before optional extra research, while retaining the existing verification process. No need to claim a new GTM team.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "Leadbird",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US05",
+      "team": false,
+      "roles": [
+        {
+          "title": "Sales Development Representative",
+          "open": true,
+          "url": "https://wellfound.com/jobs/2362416-sales-development-representative",
+          "category": "leadgen",
+          "date": null
+        }
+      ],
+      "hiring": "SDR vacancy live. Dynamite Jobs says opened 8 days ago, but the matching Wellfound role says reposted 2 months ago; original 30-day posting recency unresolved. Joshua Dollar posted CSM hiring on 2026-11-04, but CSM is outside requested leadgen/GTM roles.",
+      "hire": "No relevant 30-day hire verified; 153 provider profiles checked.",
+      "used": "Wiza API customer case; Clay historically used before that solution. Company says it tests/integrates the tools in its sales-stack guide; this does not prove every named tool is live on every campaign.",
+      "supported": "Guide recommends ZoomInfo, SalesIntel, Clay, Wiza, 6sense, Ocean.io, LeadMagic, Apollo, HG Insights, Common Room, Orum, Nooks, Trellus, Hyperbound, Smartlead, Instantly and HeyReach. SDR role asks familiarity with HubSpot OR Salesforce.",
+      "sources": [
+        "https://wiza.co/customers/levelup-leads",
+        "https://levelupleads.io/blog/top-17-sales-tools-sdr-into-pros/",
+        "https://wellfound.com/jobs/2362416-sales-development-representative",
+        "https://dynamitejobs.com/company/levelupleads/remote-job/sales-development-representative-sdr",
+        "https://www.linkedin.com/posts/joshua-dollar-3881b7139_customer-success-manager-at-levelup-leads-activity-7523797592036519936-dQya"
+      ],
+      "angle": "Keep the recent founder seat-access/data-credit discussion as main angle. Do not claim a freshly opened SDR role or all 17 tools as live subscriptions.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "LevelUp Leads",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US06",
+      "team": true,
+      "roles": [
+        {
+          "title": "BDR - Business Development Representative (REMOTE)",
+          "open": true,
+          "url": "https://www.careers-page.com/fullfunnel/job/69984R",
+          "category": "leadgen",
+          "date": null
+        }
+      ],
+      "hiring": "BDR application page live; aggregator lists March 31. No reliable 30-day original posting date verified. Excluded unrelated FullFunnel.io company results.",
+      "hire": "No relevant 30-day hire verified; 308 provider profiles checked.",
+      "used": "Clay administration and Clay Enterprise/Pro Data Engine; n8n programs; HubSpot and Salesforce administration, explicitly sold as delivery services.",
+      "supported": "Salesloft Select Solution Partner and Apollo/Aircall logos. Jobspipe suggests HubSpot/Salesforce/Sales Navigator, but timestamps inconsistent; use primary service evidence, not inferred paid subscriptions.",
+      "sources": [
+        "https://www.fullfunnel.co/",
+        "https://www.fullfunnel.co/managed-support/gtm-operations/gtm-engineering",
+        "https://www.careers-page.com/fullfunnel/job/69984R"
+      ],
+      "angle": "Reusable enrichment steps inside established client delivery, not Clay dissatisfaction or current hiring urgency.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "FullFunnel",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US07",
+      "team": true,
+      "roles": [],
+      "hiring": "Clay community GTM-expert hiring post found but current status and a 30-day date were not verified. Recruiting service page is an offering to clients, not evidence of hiring for its own team.",
+      "hire": "No relevant 30-day hire verified; 56 provider profiles checked.",
+      "used": "Clay, strongly advocated by founder; client-level BYOK/provider API keys discussed in podcast. Specific other vendor usage not established from clear firsthand evidence.",
+      "supported": "Salesforce appears in client/role context, not enough to assert a paid internal CRM. Do not interpret the word 'instantly' as the Instantly product.",
+      "sources": [
+        "https://thekiln.com/",
+        "https://www.youtube.com/watch?v=GWla1efoGZ4&t=923s",
+        "https://community.clay.com/x/share-jobs/msg_EWfq5m74OYOO/hiring-gtm-expert-join-kiln-with-clay-experience-a"
+      ],
+      "angle": "Incremental coverage and a complementary data component before paid BYOK waterfall, acknowledging existing Clay expertise.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "The Kiln, a 2X company",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US08",
+      "team": false,
+      "roles": [
+        {
+          "title": "Sales Development Representative / Business Development Rep",
+          "open": true,
+          "url": "https://www.outboundview.com/careers/",
+          "category": "leadgen",
+          "date": null
+        }
+      ],
+      "hiring": "Own careers page lists SDR/BDR; no posting date verified, so not a fresh 30-day hiring signal.",
+      "hire": "No relevant 30-day hire verified; 116 provider profiles checked.",
+      "used": "ZoomInfo through Claude, founder self-report on 2026-04-22. Current continued usage unverified. Recent company content describes AI-assisted CRM audits without naming the AI vendor.",
+      "supported": "Salesforce suggested by job-derived provider, not independently confirmed as a current internal subscription.",
+      "sources": [
+        "https://www.linkedin.com/posts/blake-johnston-1b954a4_anyone-power-using-zoominfo-through-claude-activity-7452793623072632834-YW1h",
+        "https://www.outboundview.com/careers/",
+        "https://www.linkedin.com/posts/outboundview_most-teams-spend-hours-on-subject-lines-and-activity-7525588867153051648-ggQf"
+      ],
+      "angle": "Bulk agent-driven list enrichment and coverage, with quotas acknowledged. Do not imply a Clay problem.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "OutboundView",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US09",
+      "team": false,
+      "roles": [
+        {
+          "title": "Sales Development Representative (SDR) - B2B Outbound",
+          "open": true,
+          "url": "https://salesroads.applytojob.com/apply/LNVsNvp0QV/Sales-Development-Representative-SDR-B2B-Outbound",
+          "category": "leadgen",
+          "date": null
+        },
+        {
+          "title": "B2B Appointment Setter - Remote",
+          "open": true,
+          "url": "https://salesroads.applytojob.com/apply/2FykO8ajOh/B2B-Appointment-Setter-Remote",
+          "category": "leadgen",
+          "date": null
+        }
+      ],
+      "hiring": "Both roles live on official ATS; no posting dates established within 30 days.",
+      "hire": "Joshua Crawford, SDR, lists start 2026-11 with MONTH precision in provider and Firecrawl profile. Possible recent hire; exact day unavailable, so cannot confirm 2 Nov cutoff. 245 provider profiles checked.",
+      "used": "Clay, Apify and Trigify endorsed for account research by David on 2025-04-23; dated firsthand evidence, current deployment unverified.",
+      "supported": "Works in client CRM per pricing page. Generic tech-stack advice mentions HubSpot/Salesforce/Pipedrive; not proof of internal subscriptions. JazzHR confirmed as application platform, not outbound data tool.",
+      "sources": [
+        "https://www.linkedin.com/posts/davidkreiger_buildingleadlist-prospectresearch-leaddata-activity-7320854000642244608-RVJG",
+        "https://www.linkedin.com/in/joshuascrawford",
+        "https://salesroads.applytojob.com/apply/",
+        "https://salesroads.com/leadership/sales-tech-stack/"
+      ],
+      "angle": "Keep list preparation in delivery operations so SDRs focus on calling; do not congratulate a confirmed 30-day hire or pitch an assumed Clay price problem.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": false,
+      "leadgen_hiring30_supported": false,
+      "company": "SalesRoads",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    },
+    {
+      "id": "US10",
+      "team": true,
+      "roles": [
+        {
+          "title": "GTM Engineer",
+          "open": true,
+          "url": "https://demanddrive.applytojob.com/apply/wIFXVhyNiY/GTM-Engineer",
+          "category": "gtm",
+          "date": "2026-11-04",
+          "date_source": "Employer hiring manager LinkedIn post",
+          "date_url": "https://www.linkedin.com/posts/noah-burkholz_hiring-a-gtm-engineer-to-join-my-team-at-activity-7523553827292172288-q5gV"
+        },
+        {
+          "title": "RevOps Engineer",
+          "open": true,
+          "url": "https://demanddrive.applytojob.com/apply/yipoPdwOlp/RevOps-Engineer",
+          "category": "gtm",
+          "date": "2026-11-23",
+          "date_source": "Employer hiring manager LinkedIn post",
+          "date_url": "https://www.linkedin.com/posts/nicoleciprich_im-hiring-a-revops-engineer-to-join-our-activity-7530685165463863296-M_eU"
+        },
+        {
+          "title": "Senior Sales Development Representative",
+          "open": true,
+          "url": "https://demanddrive.applytojob.com/apply/aPFcAkvAi6/Senior-Sales-Development-Representative-Hybrid-Greater-Boston-Area",
+          "category": "leadgen",
+          "date": "2026-11-30",
+          "date_source": "Hirebase via Treg; official board confirms open, exact date not printed on employer page"
+        }
+      ],
+      "hiring": "Two primary-source November GTM/RevOps hiring posts and live official applications confirmed. Senior SDR dated 30 Nov by Hirebase and currently open; date has provider-level support, not independent employer publication. Senior/Demand Generation Strategist dated 19 Nov by provider, but not treated as an exact leadgen-title match.",
+      "hire": "No relevant 30-day completed hire verified; 839 provider profiles checked. Open jobs do not establish a new team launch or successful hires.",
+      "used": "Clay (Studio partnership and GTM delivery); HubSpot (explicitly its own internal instance in RevOps JD). Claude Code, MCP and HubSpot CLI explicitly part of builder role; n8n/Zapier delivery workflows.",
+      "supported": "GTM JD requires knowledge of ZoomInfo, Apollo, LinkedIn Sales Navigator, Outreach, Salesloft, Instantly and HubSpot OR Salesforce. These are client-delivery skills, not proof of every internal paid seat. Prospeo/AI Ark usage not established.",
+      "sources": [
+        "https://demanddrive.applytojob.com/apply/wIFXVhyNiY/GTM-Engineer",
+        "https://demanddrive.applytojob.com/apply/yipoPdwOlp/RevOps-Engineer",
+        "https://demanddrive.applytojob.com/apply",
+        "https://www.linkedin.com/posts/noah-burkholz_hiring-a-gtm-engineer-to-join-my-team-at-activity-7523553827292172288-q5gV",
+        "https://www.linkedin.com/posts/nicoleciprich_im-hiring-a-revops-engineer-to-join-our-activity-7530685165463863296-M_eU"
+      ],
+      "angle": "Timely fit for reusable enrichment in Claude Code/MCP and HubSpot delivery while hiring GTM/RevOps builders. Remains a larger strategic account, not automatically a better size fit.",
+      "new_team30_confirmed": false,
+      "hire30_confirmed": false,
+      "gtm_hiring30_confirmed": true,
+      "leadgen_hiring30_supported": true,
+      "company": "demandDrive",
+      "window": "2026-11-02 to 2026-12-02",
+      "checked_on": "2026-12-02"
+    }
+  ]
+}

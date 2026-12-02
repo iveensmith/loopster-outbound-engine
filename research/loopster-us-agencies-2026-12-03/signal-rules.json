@@ -1,0 +1,16 @@
+{
+  "window": {
+    "start": "2026-11-02",
+    "end": "2026-12-02"
+  },
+  "boolean_search": "(\"GTM Engineer\" OR \"Go To Market Engineer\" OR \"GTM Engineering\" OR \"RevOps Engineer\" OR \"Lead Generation Specialist\" OR \"Sales Development Representative\" OR \"Business Development Representative\") AND exact employer identity",
+  "hiring_rule": "open AND relevant_role AND precise_date_in_window AND employer_match",
+  "gtm_hiring_confirmation": "dated employer hiring announcement AND live official application",
+  "leadgen_support": "precise provider posting date + live employer role accepted as medium-confidence support; preserve date_source",
+  "recent_hire_rule": "current_relevant_role AND exact_start_day_in_window; month-only date => review, not confirmed",
+  "new_team_rule": "explicit employer announcement of team formation AND precise date in window; vacancy or existing GTM service alone insufficient",
+  "stack_rule": "record actual use, client-delivery requirement, partner badge, generic recommendation, historical use and dropped tool separately; do not infer subscriptions from logos",
+  "false_semantics": "not confirmed from available evidence; never proof of absence",
+  "outreach_rule": "use supported outcome and stack context; no invented pain, savings, current intent, new hire or new team",
+  "recurrence": "snapshot only; no recurring monitor created"
+}
