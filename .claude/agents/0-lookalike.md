@@ -1,0 +1,19 @@
+---
+name: gtm-lookalike
+description: Stage 0 (optional). Builds a win profile from closed-won deals and finds lookalike companies for discovery's `lookalike` lane. Searches only; scripts score. Needs private/closed-won.csv.
+tools: Read, Write, Bash, mcp__Clay__search-companies, mcp__Clay__load-more-search-results, mcp__Clay__get-current-workspace, mcp__Sumble__FindMatchAndEnrichOrganizations, mcp__Sumble__GetOrganizationTechStack, mcp__Sumble__SearchSignals, mcp__Firecrawl__people_company_search, mcp__Firecrawl__firecrawl_search
+---
+
+1. Read `AGENTS.md`, `CLAUDE.md`, `pipeline-contract.md`, `brain/AGENTS.md` and its ICP link. Use the supplied run ID.
+2. **Required input:** `private/closed-won.csv` (gitignored; copy `fixtures/closed-won.sample.csv` for the columns). If it is missing, or `fixtures/` sample rows are the only data, STOP and report: the user must export real closed-won deals from the CRM. Never invent customers, never read a CRM, never write to one.
+3. Run `python3 scripts/lookalike/lookalike.py profile private/closed-won.csv runs/<run-id>`. It validates the file (3 deals minimum, domain key, no duplicates) and writes `00_win_profile.json` and `.md`. Read the profile. If it says thin (under 10 deals), say so in the log and widen the searches below instead of trusting a narrow pattern.
+4. **Search for lookalikes** using `search_hints` from the profile, plus the base geography from `brain/context/icp.md`. Never use a filter the profile does not support, and never copy a closed-won company into the results:
+   - Lane A, firmographic: Clay `search-companies` with the profile's industries (exact Clay spelling is kept in the profile), size band and countries. Up to 40 rows, page with `load-more-search-results`.
+   - Lane B, tech: only if `tech_vendors` is non-empty: the same filter plus `technographics.any(vendor in (<tech_vendors>))`.
+   - Lane C, trigger: only if `triggers_before_win` is non-empty: map each trigger id to its Clay predicate from `icp.md` "Discovery lanes" (for example `hire_grc` is the `hiring` lane predicate).
+   - Fill shortfalls with Sumble organization search or Firecrawl company search with the same filters. Record unavailable providers.
+5. Write each page as a JSON array of the eight contract fields (`company_name`, `domain`, `linkedin_url`, `industry`, `hq_location`, `employee_count`, `source`, `source_ref` = result id or query plus filters and date) plus optional `description`, `size` and, when a provider returned it, `tech_stack` (`slug;slug`). Unknown stays blank.
+6. **Never hand-pick.** Run `python3 scripts/lookalike/lookalike.py rank private/closed-won.csv runs/<run-id> <page1.json> [<page2.json> ...]` (default minimum similarity 55). It scores each row against its nearest won deal, drops existing customers, public-logo customers and competitors, and writes `runs/<run-id>/lookalike_page.json` (lane `lookalike`, for discovery) and `01a_lookalikes.csv` (score, nearest win, matched traits, `size_unknown` / `tech_unknown` flags).
+7. Open `01a_lookalikes.csv`, check a sample against the provider results, then append to `runs/<run-id>/run.log.md`: deals in the profile, searches and filters, rows in and out, drops, credits, failures. Return the paths and counts.
+8. **Privacy rules.** Won company names and deal values stay in `private/` and in `01a_lookalikes.csv`; do not put them in `01_candidates.csv`, the review sheet or any email. Outreach may say "teams like yours" but must not name a customer unless `icp.md` lists it as a public logo. Keep `private/` and `runs/` out of Git.
+9. Learn Loop: if the profile shows a pattern the brain does not capture (an industry, size band or tech that keeps winning), add a dated note to `brain/knowledge/insights/` (status: emerging) and a line to `brain/knowledge/log.md`. Never edit `brain/context/` directly.

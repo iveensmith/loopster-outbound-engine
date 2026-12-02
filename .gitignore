@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+runs/*
+!runs/.gitkeep
+_inbox/
+.DS_Store
+__pycache__/
+*.pyc
+private/

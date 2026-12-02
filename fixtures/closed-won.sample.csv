@@ -1,0 +1,4 @@
+company_name,domain,industry,employee_count,hq_location,tech_stack,won_date,trigger,persona_title,deal_value,notes
+Sample Ledger Co,sampleledger.example,Financial Services,420,"Austin, Texas, United States",okta;aws;jira,2026-03-14,hire_grc,Head of Security,48000,SAMPLE ROW: fictional
+Sample Care Cloud,samplecare.example,Hospitals and Health Care,310,"Boston, Massachusetts, United States",okta;gcp,2026-05-02,framework_in_progress,CISO,36000,SAMPLE ROW: fictional
+Sample Policy Tech,samplepolicy.example,Insurance,650,"New York, New York, United States",okta;aws;workday,2026-06-21,new_leader,CISO,72000,SAMPLE ROW: fictional

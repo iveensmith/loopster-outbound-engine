@@ -1,0 +1,13 @@
+#!/bin/sh
+# Refuse commits that would not credit a person: an empty or tool identity means GitHub will not show you as a contributor.
+name="$(git config user.name)"; email="$(git config user.email)"
+case "$name:$email" in
+  :*|*:) echo "git identity is empty. Set your GitHub name and email:  git config user.name \"Your Name\" && git config user.email \"you@example.com\"" >&2; exit 1 ;;
+esac
+case "$email" in
+  *@openai.com|noreply@anthropic.com|*@users.noreply.anthropic.com) echo "git email is $email, which is a tool identity. GitHub will not credit you as a contributor. Set your own: git config user.email \"you@example.com\"" >&2; exit 1 ;;
+esac
+case "$name" in
+  Codex|codex|Claude|claude) echo "git name is '$name', a tool identity. Set your own: git config user.name \"Your Name\"" >&2; exit 1 ;;
+esac
+exit 0

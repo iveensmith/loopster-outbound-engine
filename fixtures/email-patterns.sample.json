@@ -1,0 +1,101 @@
+[
+  {
+    "name": "manufacturing",
+    "industry": "Manufacturing",
+    "observed_fact": "Fictional Manufacturing operates three production sites with one scheduling team.",
+    "config": {
+      "style": "pattern",
+      "pattern_id": "straight_middle",
+      "approved": true,
+      "source_ref": "Synthetic fixture approval 2026-11-25; never use these claims live.",
+      "offer": "We review shift coverage for multi-site manufacturers.",
+      "seller_work": "We prepare an outline from confirmed workflow information.",
+      "recipient_effort": "Confirm the workflow details relevant to your team.",
+      "cta": "Would an outline be useful?",
+      "signal_ids": [
+        "hire_grc"
+      ],
+      "persona_roles": [
+        "PRIMARY"
+      ],
+      "authored_subject": "shift coverage",
+      "authored_body": "Fictional Manufacturing operates three production sites with one scheduling team. We review shift coverage for multi-site manufacturers. Fictional Peer reduced overtime by 18% over eight weeks. You would only need to confirm which shifts matter most, and we would prepare an outline around those details. Would an outline be useful?",
+      "selection_reason": "Synthetic cross-industry pattern scenario; no real client claim.",
+      "proof": {
+        "kind": "case_study",
+        "approved": true,
+        "statement": "Fictional Peer reduced overtime by 18% over eight weeks.",
+        "relevance": "Same fictional workflow and buyer category.",
+        "source_ref": "Invented fixture case, 2026-11-25; not evidence for live use."
+      }
+    }
+  },
+  {
+    "name": "retail",
+    "industry": "Retail",
+    "observed_fact": "Fictional Retail publishes a monthly order planning report.",
+    "config": {
+      "style": "pattern",
+      "pattern_id": "conditional_fit",
+      "approved": true,
+      "source_ref": "Synthetic fixture approval 2026-11-25; never use these claims live.",
+      "offer": "We review carrier invoices for retail teams.",
+      "seller_work": "We prepare an outline from confirmed workflow information.",
+      "recipient_effort": "Confirm the workflow details relevant to your team.",
+      "cta": "Would an outline be useful?",
+      "signal_ids": [
+        "hire_grc"
+      ],
+      "persona_roles": [
+        "PRIMARY"
+      ],
+      "authored_subject": "carrier invoice review",
+      "authored_body": "This may be relevant if you ship at least 500 orders monthly and review label costs quarterly. Fictional Retail publishes a monthly order planning report. We review carrier invoices for retail teams. Fictional Peer lowered shipping costs by 12% over one quarter. We would prepare an outline using the invoice details you choose to share. Would an outline be useful?",
+      "selection_reason": "Synthetic cross-industry pattern scenario; no real client claim.",
+      "proof": {
+        "kind": "case_study",
+        "approved": true,
+        "statement": "Fictional Peer lowered shipping costs by 12% over one quarter.",
+        "relevance": "Same fictional workflow and buyer category.",
+        "source_ref": "Invented fixture case, 2026-11-25; not evidence for live use."
+      },
+      "conditions": [
+        "ship at least 500 orders monthly",
+        "review label costs quarterly"
+      ]
+    }
+  },
+  {
+    "name": "software",
+    "industry": "SaaS",
+    "observed_fact": "Fictional Software advertises enterprise plans on its pricing page.",
+    "config": {
+      "style": "pattern",
+      "pattern_id": "benchmark",
+      "approved": true,
+      "source_ref": "Synthetic fixture approval 2026-11-25; never use these claims live.",
+      "offer": "We map evidence requests for software teams.",
+      "seller_work": "We prepare an outline from confirmed workflow information.",
+      "recipient_effort": "Confirm the workflow details relevant to your team.",
+      "cta": "Would an outline be useful?",
+      "signal_ids": [
+        "hire_grc"
+      ],
+      "persona_roles": [
+        "PRIMARY"
+      ],
+      "authored_subject": "security review duration",
+      "authored_body": "Fictional Software advertises enterprise plans on its pricing page. Our fictional five-team sample averaged nine days per security review last quarter. Is that similar to your experience? We map evidence requests for software teams. You would only need to identify the review steps you want to discuss, and we would prepare a workflow outline around those details. Would an outline be useful?",
+      "selection_reason": "Synthetic cross-industry pattern scenario; no real client claim.",
+      "benchmark": {
+        "approved": true,
+        "statement": "Our fictional five-team sample averaged nine days per security review last quarter.",
+        "source_ref": "Invented dataset, 2026-11-25; not a live benchmark.",
+        "peer_group": "five fictional software teams",
+        "metric": "security review duration",
+        "unit": "days",
+        "period": "fictional prior quarter"
+      }
+    }
+  }
+]

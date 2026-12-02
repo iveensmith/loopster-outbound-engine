@@ -1,0 +1,31 @@
+company_name,domain,linkedin_url,industry,hq_location,employee_count,source,source_ref
+Mock Anchor,HTTPS://WWW.anchor.example/overview,https://social.example/anchor,Software,US,160,fixture,synthetic-Mock-Anchor
+Mock Anchor Copy,anchor.example,,Software,US,160,fixture,synthetic-Mock-Anchor-Copy
+Mock Rival,rival.example,,Software,US,150,fixture,synthetic-Mock-Rival
+Mock Customer,customer.example,,Software,US,150,fixture,synthetic-Mock-Customer
+Mock Parked,parked.example,,Software,US,150,fixture,synthetic-Mock-Parked
+Mock Large,large.example,,Software,US,5001,fixture,synthetic-Mock-Large
+Mock Partner,partner.example,,Software,US,150,fixture,synthetic-Mock-Partner
+Mock Agency,agency.example,,Advertising Agency,US,120,fixture,synthetic-Mock-Agency
+Mock Boundary,boundary.example,,Software,US,10-30,fixture,synthetic-Mock-Boundary
+Mock No Website,,,Software,US,150,fixture,synthetic-Mock-No-Website
+Mock Firm 1,firm-1.example,,Software,US,150,fixture,synthetic-Mock-Firm-1
+Mock Firm 2,firm-2.example,,Software,US,150,fixture,synthetic-Mock-Firm-2
+Mock Firm 3,firm-3.example,,Software,US,150,fixture,synthetic-Mock-Firm-3
+Mock Firm 4,firm-4.example,,Software,US,150,fixture,synthetic-Mock-Firm-4
+Mock Firm 5,firm-5.example,,Software,US,150,fixture,synthetic-Mock-Firm-5
+Mock Firm 6,firm-6.example,,Software,US,150,fixture,synthetic-Mock-Firm-6
+Mock Firm 7,firm-7.example,,Software,US,150,fixture,synthetic-Mock-Firm-7
+Mock Firm 8,firm-8.example,,Software,US,150,fixture,synthetic-Mock-Firm-8
+Mock Firm 9,firm-9.example,,Software,US,150,fixture,synthetic-Mock-Firm-9
+Mock Firm 10,firm-10.example,,Software,US,150,fixture,synthetic-Mock-Firm-10
+Mock Firm 11,firm-11.example,,Software,US,150,fixture,synthetic-Mock-Firm-11
+Mock Firm 12,firm-12.example,,Software,US,150,fixture,synthetic-Mock-Firm-12
+Mock Firm 13,firm-13.example,,Software,US,150,fixture,synthetic-Mock-Firm-13
+Mock Firm 14,firm-14.example,,Software,US,150,fixture,synthetic-Mock-Firm-14
+Mock Firm 15,firm-15.example,,Software,US,150,fixture,synthetic-Mock-Firm-15
+Mock Firm 16,firm-16.example,,Software,US,150,fixture,synthetic-Mock-Firm-16
+Mock Firm 17,firm-17.example,,Software,US,150,fixture,synthetic-Mock-Firm-17
+Mock Firm 18,firm-18.example,,Software,US,150,fixture,synthetic-Mock-Firm-18
+Mock Firm 19,firm-19.example,,Software,US,150,fixture,synthetic-Mock-Firm-19
+Mock Firm 20,firm-20.example,,Software,US,150,fixture,synthetic-Mock-Firm-20

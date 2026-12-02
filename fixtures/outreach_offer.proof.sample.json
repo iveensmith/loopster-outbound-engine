@@ -1,0 +1,23 @@
+{
+  "style": "proof_led",
+  "approved": true,
+  "source_ref": "Synthetic test only, 2026-11-25; no real offer or client result is authorized.",
+  "offer": "I can outline an evidence-sharing workflow.",
+  "seller_work": "I would use your public security page.",
+  "recipient_effort": "No preparation is needed for this fictional example.",
+  "cta": "Want the outline?",
+  "signal_ids": ["hire_grc"],
+  "persona_roles": ["PRIMARY"],
+  "proof": {
+    "approved": true,
+    "customer": "Fictional Customer",
+    "qualified_contacts": 50,
+    "qualification": "B2B SaaS buyers",
+    "opportunities": 3,
+    "revenue_amount": "60000",
+    "currency": "USD",
+    "revenue_type": "closed_won_revenue",
+    "timeframe": "six weeks",
+    "source_ref": "Fabricated test cohort, 2026-11-25. Tests mechanics only, not real results or offer/proof relevance."
+  }
+}

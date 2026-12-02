@@ -1,0 +1,4 @@
+company_name,domain,linkedin_url,industry,hq_location,employee_count,source,source_ref,canonical_domain
+Linear,linear.app,https://www.linkedin.com/company/linear-app,Computer Software,"San Francisco, US",120,manual-fixture,practice,linear.app
+Retool,retool.com,https://www.linkedin.com/company/retool,Computer Software,"San Francisco, US",350,manual-fixture,practice,retool.com
+Mercury,mercury.com,https://www.linkedin.com/company/mercury,Financial Services,"San Francisco, US",600,manual-fixture,practice,mercury.com

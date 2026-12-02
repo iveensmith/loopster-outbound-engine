@@ -1,0 +1,10 @@
+{
+  "approved": true,
+  "source_ref": "Synthetic test authorization, 2026-11-25; not a real Drata offer. Never copy into a live run without human confirmation.",
+  "offer": "I can put together a short walkthrough showing how buyers could access approved security evidence without repeated requests to your team.",
+  "seller_work": "I would use your public security page to illustrate the buyer experience.",
+  "recipient_effort": "There is nothing for you to prepare for this example.",
+  "cta": "Want me to put that together?",
+  "signal_ids": ["hire_grc", "tool_in_job", "competitor_trust_center", "questionnaire_pain", "trust_gap", "new_framework", "funding", "upmarket", "ai_launch", "new_leader", "vendor_list", "reg_event", "competitor_sunset"],
+  "persona_roles": ["PRIMARY", "SECONDARY"]
+}
