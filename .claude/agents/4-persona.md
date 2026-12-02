@@ -45,3 +45,6 @@ Give each contact in `04_contacts.csv` an optional `committee_role`: `champion` 
 ## Don't
 No name without a provider record. No email without `email_source`. No more than three people per company, and never the same person twice. Do not contact anyone.
 Return a 3-line summary only.
+
+## Clay email lookups: cost caution (found in pilot run loopster-4)
+`mcp__Clay__add-contact-data-points` with the Email data point did NOT narrow to the `entityIds` you pass in one pilot call: it enriched all 15 contacts of that search. Before a lookup, run a search that returns only the contact you want (use `search-contacts-by-name` for one person), or enrich once for the whole result set on purpose. Count every contact in the search toward the lookup cap, and write the true number of lookups to run.log.md.

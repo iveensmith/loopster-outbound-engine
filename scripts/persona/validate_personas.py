@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate runs/<id>/04_personas.csv against the contract and brain/context/personas rules.
-Usage: validate_personas.py <04_personas.csv> [--gate 8]
+Usage: validate_personas.py <04_personas.csv> [--gate 8]   (--gate 0 turns the email gate off)
 Exit code 1 if any hard error. Prints one line per issue."""
 import csv, re, sys, argparse, pathlib, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -60,7 +60,7 @@ def check(rows, gate=8, personas=None, as_of=None):
         if es == "SKIPPED_LOW_SIGNAL":
             if st == "VERIFIED": e("SKIPPED_LOW_SIGNAL cannot be VERIFIED")
             try:
-                if int(r.get("signal_score") or 0) >= gate: e(f"email skipped but signal_score >= gate {gate}")
+                if gate and int(r.get("signal_score") or 0) >= gate: e(f"email skipped but signal_score >= gate {gate}")  # gate 0 = no gate (pilot runs that look up emails for every row)
             except ValueError: e("signal_score is not an integer")
         if st == "UNVERIFIED" and not notes: e("UNVERIFIED needs verification_notes saying what is missing")
     return errs

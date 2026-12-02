@@ -1,5 +1,8 @@
-# GTM Agents
-Multi-agent GTM pipeline: discovery → cleanup → signals → persona → scoring → outreach draft → human review.
+# Loopster Outbound Engine
+A multi-agent outbound pipeline for Loopster (loopster.ai): discovery, cleanup, signals, persona, scoring, outreach drafts, then a human review gate. Nothing is sent. Hackathon write-up (segment, buyer and problem, campaign thesis, targeting): [HACKATHON.md](HACKATHON.md). The company brain every agent reads first is in `brain/` (start at `brain/AGENTS.md`). This is an unaffiliated practice project.
+
+## Pipeline
+discovery → cleanup → signals → persona → scoring → outreach draft → human review.
 Shared context lives in `brain/` (built with the brainstarter skill). See `CLAUDE.md` for rules and `pipeline-contract.md` for stage file schemas.
 
 ## Signal scoring with reply history

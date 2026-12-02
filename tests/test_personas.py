@@ -93,6 +93,9 @@ class Validate(unittest.TestCase):
         self.assertEqual(self.errs(hold), [])
         self.assertTrue(any("must not name" in e for e in self.errs(dict(hold, person_linkedin_url="https://linkedin.com/in/x"))))
 
+    def test_gate_zero_turns_the_email_gate_off(self):
+        low = row(persona_status="UNVERIFIED", email="", email_source="", email_status="SKIPPED_LOW_SIGNAL", signal_score="0", verification_notes="email lookup skipped")
+        self.assertEqual(check([low], gate=0, as_of=__import__('datetime').date(2026, 11, 25)), [])
     def test_hold_must_be_empty(self):
         self.assertTrue(any("must not name" in e for e in self.errs(row(persona_status="RESEARCH_HOLD"))))
     def test_skipped_low_signal(self):

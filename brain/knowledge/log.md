@@ -6,3 +6,4 @@ One line per change: date, what, which note.
 2026-12-02: Turned the five GTM Alpha data points into signals (clay_legacy_plan, clay_community_question, clay_partner_outbound, scripts_off_clay, quality_guarantee) plus bonuses legacy_squeeze and margin_trap; detectors in ats.py and stack_mentions.py, agent instructions in 3-signals.md.
 2026-12-02: Pilot loopster-1 showed the hiring lane returns staffing firms and off-ICP software companies; discovery now ranks by ICP language in the description first and drops staffing and recruiting descriptions.
 2026-12-02: Pilot discovery fixes: partners excluded in ranking, agency terms +2, wider excluded words, size-bucket and private-equity false positives fixed.
+2026-12-02: Pilot run loopster-4 (20 companies, Firecrawl, Clay email lookups, Sumble): 5 draft sequences, 0 Tier A (no dated triggers). Added campaign-thesis.md, HACKATHON.md, validator gate 0 = no gate, Clay bulk-enrich caution in the persona prompt.
