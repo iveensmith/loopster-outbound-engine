@@ -28,7 +28,7 @@ def blocked_names():
     sec = text.split("## Anti-ICP and do-not-contact", 1)[1].split("\n## ", 1)[0]
     names = set()
     for line in sec.splitlines():
-        m = re.match(r"- (Competitors|Existing customers, public logos):\s*(.+)", line)
+        m = re.match(r"- (Competitors|Existing customers, public logos|Partners \([^)]*\)):\s*(.+)", line)
         if m:
             body = re.sub(r"\[[^\]]*\]", "", m.group(2)).split(". ")[0]
             names |= {re.sub(r"\(.*?\)", "", n).strip().lower() for n in body.split(",") if n.strip()}

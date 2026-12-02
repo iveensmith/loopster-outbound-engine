@@ -25,11 +25,18 @@ def keyword_terms():
     m = re.search(r"## Discovery ranking keywords.*?- Positive terms: (.+)", text, re.S)
     return [t.strip() for t in m.group(1).split("\n")[0].split(",") if t.strip()] if m else []
 
+def agency_terms():
+    text = (ROOT / "brain/context/icp.md").read_text(encoding="utf-8")
+    m = re.search(r"^- Agency terms: ([^.]+)\.", text, re.M)
+    return [t.strip() for t in m.group(1).split(",") if t.strip()] if m else []
+
 def keyword_hits(row, terms):
     desc = row.get("description", "") or ""
-    return min(3, sum(bool(re.search(r"\b" + re.escape(t) + r"\b", desc, re.I)) for t in terms))
+    hits = min(3, sum(bool(re.search(r"\b" + re.escape(t) + r"\b", desc, re.I)) for t in terms))
+    return hits + (2 if any(re.search(r"\b" + re.escape(t) + r"\b", desc, re.I) for t in agency_terms()) else 0)
 
-NOISE = re.compile(r"private equity|venture capital|assets under management|\bAUM\b|investment firm|growth equity|hedge fund", re.I)
+NOISE = re.compile(r"assets under management|\bAUM\b|investment firm|growth equity|hedge fund", re.I)
+WEAK_NOISE = re.compile(r"private equity|venture capital", re.I)  # also used by software firms that serve funds, so only counts for finance-type industries
 
 def lane_weights():
     text = (ROOT / "brain/context/icp.md").read_text(encoding="utf-8")
@@ -42,11 +49,13 @@ def size_floor(bucket):
     return int(m.group(1).replace(",", "")) if m else 0
 
 def noise_reason(row):
-    if NOISE.search(row.get("description", "") or ""): return "investment firm, not an operating company"
+    if NOISE.search(row.get("description", "") or "") or (WEAK_NOISE.search(row.get("description", "") or "") and re.search(r"financ|invest|capital", row.get("industry", ""), re.I)): return "investment firm, not an operating company"
     words = excluded_industry_words()  # icp.md "Excluded industry words" also apply to the description (staffing and recruiting firms post sales roles for clients)
     hit = next((w for w in words if re.search(r"\b" + re.escape(w) + r"\b", row.get("description", "") or "", re.I)), None)
     if hit: return f"description names an excluded industry word ({hit})"
-    if size_floor(row.get("size", "")) > 5000: return f"size bucket {row['size']} (parent company sharing the name)"
+    count = re.sub(r"[^\d]", "", str(row.get("employee_count", "")))
+    if size_floor(row.get("size", "")) > 5000 and (not count or int(count) > 200):  # a small count with a huge bucket is a small company; a mid-size count with a huge bucket is a parent sharing the name
+        return f"size bucket {row['size']} (parent company sharing the name)"
     return ""
 
 def completeness(row):
@@ -62,7 +71,7 @@ def rank(pages):
     for n, row in enumerate(r for page in pages for r in page):
         d = canonical_domain(row.get("domain", ""))
         reason = exclusion(dict(row, canonical_domain=d, employee_count="")) or ""
-        if reason.startswith(("competitor", "existing")) or reason in ("competitors", "existing customers, public logos"):
+        if reason.startswith(("competitor", "existing")) or reason in ("competitors", "existing customers, public logos", "partners"):
             dropped.append((row["company_name"], reason)); continue
         noise = noise_reason(row)
         if noise:

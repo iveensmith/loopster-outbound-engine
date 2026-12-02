@@ -41,9 +41,11 @@ def icp_rules(path):
         raise ValueError(f"Employee range missing in {path}")
     names = {}
     for heading, reason in (("Competitors", "competitor"),
-                            ("Existing customers, public logos", "existing_customer")):
+                            ("Existing customers, public logos", "existing_customer"),
+                            (r"Partners \([^)]*\)", "partner")):
         line = re.search(rf"^- {heading}: (.+?)\. \[", markdown, re.M)
         if not line:
+            if reason == "partner": continue  # older brains have no partner line
             raise ValueError(f"{heading} missing in {path}")
         for entry in line[1].split(", "):
             for alias in re.split(r"\s*\(|\)", entry):

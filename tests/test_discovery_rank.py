@@ -69,6 +69,19 @@ class Rank(unittest.TestCase):
         self.assertEqual([x["company_name"] for _, _, x in ranked], ["Real Co"])
         self.assertEqual({n for n, _ in dropped}, {"Thoma Bravo", "Roper"})
 
+    def test_small_company_with_a_huge_size_bucket_is_kept_and_partners_and_weak_noise_are_handled(self):
+        small = dict(row("Grow Co", "grow.com", "Business Consulting and Services", "Austin, United States", "13"), size="10,001+", description="Outbound agency.")
+        sw = dict(row("Termgrid", "termgrid.com", "Software Development", "Austin, United States", "48"), description="Software for private equity portfolio teams.")
+        fund = dict(row("Fund Co", "fund.com", "Financial Services", "Austin, United States", "48"), description="A private equity firm.")
+        partner = row("Smartlead", "smartlead.ai", "Software Development", "Austin, United States", "158")
+        ranked, dropped = rc.rank([[small, sw, fund, partner]])
+        self.assertEqual({x["company_name"] for _, _, x in ranked}, {"Grow Co", "Termgrid"})
+        self.assertEqual({n for n, _ in dropped}, {"Fund Co", "Smartlead"})
+    def test_agency_terms_outrank_platform_vendors_with_the_same_keywords(self):
+        def r(n, d, desc): return dict(row(n, d, "Business Consulting and Services", "Austin, United States", "30"), description=desc)
+        ranked, _ = rc.rank([[r("Tool", "tool.com", "Outbound lead generation platform for SDR teams."), r("Shop", "shop.com", "A done-for-you outbound and lead generation agency.")]])
+        self.assertEqual([x["company_name"] for _, _, x in ranked], ["Shop", "Tool"])
+
     def test_fields_are_untouched(self):
         r0 = row("Best", "best.com", "Software Development", "Austin, United States", "30")
         self.assertEqual(rc.rank([[dict(r0)]])[0][0][2], r0)

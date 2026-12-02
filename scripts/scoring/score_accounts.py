@@ -55,9 +55,12 @@ def exclusion(row):
     if row.get('own_product_tech', '').strip():
         return 'existing customer (own_product_tech)'
     text = (ROOT / 'brain/context/icp.md').read_text(encoding='utf-8')
-    for label in ('Competitors', 'Existing customers, public logos'):
-        line = next(x for x in text.splitlines() if x.startswith('- ' + label + ':'))
-        names = line.split(':', 1)[1].split('[source:')[0].strip().rstrip('.')
+    for label in ('Competitors', 'Existing customers, public logos', 'Partners'):
+        line = next((x for x in text.splitlines() if x.startswith('- ' + label + (':' if label != 'Partners' else ' ('))), None)
+        if line is None:
+            if label == 'Partners': continue  # older brains have no partner line
+            raise StopIteration(label)
+        names = line.split('):', 1)[1].split('[source:')[0].strip().rstrip('.') if label == 'Partners' else line.split(':', 1)[1].split('[source:')[0].strip().rstrip('.')
         for name in names.split(','):
             aliases = re.split(r'[()]', name)
             for alias in aliases:
