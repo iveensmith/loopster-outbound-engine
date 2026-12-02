@@ -13,6 +13,8 @@ Very short means two or three compact sentences where possible, with no word min
 
 Apply the user's teaching from the seven-page transcript, "I Stole Alex Hormozi's Playbook and Booked 2000+ Sales Calls From Cold Email." Treat it as a writing framework, not independently verified evidence of performance. Incorporate later user feedback and examples when available.
 
+Read [the Ofon field-guide sample teardown](references/what-good-cold-email-copy-looks-like.md) before drafting or reviewing. Use it to connect the buyer's workflow to one plausible consequence, choose one believable mechanism or approved proof point, and ask for a specific, reversible reply. Keep the source excerpt and your interpretation distinct in the claim ledger.
+
 ## Core judgment
 
 Prioritize audience-offer fit before polishing copy. The email's job is to reach a relevant, useful offer quickly while holding attention. Use the recipient's actual customer profile and product or service as personalization rather than unrelated compliments or a long researched introduction. Consult available company context and lead records before asking the user to repeat information; a sourcing platform's name alone does not establish the lead's needs.

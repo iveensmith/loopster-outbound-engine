@@ -32,6 +32,7 @@ EMAIL_SKILL_CONTEXT = (
     'brain/skills/killer-cold-emails/references/carousel-patterns.md',
     'brain/skills/killer-cold-emails/references/50000-email-experiment.md',
     'brain/skills/killer-cold-emails/references/demonstration-activation-promotion.md',
+    'brain/skills/killer-cold-emails/references/what-good-cold-email-copy-looks-like.md',
 )
 SENSITIVE = re.compile(r'\b(lawsuit|sues?|sued|suing|attorney general|investigations?|fined|penalt(?:y|ies)|settlement|breach(?:ed|es)?|layoffs?|laid off|bankrupt\w*|indict\w*)\b', re.I)
 SCRAPER = re.compile(r'\b(assets?|cname|dns|javascript|scripts?|html|iframe|footer|badge|fingerprint|scrape[dr]?|served with)\b', re.I)
@@ -85,6 +86,10 @@ def problems(item, row, contact, offers=None, check_followups=True):
     if pattern not in FIRST_TOUCH: errs.append(f'pattern_id must be one of {sorted(FIRST_TOUCH)}')
     if not subject or len(subject.split()) > 5: errs.append('subject must have 1-5 words')
     if subject != subject.lower(): errs.append('subject must be lowercase')
+    if re.match(r'^\s*(?:re|fw|fwd)\s*:', subject, re.I):
+        errs.append('first-touch subject must not imply a previous thread')
+    if ' '.join(subject.lower().split()).rstrip('?!.,') == 'quick question':
+        errs.append('first-touch subject must name the workflow or offer instead of quick question')
     n = len(body.split())
     if not 1 <= n <= 50: errs.append(f'body has {n} words; need 1-50; never pad short copy')
     text = subject + ' ' + body

@@ -40,6 +40,14 @@ class Author(unittest.TestCase):
     def test_numbers_links_banned_and_meetings(self):
         for text,match in [(BODY+" Save 90 days.","unsupported number"),(BODY+" Visit acme.com.","links"),(BODY+" A game-changer.","banned"),("Can we schedule a call?","meeting ask")]:
             self.assertTrue(any(match in e for e in self.errs(body=text)))
+    def test_field_guide_first_touch_subjects(self):
+        for subject in ("quick question", "quick  question?", "re: list handoff", "fwd: list handoff"):
+            with self.subTest(subject=subject):
+                self.assertTrue(any("first-touch subject" in error for error in self.errs(subject=subject)))
+        self.assertEqual(self.errs(
+            subject="list handoff",
+            body="You can push enriched lists into Smartlead. Would that help with your list handoff?",
+        ), [])
     def test_proof_must_be_supported(self):
         proof=dict(customer="Prospeqt",figure="at least 2x")
         self.assertEqual(self.errs(pattern_id="result_first",proof=proof,body="Prospeqt says build speed is up at least 2x. Would that outcome matter to your team?"),[])

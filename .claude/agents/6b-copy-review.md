@@ -20,3 +20,6 @@ Rubric adapted from prosyo-ai/gtm-skill "email-copy-review" (MIT). You judge; yo
 
 ## Screenshot adaptation review (2026-11-27)
 For these mechanisms consult [the teardown reference](../../brain/skills/killer-cold-emails/references/demonstration-activation-promotion.md). Flag invented activity/motives, conflated contact/email/qualified-lead counts, unsupported zero-cost or competitor claims, unauthorized incentives, theatrical urgency and contradicted final-touch promises. Judge truth and buyer relevance, not resemblance to a screenshot. Preserve the scorecard schema and reviewer-only output boundary.
+
+## Field-guide sample review
+Read [the Ofon field-guide teardown](../../brain/skills/killer-cold-emails/references/what-good-cold-email-copy-looks-like.md). Check whether the strongest line would still fit an unrelated prospect after a name swap, whether the consequence follows from the cited evidence and whether the buyer can answer the closing question in a short reply. For each factual assertion, check the ledger excerpt against the source. Treat accurate product mechanisms as credible proof for capability claims. Flag offers of artifacts whose availability and authorization were never confirmed.
