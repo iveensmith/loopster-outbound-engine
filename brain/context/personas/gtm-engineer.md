@@ -1,7 +1,7 @@
 # GTM engineer / growth engineer
 **Role in deal:** Champion and day-to-day user; economic buyer at small teams (primary)
 **Typical titles:** GTM Engineer, Growth Engineer, Clay Engineer, Head of GTM Engineering, GTM Engineering Lead, Revenue Engineer, GTM Operations Lead, Automation Lead
-**Best for signals:** hire_gtm_engineer, mcp_builder, tool_in_job, clay_user, credit_pain, gtm_content, tool_change, hiring_burst
+**Best for signals:** hire_gtm_engineer, mcp_builder, tool_in_job, clay_user, credit_pain, clay_legacy_plan, clay_community_question, scripts_off_clay, gtm_content, tool_change, hiring_burst
 **Goals:** Build and ship GTM workflows quickly; keep costs predictable; avoid UI limits
 **Pains:** Credit meters and row caps; slow UI builds; data gaps that need extra vendors; rate limits
 **Triggers:** A new workflow to build; a client list at volume; a credit or pricing change at the current tool

@@ -24,6 +24,11 @@
     "mcp_builder",
     "multi_client",
     "data_margin",
+    "clay_legacy_plan",
+    "clay_community_question",
+    "clay_partner_outbound",
+    "scripts_off_clay",
+    "quality_guarantee",
     "directory_listing"
   ],
   "persona_roles": [

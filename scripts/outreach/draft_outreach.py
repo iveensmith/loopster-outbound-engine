@@ -34,6 +34,11 @@ ANGLES = {
     'mcp_builder': ('Building in code', 'Code-first teams often hit UI and row limits.', 'Do row limits ever slow your builds?'),
     'multi_client': ('Running many clients', 'Many clients can mean many separate data bills.', 'Do clients share one data budget?'),
     'data_margin': ('Data inside the price', 'Per-lead pricing makes every data credit a margin cost.', 'How do you track data cost per booked meeting?'),
+    'clay_legacy_plan': ('Legacy Clay plan', 'Any plan change can trigger a forced move to the new pricing.', 'Does a plan change worry you?'),
+    'clay_community_question': ('Managing credit costs', 'Credit and action costs can be hard to forecast across clients.', 'How do you forecast those costs today?'),
+    'clay_partner_outbound': ('Clay partner outbound work', 'Partner agencies often run many client tables.', 'How many client tables do you run?'),
+    'scripts_off_clay': ('Building around Clay', 'Code-first builders often move heavy steps into scripts.', 'Which steps run in scripts today?'),
+    'quality_guarantee': ('Data behind guarantees', 'A meeting guarantee puts data quality on your margin.', 'How do you keep bounce rates down?'),
     'directory_listing': ('Active operator', 'Listed operators often run several client programs.', 'How many clients do you run at once?'),
 }
 

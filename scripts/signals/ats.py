@@ -77,6 +77,8 @@ INTERN = re.compile(r"\b(intern|internship|student|apprentice)\b", re.I)
 SENDER_TOOLS = re.compile(r"\b(heyreach|instantly(?:\.ai)?|smartlead(?:\.ai)?)\b", re.I)
 BUILD_TOOLS = re.compile(r"\b(claude code|cursor|model context protocol|mcp server|n8n)\b|(?-i:\bMCP\b)", re.I)
 COMPETITOR_PATTERNS = {"clay": r"(?-i:\bClay\b)", "cargo": r"(?-i:\bCargo\.so\b)", "apollo": r"(?-i:\bApollo\.io\b)"}
+CODE_WORK = re.compile(r"\b(python|scripts?|scripting|api calls?|apis?|webhooks?|http requests?|sql|javascript|typescript)\b", re.I)
+CLAY_NAME = re.compile(r"(?-i:\bClay\b)")
 BURST_DAYS, BURST_MIN = 45, 2
 
 def _competitor_regex():
@@ -108,6 +110,7 @@ def candidates(postings, as_of):
         if comp_re.search(full): hits.append(("tool_in_job", snippet(full, comp_re)))
         if is_gtm_title(p["title"]) and SENDER_TOOLS.search(full): hits.append(("sender_stack", snippet(full, SENDER_TOOLS)))
         if is_gtm_title(p["title"]) and BUILD_TOOLS.search(full): hits.append(("mcp_builder", snippet(full, BUILD_TOOLS)))
+        if is_gtm_title(p["title"]) and CLAY_NAME.search(full) and CODE_WORK.search(full): hits.append(("scripts_off_clay", snippet(full, CODE_WORK)))
         for sid, ev in hits:
             if 0 <= age <= table[sid]["window"]:
                 c = cands.get(sid)
@@ -182,7 +185,7 @@ def scan(domain, as_of, name=None, slug=None, ats=None):
         return {"found": False, "domain": domain, "unsupported_systems": unsupported, "note": note + "; hiring ids stay unchecked unless you read the postings another way"}
     return {"found": True, "domain": domain, "ats": a, "slug": s, "postings": len(posts), "undated": sum(not p["posted"] for p in posts),
             "signal_list": ";".join(f"{c['id']}|{c['date']}|{c['url']}|ats" for c in candidates(posts, as_of)),
-            "candidates": candidates(posts, as_of), "checked": ["hire_gtm_engineer", "tool_in_job", "hiring_burst", "mcp_builder", "sender_stack"]}
+            "candidates": candidates(posts, as_of), "checked": ["hire_gtm_engineer", "tool_in_job", "hiring_burst", "mcp_builder", "sender_stack", "scripts_off_clay"]}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)

@@ -28,8 +28,8 @@ class NewSignals(unittest.TestCase):
         self.assertNotIn("mcp_builder", self.ids([posting("GTM Engineer", 5, "You will own list building.")]))
         self.assertNotIn("mcp_builder", self.ids([posting("Account Executive", 5, "We use Claude Code internally.")]))
     def test_new_signal_types_and_labels(self):
-        triggers = ("hire_gtm_engineer", "hiring_burst", "new_leader", "funding", "new_offering", "client_growth", "credit_pain", "tool_change", "competitor_change", "gtm_content", "conference", "acquisition")
-        contexts = ("tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing")
+        triggers = ("hire_gtm_engineer", "hiring_burst", "new_leader", "funding", "new_offering", "client_growth", "credit_pain", "tool_change", "competitor_change", "gtm_content", "conference", "acquisition", "clay_legacy_plan", "clay_community_question")
+        contexts = ("tool_in_job", "clay_user", "sender_stack", "mcp_builder", "multi_client", "data_margin", "directory_listing", "clay_partner_outbound", "scripts_off_clay", "quality_guarantee")
         for sid in triggers: self.assertEqual(T[sid]["type"], "trigger", sid); self.assertTrue(T[sid]["label"] and T[sid]["label"] != sid)
         for sid in contexts: self.assertEqual(T[sid]["type"], "context", sid)
         self.assertEqual(set(T), set(triggers) | set(contexts))
@@ -38,7 +38,21 @@ class NewSignals(unittest.TestCase):
         a = "clay_user|2026-11-10|https://a.example/tools|observed"; b = "credit_pain|2026-11-12|https://p.example/post|page"
         self.assertEqual(run(a)["signal_score"], "6"); self.assertEqual(run(a + ";" + b)["signal_score"], "18")  # 6 + 8 + bonus 4
         self.assertIn("credit_squeeze(+4)", run(a + ";" + b)["evidence_notes"])
-        self.assertEqual(set(compound_table()), {"credit_squeeze", "agency_scaling", "build_in_code"})
+        self.assertEqual(set(compound_table()), {"credit_squeeze", "agency_scaling", "build_in_code", "legacy_squeeze", "margin_trap"})
+    def test_new_clay_signals_score_and_combine(self):
+        run = lambda s: score_row({"signal_list": s, "tech_stack": ""}, T, TECH, TODAY)
+        a = "clay_legacy_plan|2026-11-20|https://community.example/t/1|page"; b = "clay_user|2026-11-10|https://a.example/tools|observed"
+        self.assertEqual(run(a)["signal_score"], "7"); self.assertEqual(run(a + ";" + b)["signal_score"], "17")  # 7 + 6 + bonus 4
+        self.assertIn("legacy_squeeze(+4)", run(a + ";" + b)["evidence_notes"])
+        c = "data_margin|2026-11-10|https://a.example/pricing|observed"; d = "quality_guarantee|2026-11-10|https://a.example/pricing|observed"
+        self.assertEqual(run(c + ";" + d)["signal_score"], "13")  # 5 + 5 + bonus 3
+        self.assertIn("margin_trap(+3)", run(c + ";" + d)["evidence_notes"])
+        self.assertEqual(run("clay_community_question|2026-09-01|https://community.example/t/2|page")["signal_score"], "0")  # 85 days, window 60
+    def test_scripts_off_clay_needs_clay_and_code_in_a_gtm_post(self):
+        self.assertIn("scripts_off_clay", self.ids([posting("GTM Engineer", 5, "You will build in Clay and write Python scripts for the heavy steps.")]))
+        self.assertNotIn("scripts_off_clay", self.ids([posting("GTM Engineer", 5, "You will build in Clay.")]))
+        self.assertNotIn("scripts_off_clay", self.ids([posting("GTM Engineer", 5, "You will write Python scripts.")]))
+        self.assertNotIn("scripts_off_clay", self.ids([posting("Account Executive", 5, "Clay and Python are used here.")]))
     def test_upcoming_conference_counts_but_other_future_dates_do_not(self):
         run = lambda s: score_row({"signal_list": s, "tech_stack": ""}, T, TECH, TODAY)
         self.assertEqual(run("conference|2026-12-08|https://e.example/c|page")["signal_score"], "3")      # 13 days ahead

@@ -1,7 +1,7 @@
 # Head of growth / outbound
 **Role in deal:** Economic buyer or approver (primary at in-house teams)
 **Typical titles:** Head of Growth, Head of Outbound, Head of Demand Generation, Head of Lead Generation, Director of Growth, VP Growth, Director of Demand Generation, Head of Sales Development, VP Sales Development, Director of Sales Development
-**Best for signals:** hire_gtm_engineer, hiring_burst, new_leader, funding, tool_in_job, clay_user, credit_pain, tool_change, competitor_change
+**Best for signals:** hire_gtm_engineer, hiring_burst, new_leader, funding, tool_in_job, clay_user, credit_pain, clay_legacy_plan, quality_guarantee, tool_change, competitor_change
 **Goals:** Fill pipeline with fewer tools and a predictable bill; get outbound running quickly; prove cost per meeting
 **Pains:** Paying for several data tools; credit overages; manual list building; reps waiting on lists
 **Triggers:** New budget after funding; a new outbound motion; a new leader reviewing the stack
