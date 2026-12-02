@@ -1,61 +1,56 @@
 # ICP
-**Who buys:** companies that must prove security or compliance to customers, auditors or regulators, and are doing it by hand. Core industries: SaaS, financial services, healthcare, insurance; also cybersecurity, education, gov contractors. [source: https://drata.com/solutions/industry/*]
-**Size bands (Drata's own):** Startup, Growth, Enterprise. Foundation plan covers up to 50 FTEs. [source: https://drata.com/plans]
+**Who buys:** GTM and lead-generation agencies and the lean teams that do outbound for themselves: companies that build lists, enrich contacts and run sequences at volume, and feel the cost of per-credit data. Loopster says it is built "for GTM agencies and SMB teams" and for GTM engineers who build with the API and MCP. [source: https://loopster.ai FAQ and /agencies]
+**Size bands:** agencies 2-50 people; in-house GTM teams at B2B startups and SMBs 10-200 people; enterprise RevOps is out (Loopster itself says Clay fits enterprise RevOps better). [source: https://loopster.ai/vs/clay; bands are [assumption]]
 
 ## Fit tiers (company fit, before signals)
-| Fit tier | Profile | Why | Plan / segment |
+| Fit tier | Profile | Why | Likely plan |
 |---|---|---|---|
-| **1** | B2B SaaS, fintech, healthtech or insurtech; 100-999 FTE; sells to enterprise or regulated buyers; Series B-D or profitable; US, Canada, UK/IE | Highest need, shortest cycle, multi-framework growth | Advanced, Commercial |
-| **2a** | Same verticals, 20-99 FTE, first enterprise deals blocked on SOC 2/ISO 27001 | Fast close, lower ACV, volume play | Foundation, Emerging |
-| **2b** | Enterprise 1,000-10,000 FTE with vendor-risk or AI-governance programs | High ACV, longer cycle, ABM | Enterprise, TPRM, AI Governance |
-| **3** | Other regulated orgs (edtech, gov contractors needing FedRAMP/CMMC), EU/ANZ outside core, under 20 FTE | Weaker fit or timing | Case by case |
-[assumption: tiers derived from Drata's plan structure and public customer mix; confirm with sales leadership]
+| **1** | GTM, outbound or lead-gen agency, 5-50 people, runs lists for several clients, uses Clay or another credit-based tool, sends through HeyReach, Instantly or Smartlead | Highest data spend per head, margin pressure, client workspaces on Unlimited | Scale, Unlimited |
+| **2a** | Small agency or freelancer collective, 2-4 people, or a GTM engineer building for a few clients | Fast self-serve start, lower ACV, volume and affiliate-friendly | Launch |
+| **2b** | In-house outbound team at a B2B startup or SMB, 10-200 people, with a GTM engineer, RevOps or growth lead and a tool or data bill | Same pain, single workspace | Launch, Scale |
+| **3** | Enterprise RevOps, B2C, solo hobbyists, sales teams with no outbound motion | Weak fit or timing | Case by case |
+[assumption: tiers derived from Loopster's pricing, agency page and testimonials; confirm with the owner]
 
 ## Firmographic filters (Clay search)
-- Industries: Computer Software, SaaS, Financial Services, Fintech, Insurance, Hospital & Health Care, Hospitals and Health Care, Health Tech, Information Security. [assumption: map to Clay values]
-- Locations: primary US, Canada; secondary UK, Ireland, Germany, Netherlands, Nordics, France; tertiary Australia, New Zealand, Singapore. [source: open roles in London, EMEA, APAC]
-- Employees: 20-5,000 (fit tier 1 sweet spot 100-999).
+- Industries: Marketing Services, Advertising Services, Business Consulting and Services, IT Services and IT Consulting, Software Development. [assumption: map to Clay values]
+- Locations: primary US, Canada, UK, Ireland; secondary Western Europe, Estonia, Nordics, Australia, New Zealand, Israel, UAE; tertiary elsewhere. Loopster is based in Estonia and prices in USD; data coverage by country is not published. [assumption]
+- Employees: 2-200 (tier 1 sweet spot 5-50).
 
-## Frameworks that signal need
-SOC 2, ISO 27001, HIPAA, HITRUST, GDPR, PCI DSS, FedRAMP, CMMC, DORA (EU financial), ISO 42001 and NIST AI RMF (AI companies). [source: https://drata.com/frameworks]
+## Signals of need
+Outbound at volume, credit-based data tools (Clay and similar), a sending stack (HeyReach, Instantly, Smartlead), GTM engineering hires, client growth, public complaints about credits or pricing. See [signals.md](signals.md) and [signals-alpha.md](signals-alpha.md).
 
 ## Anti-ICP and do-not-contact
-- Competitors: Vanta, Secureframe, Sprinto, Hyperproof, OneTrust, LogicGate, Archer, Optro (AuditBoard), Whistic, Conveyor, Loopio, Scrut, Thoropass. [source: https://drata.com/learn/compare; last four partly assumption]
-- Existing customers, public logos: GitLab, Tenable, Brex, Fortinet, T-Mobile, Nationwide, Wiz, OpenAI, Lemonade, Okta, UiPath, EAB, MyOutDesk, Crossbeam, PCBB, Syncron, Instacart, Unblocked, Jellyfish, Ocrolus, Zello, Timeless Medical Systems, Mural, Connective, Oz Forensics. [source: https://drata.com/customers]
-  [assumption] There are 8,500+ customers. Export the full domain list from the CRM before the first real run.
-- Drata partners (channel, auditors, technology partners): never cold-contact. [source: https://drata.com/partners]
-- Other disqualifiers: under 10 FTE, no website, B2C with no security reviews, agencies and staffing firms, franchise locations, subsidiaries of excluded parents.
+- Competitors: Clay, Freckle, MoltSets, Cargo, Bitscale, Databar, Floqer, Deepline, pipe0, Oxygen, ZoomInfo. [source: loopster.ai FAQ names Clay, Freckle, MoltSets; the rest from third-party Clay-alternative lists 2026-12-02; last seven partly assumption]
+- Existing customers, public logos: SalesCaptain, Understory, Workflows, Scalantec, Prospeqt. [source: https://loopster.ai testimonials]
+  [assumption] Customer count is unpublished. Export the real customer and trial-account domains from the CRM or billing before the first real run.
+- Loopster partners, parent and integration vendors (never cold-contact): HeyReach, Instantly, Smartlead, Upscale Outreach, Findymail, Icypeas, FullEnrich, BetterContact, Wiza, Surfe, Aviato, Blitz, AI Ark, Up2Data, Reverse Contact, PredictLeads, Kitt, Reoon, ClearoutPhone, Apify, MillionVerifier, Forager, Pipecorn, Signaliz, GetLeads. [source: https://loopster.ai/integrations]
+- Other disqualifiers: under 2 people, no website, B2C with no outbound motion, subsidiaries of excluded parents, anyone on an affiliate or partner agreement.
+- Not in scope: agencies are the PRIMARY ICP here, so the earlier "agencies and staffing firms" disqualifier must not be applied. Staffing and recruiting firms stay out.
 
 ## Scoring rubric (0-100) [assumption: draft weights]
 | Component | Max | How |
 |---|---|---|
-| Company fit | 40 | Industry 15 (core vertical 15, adjacent 8, other 0) + size 15 (fit tier 1: 15, 2a/2b: 11, 3: 5) + geo 10 (primary 10, secondary 7, tertiary 4) |
-| Technographic | 10 | must_have_tech_hits 0 = 0 points, 1 = 5 points, 2+ = 10 points (Positive-stack coverage proxies first must-have and second compliance-relevant integration); competitor tool present adds a displacement flag, not points |
+| Company fit | 40 | Industry 15 (core 15, adjacent 8, other 0) + size 15 (agencies 5-50 and in-house 10-200: 15; 2-4 or 51-200: 11; other known: 5) + geo 10 (primary 10, secondary 7, tertiary 4) |
+| Technographic | 10 | positive-stack hits 0 = 0 points, 1 = 5 points, 2+ = 10 points; a competitor tool (Clay and similar) is a displacement flag, not points |
 | Signals | 30 | Sum of signal points in [signals.md](signals.md), capped at 30 |
 | Persona | 20 | Verified primary buyer 20, verified secondary 10, unverified 3, RESEARCH_HOLD 0 |
 
-**Tiers:** A at 72 or above (gets outreach draft), B 50-71, C below 50. RESEARCH_HOLD caps the account at B. **Why-now gate (2026-11-25): Tier A also needs at least one scored `trigger` signal (a dated event; see [signals.md](signals.md)). A high-scoring account with only context signals is capped at B: good fit, no reason to contact now.** Triggers older than 30 days earn half points. Retune cutoffs after the 20-account pilot.
-Every scored row needs a 1-2 sentence reason naming the top drivers.
+**Tiers:** A at 72 or above, B 50-71, C below 50. RESEARCH_HOLD caps the account at B. **Why-now gate: Tier A also needs at least one scored `trigger` signal. A high-scoring account with only context signals is capped at B.** Triggers older than 30 days earn half points. Outreach drafts are produced for every verified, relevant, non-excluded contact in all tiers (user rule 2026-12-01); tiers prioritise, they do not gate drafting. Every scored row needs a 1-2 sentence reason naming the top drivers.
 
-### Implementation conventions (2026-11-25)
-Technographic mapping is a proposed assumption, implemented at the user’s explicit request; validate after the pilot. Competitor tools never earn points. No contract columns changed: fit_score = company fit + technographic (0-50); total = fit_score + signal_points + persona_points. Reasons break out each component.
-
-Industry aliases (case/punctuation normalized): core = B2B SaaS, SaaS, Computer Software, Software Development, Financial Services, Fintech, Healthcare, Hospital & Health Care, Hospitals and Health Care, Health Tech, Healthtech, Insurance, Insurtech; adjacent = Information Security, Cybersecurity, Computer and Network Security, Data Security Software Products, Education, Edtech, Government Contractor, Gov Contractor. Others/unknown earn 0. Size 100-999 earns 15; 20-99 or 1000-10000 earns 11; other known sizes earn 5; unknown earns 0; under 10 excluded. Geo must name a country: US/USA/United States/Canada 10; UK/United Kingdom/Ireland/Germany/Netherlands/Sweden/Norway/Denmark/Finland/Iceland/France 7; Australia/New Zealand/Singapore 4; unknown/other 0. City-only geography requires upstream normalization.
-
-Exclusions retain arithmetic totals for audit but always tier C EXCLUDED. The script checks own_product_tech, listed competitor/public-customer names and domain labels, under 10 FTE, missing website and agency/staffing industries. Partners, excluded parent relationships and B2C without reviews require upstream cleanup and human review; these cannot be established from the supplied fields alone. Malformed numeric/persona fields fail rather than guess. RESEARCH_HOLD caps A to B and never promotes C.
+### Implementation conventions
+Industry aliases (case/punctuation normalized): core = Marketing Services, Advertising Services, Business Consulting and Services, IT Services and IT Consulting, Software Development, Computer Software, SaaS, B2B SaaS; adjacent = Financial Services, Fintech, Information Services, Technology Information and Internet, Internet Marketplace Platforms. Others/unknown earn 0. Size 5-50 earns 15; 2-4 or 51-200 earns 11; other known sizes earn 5; unknown earns 0; under 2 excluded. Geo must name a country: US/USA/United States/Canada/UK/United Kingdom/Ireland 10; Germany/Netherlands/France/Spain/Italy/Sweden/Norway/Denmark/Finland/Estonia/Australia/New Zealand/Israel/United Arab Emirates 7; Singapore/India/Poland/Portugal/South Africa/Brazil/Mexico 4; unknown/other 0. City-only geography requires upstream normalization.
+[assumption] Several of these thresholds are hard-coded in scripts/scoring/score_accounts.py (size bands, the under-10 exclusion, the agency exclusion). They must be changed to read this file before a real run.
 
 ## Discovery lanes (Clay search settings)
-Measured on runs int-1 to int-3 (2026-11-25). Clay has no fintech/healthtech/"regulated buyers" labels, and firmographic filters alone returned weak fits (Stack Overflow, IT-services firms). The strong evidence is behaviour, so discovery runs one search per lane, tags each row with the lanes it matched, and the ranker puts multi-lane companies first. [source: Clay search-companies]
-**Base filter (every lane):** industry in ("Software Development", "Financial Services", "Insurance", "Hospitals and Health Care", "Computer and Network Security", "Data Security Software Products") and estimated_employee_count >= 100 and estimated_employee_count <= 999 and locations.any(country_name in ("United States", "Canada", "United Kingdom", "Ireland") and is_headquarters = true)
-- **Lane `fit`** (weight 0): the base filter alone, with `description contains ("SaaS", "fintech", "healthtech", "insurtech", "payments", "compliance")`. A filler lane when the others come up short.
-- **Lane `hiring`** (weight 3): base filter and `jobs.exists(job_title is_similar_to ("GRC Analyst", "Security Compliance Manager", "Head of GRC", "Information Security Compliance Manager", "Compliance Program Manager") and job_still_open = true and job_posted_date >= today() - interval 60 days)`. Proven buying activity; the open role is also the stage 3 `hire_grc` signal, whose window is 60 days, so the lane uses the same 60 (a 90-day lane would surface roles stage 3 then drops as stale). Supply is small: int-3 returned only 20 companies in total, so the `tech` and `fit` lanes carry the volume.
-- **Lane `tech`** (weight 2): base filter and `technographics.any(vendor in ("Vanta", "Secureframe", "Sprinto", "Hyperproof", "Thoropass", "Scrut"))`. Mid-market companies that already run a compliance tool (displacement targets).
-- **Lane `buyer`** (weight 1): base filter and `people.exists(job_title is_similar_to ("CISO", "Head of Security", "Head of GRC", "Director of Security Compliance") and is_current = true and seniority in ("C-suite", "VP", "Director"))`. Weak and noisy on its own (it also returns investment firms), but guarantees stage 4 has someone to find.
-- Clay enum notes: seniority is spelled "C-suite"; "Computer Software" is rejected; the `locations` array comes back empty, so HQ is only enforced by the query. `employee_count` and the `size` bucket can disagree; keep the number.
-- Not expressible in Clay: customer type (enterprise or regulated buyers), compliance need, funding stage Series B to D.
-- Drop as noise: investment firms (description mentions private equity, venture capital, assets under management, or investment firm) and rows whose `size` bucket starts above 5,000 (a parent company sharing a name).
+These lanes are drafted from Loopster's pages and have not been measured. [assumption: validate on a first small run]
+**Base filter (every lane):** industry in ("Marketing Services", "Advertising Services", "Business Consulting and Services", "IT Services and IT Consulting", "Software Development") and estimated_employee_count >= 2 and estimated_employee_count <= 200 and locations.any(country_name in ("United States", "Canada", "United Kingdom", "Ireland", "Germany", "Netherlands", "France", "Spain", "Australia") and is_headquarters = true)
+- **Lane `fit`** (weight 0): the base filter alone, with `description contains ("outbound", "lead generation", "cold email", "LinkedIn outreach", "appointment setting", "demand generation", "go-to-market", "GTM")`. A filler lane when the others come up short.
+- **Lane `hiring`** (weight 3): base filter and `jobs.exists(job_title is_similar_to ("GTM Engineer", "Growth Engineer", "Revenue Operations", "Sales Operations", "Outbound Specialist", "SDR", "Lead Researcher") and job_still_open = true and job_posted_date >= today() - interval 60 days)`. Open GTM roles are also the `hire_gtm_engineer` and `hiring_burst` signals (window 60 and 45).
+- **Lane `tech`** (weight 2): base filter and `technographics.any(vendor in ("Clay", "HeyReach", "Instantly", "Smartlead", "Apollo"))`. Companies already running a credit-based data tool or a sending stack. [assumption: confirm these vendor names exist in Clay's technographics]
+- **Lane `buyer`** (weight 1): base filter and `people.exists(job_title is_similar_to ("Founder", "GTM Engineer", "Head of Growth", "Head of Outbound") and is_current = true)`. Weak and noisy on its own; guarantees stage 4 has someone to find.
+- Clay enum notes: carry over from earlier runs: seniority is spelled "C-suite"; the `locations` array can come back empty so HQ is only enforced by the query; keep the numeric `employee_count` when it disagrees with the `size` bucket.
+- Drop as noise: investment firms and rows whose `size` bucket starts above 5,000.
 
 ## Discovery ranking keywords
-Clay's filters already force industry, size and country, so every row ties on company fit. Discovery breaks ties with the company's own description: each distinct term below found in it adds one point (max 3), best first. [assumption: tune against review outcomes]
-- Positive terms: SOC 2, compliance, regulated, security, trust, risk, privacy, healthcare, bank, insurance, enterprise, payments, GDPR, HIPAA
-
+Clay's filters already force industry, size and country, so most rows tie on company fit. Discovery breaks ties with the company's description: each distinct term below found adds one point (max 3), best first. [assumption: tune against review outcomes]
+- Positive terms: outbound, lead generation, cold email, LinkedIn, GTM, go-to-market, appointment setting, Clay, SDR, demand generation, revenue operations, enrichment

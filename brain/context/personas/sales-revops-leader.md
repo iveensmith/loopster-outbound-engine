@@ -1,12 +1,12 @@
-# Sales / RevOps leader
-**Role in deal:** Secondary champion for Trust Center and AIQA
-**Typical titles:** VP Sales, Head of Sales Engineering, Director of Revenue Operations, Head of Solutions Consulting, Chief Revenue Officer
-**Best for signals:** questionnaire_pain
-**Goals:** Shorten enterprise sales cycles; get security reviews off the critical path
-**Pains:** Deals stall in security review; sales engineers answer the same questions repeatedly
-**Triggers:** Enterprise pipeline growing; losing deals at security stage; sales engineer hiring for questionnaire load
-**Objections:** This is a security tool, not mine; CRM integration effort; who maintains the knowledge base
-**Language they use:** deal velocity, security review, questionnaires, revenue influenced, self-serve trust
+# Revenue operations / sales leader
+**Role in deal:** Secondary: approver or tool owner at in-house teams
+**Typical titles:** Head of Revenue Operations, Director of Revenue Operations, VP Revenue Operations, Head of Sales Operations, Revenue Operations Manager, Sales Operations Manager, RevOps Manager, Chief Revenue Officer, VP Sales, Head of Sales
+**Best for signals:** new_leader, hiring_burst, funding, tool_change, tool_in_job, competitor_change
+**Goals:** Clean data in the CRM; one enrichment source; lower tool spend
+**Pains:** Duplicate data vendors; credit-based bills; routing and enrichment gaps; CRM sync work
+**Triggers:** A tool consolidation review; a new CRM; funding and a hiring wave
+**Objections:** Security and data-handling review; CRM sync reliability; switching cost
+**Language they use:** CRM hygiene, enrichment, routing, sync, stack consolidation
 **Verification rules (pipeline):** currently at the company (confirmed within 6 months); title matches the list above; work email from a provider, never guessed. If no person passes the first two, mark RESEARCH_HOLD.
-**Disqualify:** interns, recruiters, advisors, anyone at a competitor or Drata partner.
-**Sources:** [source: https://drata.com/customers, gtm-brain MCP]. Triggers, objections and language beyond the sources are [assumption].
+**Disqualify:** interns, recruiters, advisors, anyone at a competitor or a Loopster partner.
+**Sources:** [assumption] persona drawn from Loopster's integrations (HubSpot, Salesforce, Attio) and GTM-team page; confirm.

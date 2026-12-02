@@ -1,17 +1,5 @@
-# GTM stack
-## Pipeline tools
-| Tool | Role | Connected |
-|---|---|---|
-| gtm-brain MCP (Supabase edge function) | Read-only company context, layers, motions | yes (saved environment credential) |
-| Clay | Company and contact search, enrichment | yes |
-| Sumble | Tech stack, hiring, priority signals | yes (500-credit guard) |
-| Firecrawl | Web scrape/search, Alexandria providers (jobs, funding, people) | yes |
-| Apollo | Contact data | needs sign-in |
-| Apify | Discovery scrapes | not connected |
-| Gmail / Google Sheets / Slack | Review and distribution | available, not used by the pipeline (drafts only) |
-
-## Drata's own GTM stack (observed)
-- Qualified AI chat agent "Jamie AI" on drata.com. [source: https://drata.com]
-- Ashby for recruiting. [source: https://jobs.ashbyhq.com/drata]
-- CRM and sequencer unknown. [assumption: Salesforce likely, since Drata sells a Salesforce integration] Confirm with the team before any export.
-**System of record [assumption]:** CRM for accounts and contacts; this repo for ICP, signals and messaging; `runs/` for pipeline output (not committed).
+# Stack and system of record
+Known from public pages (2026-12-02): app.loopster.ai (product), docs.loopster.ai (API and MCP docs), loopster.ai site with YouTube tutorials (25-video playlist), Cal.com booking link, Typeform form, Tolt affiliate program (loopster.tolt.io), CookieYes consent. [source: loopster.ai links]
+**CRM and sequencer used by Loopster's own team:** TODO: unknown. Likely HeyReach-adjacent tooling, but do not assume. Confirm with the owner.
+**This pipeline's tools:** Clay (company and people search), Sumble (tech stack, jobs, events), Firecrawl (pages and posts with citations), Google Sheets review sheet, Claude Code agents. Drafts only; nothing is sent from the pipeline.
+**Loopster as a data source for the pipeline:** Loopster has a REST API and hosted MCP. Using it inside the pipeline is possible but not wired; decide before any run.
