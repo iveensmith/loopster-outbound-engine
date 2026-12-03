@@ -67,5 +67,19 @@ class Lookalike(unittest.TestCase):
         self.assertEqual(set(ranked[0][2]), {"company_name", "domain", "linkedin_url", "industry", "hq_location", "employee_count", "source", "source_ref"})
         self.assertIn("similarity", (d / "01a_lookalikes.csv").read_text())
 
+class TestimonialSeed(unittest.TestCase):
+    def test_public_testimonial_seed_is_a_valid_seed_with_sources(self):
+        seed = ROOT / "seeds/testimonial-customers.csv"
+        wins = lk.load_wins(seed)
+        self.assertGreaterEqual(len(wins), 3)
+        for w in wins:
+            self.assertNotIn("example", w["domain"])
+            self.assertIn("Read 2026-12-03", w["notes"]); self.assertIn("Testimonial on loopster.ai", w["notes"])
+        # every testimonial customer is a public logo in icp.md, so it is dropped from lookalike results
+        icp = (ROOT / "brain/context/icp.md").read_text()
+        for w in wins: self.assertIn(w["company_name"], icp)
+        kept, dropped = lk.rank(wins, [[cand("Scalantec", "scalantec.com", "Business Consulting and Services", "5", "Berlin, Germany")]])
+        self.assertEqual(kept, []); self.assertEqual(dropped[0][1], "closed-won customer")
+
 if __name__ == "__main__":
     unittest.main()

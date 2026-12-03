@@ -5,7 +5,7 @@ Run id and notes: $ARGUMENTS
 
 Orchestrate the pipeline by invoking these subagents ONE AT A TIME, in order, passing the run id (and any notes) to each. After each, confirm its output file exists and is non-empty before continuing; if not, stop and report.
 
-0. Optional: if `private/closed-won.csv` exists, run gtm-lookalike first → 00_win_profile.json, lookalike_page.json, 01a_lookalikes.csv. If it does not exist, skip this step and say so in the final summary. Never block the run on it.
+0. Optional lookalike route: if `private/closed-won.csv` or `seeds/testimonial-customers.csv` exists, run gtm-lookalike first → 00_win_profile.json, lookalike_page.json, 01a_lookalikes.csv. It seeds from closed-won deals when present, otherwise from the agencies that give Loopster public testimonials. If neither exists, skip this step and say so in the final summary. Never block the run on it.
 1. gtm-discovery → 01_candidates.csv (it merges lookalike_page.json when present)
 2. gtm-cleanup → 02_clean.csv
 3. gtm-signals → 03_signals.csv

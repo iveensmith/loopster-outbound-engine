@@ -9,3 +9,4 @@ One line per change: date, what, which note.
 2026-12-02: Pilot loopster-1 showed the hiring lane returns staffing firms and off-ICP software companies; discovery now ranks by ICP language in the description first and drops staffing and recruiting descriptions.
 2026-12-02: Pilot discovery fixes: partners excluded in ranking, agency terms +2, wider excluded words, size-bucket and private-equity false positives fixed.
 2026-12-02: Pilot run loopster-4 (20 companies, Firecrawl, Clay email lookups, Sumble): 5 draft sequences, 0 Tier A (no dated triggers). Validator gate 0 = no gate; Clay bulk-enrich caution added to the persona prompt.
+2026-12-03: Added the testimonial-seeded lookalike route: seeds/testimonial-customers.csv, gtm-lookalike fallback seed, /gtm-run step 0; see insights/2026-12-03-testimonial-lookalike-lane.md.
