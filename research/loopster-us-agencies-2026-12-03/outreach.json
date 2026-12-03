@@ -1,300 +1,229 @@
 {
-  "status": "Drafts only; no messages sent",
-  "date": "2026-12-02",
+  "updated_on": "2026-12-03",
+  "status": "DRAFT — not sent",
+  "basis": "Latest user-pasted sequence adapted to actual contacts; nine Clay versions and one ZoomInfo version. Sunii was a sample name.",
+  "proof_source": "https://loopster.ai/",
+  "walkthrough": "User-authorized draft offer; video must be ready before separately authorized sending.",
   "drafts": [
     {
+      "person_id": "USP01",
       "company_id": "US01",
       "name": "Rees Bayba",
-      "subject": "coverage before paid fallbacks",
-      "body": "Find usable emails your first source misses before paying for fallback lookups. Database emails are included in the platform subscription; keep your existing verification gate for comparison. Worth testing incremental coverage on one client list?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "Astra GTM",
+      "email": "rees@astragtm.io",
+      "subject": "your clay credits",
+      "body": "Hi Rees, when you start a new client list in Clay, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "data for the next build",
-          "body": "Rees, another useful angle for client builds: save an enrichment chain as a function, then call it from Claude or Codex. That gives the next workflow reusable steps instead of another manual setup. Is reusing those builds a priority?",
-          "word_count": 39
+          "subject": "data for each client",
+          "body": "Rees, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on data for agent builds. If changing a working stack is the hesitation, the trial can be evaluated on a separate list before touching live client workflows. Worth exploring, or should I leave it here?",
-          "word_count": 39
+          "body": "Rees, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "b142f2c2-d639-4085-b89f-90c1201dcf69",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. MCP/Claude operator, publicly praises Clay. Lead with testable data economics, not unique MCP access or assumed pain.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "revised": true,
-      "word_count": 43,
-      "signal_rationale": "Already uses a free first-pass source (Blitz) and verification. Test incremental email coverage before paid fallback steps; do not assume all data costs money or claim universal savings."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP02",
       "company_id": "US02",
       "name": "Dean Fiacco",
-      "subject": "before the paid waterfall",
-      "body": "See whether database emails included in the platform subscription could improve campaign margin before paid waterfall steps. Export results to Smartlead; premium lookups remain separate. Worth comparing cost per usable email against your current process?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "Beanstalk Consulting",
+      "email": "dean@beanstalkconsulting.co",
+      "subject": "your clay credits",
+      "body": "Hi Dean, when you build a client list in Clay, do you count credits before running the enrichment waterfall?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "cost per usable email",
-          "body": "Dean, for recurring campaigns, account changes offer another way to decide who to contact: track hiring, funding and job moves, with charges per signal found. That is separate from email enrichment. Is adding a timely reason to contact accounts a priority?",
-          "word_count": 41
+          "subject": "data for each client",
+          "body": "Dean, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on enrichment costs. If your current waterfall already performs well, a separate trial list can check whether included data adds enough coverage to justify another tool. Worth a comparison, or should I leave it here?",
-          "word_count": 39
+          "body": "Dean, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "b1415f8e-f3a3-4987-9047-6e9a4d4b137d",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Explicit sequencing/pay-on-valid expertise; existing optimized process and Clay endorsement. Cost comparison, not rescue claim.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "revised": true,
-      "word_count": 43,
-      "signal_rationale": "Optimize cost per usable email before the paid waterfall; Smartlead delivery is explicitly in the job description. Hiring is current, but not proven newly posted."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP03",
       "company_id": "US03",
       "name": "Scott Lichtenstein",
-      "subject": "repeatable client lists",
-      "body": "Make the next client list easier to budget: database work emails included in the platform subscription, with premium lookups priced separately. Compare coverage on one campaign before deciding whether the economics work for you. Worth testing?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "BuyerSight",
+      "email": "scott@buyersight.io",
+      "subject": "your clay credits",
+      "body": "Hi Scott, when you start a new client list in Clay, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "repeatable client lists",
-          "body": "Scott, reusable enrichment steps could also shorten setup for the next campaign. Save the chain as a function and call it through API or MCP, rather than rebuilding each step. Is making list preparation more repeatable a priority?",
-          "word_count": 38
+          "subject": "data for each client",
+          "body": "Scott, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on client list preparation. If data quality is the hesitation, use a separate trial list to check matches and usable emails against your existing process. Worth evaluating, or should I leave it here?",
-          "word_count": 37
+          "body": "Scott, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "d01cf40c-a07d-4c52-bcd9-56bfb28fac0a",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Managed outbound agency and past Clay hiring evidence; no current cost complaint or hiring trigger claimed.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 44,
-      "signal_rationale": "Repeatable, clean client lists for existing GTM engineering workflow; no new-team or new-hire claim."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP04",
       "company_id": "US04",
       "name": "Nick Abraham",
-      "subject": "emails before extra research",
-      "body": "Keep more campaign budget for reaching buyers: check database emails included in the platform subscription before paying for extra enrichment. Compare cost per usable contact before adding more research. Worth testing one campaign list?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "Leadbird",
+      "email": "nick@leadbird.io",
+      "subject": "your clay credits",
+      "body": "Hi Nick, when you build a client list in Clay, do you count credits before enriching it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "emails before extra research",
-          "body": "Nick, timing can add relevance beyond another personalization field. Track account hiring, funding and job changes, with charges per signal found, and use those events to choose who enters a campaign. Is better account timing a priority?",
-          "word_count": 37
+          "subject": "data for each client",
+          "body": "Nick, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on campaign data costs. If another platform feels like more complexity, you can evaluate the trial on one separate list before changing your delivery process. Worth checking the economics, or should I leave it here?",
-          "word_count": 39
+          "body": "Nick, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "d4e58d62-a77d-45d0-944a-fba49afc8e80",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Historical satire about overengineered Clay personalization; not personal spend. Emphasize useful emails and economics, not fabricated financials.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 42,
-      "signal_rationale": "Useful contact coverage before optional extra research, while retaining the existing verification process. No need to claim a new GTM team."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP05",
       "company_id": "US05",
       "name": "John Karsant",
-      "subject": "data for the whole team",
-      "body": "Give the whole team access to contact data without paying for extra seats. Emails from the platform's database are included in the subscription; premium lookups cost extra. Worth checking coverage against your current provider?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "LevelUp Leads",
+      "email": "john@levelupleads.io",
+      "subject": "your clay credits",
+      "body": "Hi John, when you start a new client list in Clay, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "data for the whole team",
-          "body": "John, another way to control data spend is to check the included database first, then use premium providers only for gaps. Each paid step shows its dollar price before it runs. Is making those costs easier to inspect a priority?",
-          "word_count": 40
+          "subject": "data for each client",
+          "body": "John, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on team access to contact data. If coverage is the hesitation, the trial lets you evaluate a separate list before considering any change to your provider. Worth a comparison, or should I leave it here?",
-          "word_count": 39
+          "body": "John, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "15e548b8-44a9-4432-8eb1-252ca357f414",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. 30 Nov post directly discusses historical teammate credit gating, provider unnamed. No claim Clay caused it or current dissatisfaction.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 42,
-      "signal_rationale": "Keep the recent founder seat-access/data-credit discussion as main angle. Do not claim a freshly opened SDR role or all 17 tools as live subscriptions."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP06",
       "company_id": "US06",
       "name": "Matthew Iovanni",
-      "subject": "reuse the next build",
-      "body": "Reuse a working enrichment chain in your next workflow instead of rebuilding it. Save the steps as a function, callable through API or MCP, with database emails included in the platform subscription. Premium lookups remain separate. Worth evaluating?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "FullFunnel",
+      "email": "matthew@fullfunnel.co",
+      "subject": "your clay credits",
+      "body": "Hi Matthew, when you start a new client list in Clay, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "reuse the next build",
-          "body": "Matthew, separate client workspaces can also keep data and permissions organized under one subscription on Unlimited. Premium data and AI remain additional usage costs. Is consolidating client delivery into fewer platform subscriptions something you are evaluating?",
-          "word_count": 36
+          "subject": "data for each client",
+          "body": "Matthew, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on reusable enrichment workflows. If your Clay builds already work well, evaluate a separate trial workflow before considering changes to production. The question is whether the data and build economics add value. Worth exploring, or should I leave it here?",
-          "word_count": 44
+          "body": "Matthew, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "944a0ff9-c79d-42fa-956f-96476cd16ecb",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Clay advocate and builds with Claude/n8n. Reuse/deployment angle instead of assumed price frustration.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 46,
-      "signal_rationale": "Reusable enrichment steps inside established client delivery, not Clay dissatisfaction or current hiring urgency."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP07",
       "company_id": "US07",
       "name": "Patrick Spychalski",
-      "subject": "before the paid waterfall",
-      "body": "Keep client enrichment costs visible: check database emails included in the platform subscription before your paid waterfall. Your provider keys can handle gaps, with their bills payable directly. Worth comparing on one client dataset?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "The Kiln, a 2X company",
+      "email": "patrick@thekiln.com",
+      "subject": "your clay credits",
+      "body": "Hi Patrick, when a client’s Clay table grows, do you check credits before running more enrichment?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "before the paid waterfall",
-          "body": "Patrick, reusable functions offer a second angle: save an enrichment chain once, then let Claude or Codex run it through MCP for another workflow. Database coverage still needs testing for each market. Is that useful for your client builds?",
-          "word_count": 39
+          "subject": "data for each client",
+          "body": "Patrick, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on client data economics. If replacing Clay is the concern, a separate trial list can establish whether another data source adds value before you consider any workflow change. Worth testing, or should I leave it here?",
-          "word_count": 40
+          "body": "Patrick, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "ee31de13-c1a0-4f56-b62d-40266e972c8a",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Podcast confirms client Clay credit costs but he already solves using BYOK and strongly advocates Clay. Acknowledge existing expertise; no switch assumption.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 42,
-      "signal_rationale": "Incremental coverage and a complementary data component before paid BYOK waterfall, acknowledging existing Clay expertise."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP08",
       "company_id": "US08",
       "name": "Blake Johnston",
-      "subject": "bulk lists through claude",
-      "body": "Build and enrich prospect lists from Claude or Codex through API and MCP, with database emails included in the platform subscription. Test one batch against your volume and coverage requirements before committing. Worth evaluating?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "OutboundView",
+      "email": "blake.johnston@outboundview.com",
+      "subject": "your zoominfo credits",
+      "body": "Hi Blake, when you start a new client list in ZoomInfo, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "bulk lists through claude",
-          "body": "Blake, for phone-led campaigns, database mobile numbers are included on Scale and Unlimited; premium providers remain extra. A separate list can test whether that coverage meets your calling needs. Is evaluating another phone-data source a priority?",
-          "word_count": 36
+          "subject": "data for each client",
+          "body": "Blake, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on agent-driven list building. If bulk limits are the concern, API quotas still apply, so the useful test is your expected batch size and throughput. Worth checking against those requirements, or should I leave it here?",
-          "word_count": 40
+          "body": "Blake, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "500b1c68-6db1-4c85-8583-2d42fd238a15",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Actual ZoomInfo/Claude bulk limitation post; no Clay complaint. Do not promise unlimited API throughput.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "word_count": 42,
-      "signal_rationale": "Bulk agent-driven list enrichment and coverage, with quotas acknowledged. Do not imply a Clay problem."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP09",
       "company_id": "US09",
       "name": "David Kreiger",
-      "subject": "keep sdrs on the phone",
-      "body": "Keep list preparation with your delivery team so SDRs can focus on calling. Database emails are included in the platform subscription; premium data costs extra. Worth comparing coverage on one campaign list before changing anything?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "SalesRoads",
+      "email": "david@salesroads.com",
+      "subject": "your clay credits",
+      "body": "Hi David, when you research target accounts in Clay, do you count credits before enriching them?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "data before the first dial",
-          "body": "David, account changes can also guide which prospects enter a calling campaign. Track hiring, funding and job moves, with charges per signal found, rather than using a static list alone. Is adding those timing cues a priority?",
-          "word_count": 37
+          "subject": "data for each client",
+          "body": "David, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on calling-list data. If another source adds complexity, a separate trial list can check coverage before you change a working research process. No assumption that it replaces your current stack. Worth evaluating, or should I leave it here?",
-          "word_count": 42
+          "body": "David, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "2b21517c-9554-4fdd-bff1-ac1f536ff0be",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Founder praises Clay research and phone-led service. Coverage test with plan limits, not credit-pain pitch.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "revised": true,
-      "word_count": 43,
-      "signal_rationale": "Keep list preparation in delivery operations so SDRs focus on calling; do not congratulate a confirmed 30-day hire or pitch an assumed Clay price problem."
+      "status": "DRAFT — not sent"
     },
     {
+      "person_id": "USP10",
       "company_id": "US10",
       "name": "Daniel Paul",
-      "subject": "repeatable builds for gtmes",
-      "body": "Give GTM builders a repeatable enrichment step for HubSpot workflows: database emails included in the platform subscription, callable from Claude Code through MCP. Premium data and AI remain extra. Worth evaluating for the next build?\n\nP.S. 1,000 free trial records; no card required.",
+      "company": "demandDrive",
+      "email": "daniel.paul@demanddrive.com",
+      "subject": "your clay credits",
+      "body": "Hi Daniel, when you start a new client list in Clay, do you count credits before you enrich it?\n\nProspeqt, another outbound agency, reports 2× faster builds with Loopster, without being stuck in the UI.\n\nCan I send a 60-second walkthrough showing how it works?",
       "followups": [
         {
           "touch": 2,
-          "subject": "separate clients, one plan",
-          "body": "Daniel, repeatable client delivery is another angle: save an enrichment chain as a function and reuse it in another workflow, rather than rebuilding each step. API and MCP can run those functions too. Is reducing repeated setup work a priority?",
-          "word_count": 40
+          "subject": "data for each client",
+          "body": "Daniel, one thing I didn’t mention: database emails are included in the monthly fee, so you’re not buying more credits for every client list. Workflows says this helps protect its margins.\n\nWant me to send the 60-second walkthrough?"
         },
         {
           "touch": 3,
           "subject": "last note from me",
-          "body": "Last note from me on client workspace costs. If disrupting established Clay delivery is the hesitation, a separate trial workflow can test whether the economics justify another platform. Worth exploring for a future project, or should I leave it here?",
-          "word_count": 40
+          "body": "Daniel, last note from me. If changing tools feels like more work, the walkthrough lets you see how it works before deciding whether to try anything.\n\nShould I send it over, or leave it here?"
         }
       ],
-      "rowId": "fde7c35d-903c-499c-9d68-00af5abec4c3",
-      "original_selection": "Compared with conditional_fit; selected a concrete buyer outcome and self-serve evaluation. Result-first rejected because no approved comparable quantitative proof. Company Clay Studio partnership; larger secondary account. Future-build test, no dissatisfaction claim.",
-      "source_refs": [
-        "https://loopster.ai/",
-        "https://loopster.ai/agencies",
-        "https://docs.loopster.ai/api-reference/mcp/overview"
-      ],
-      "revised": true,
-      "word_count": 43,
-      "signal_rationale": "Timely fit for reusable enrichment in Claude Code/MCP and HubSpot delivery while hiring GTM/RevOps builders. Remains a larger strategic account, not automatically a better size fit."
+      "status": "DRAFT — not sent"
     }
   ]
 }

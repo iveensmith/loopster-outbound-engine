@@ -1,0 +1,1193 @@
+{
+  "exported_on": "2026-12-03",
+  "tables": {
+    "companies": {
+      "id": "dda2b4df-8cd7-47fa-9e10-bbf3cd54bc45",
+      "title": "Loopster | Companies | US 10",
+      "autoplay": false,
+      "columns": [
+        {
+          "id": "col_company_id",
+          "header": "company id",
+          "order": 0,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "name",
+          "header": "Company",
+          "order": 1,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "domain",
+          "header": "Website",
+          "order": 2,
+          "type": "manual",
+          "dataShape": "url",
+          "description": null
+        },
+        {
+          "id": "location",
+          "header": "Location",
+          "order": 3,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "country",
+          "header": "Country",
+          "order": 4,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_hq_provider",
+          "header": "hq provider",
+          "order": 5,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_hq_source_call_id",
+          "header": "hq source call id",
+          "order": 6,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_hq_linkedin_url",
+          "header": "LinkedIn URL",
+          "order": 7,
+          "type": "manual",
+          "dataShape": "url",
+          "description": null
+        },
+        {
+          "id": "col_provider_employee_range",
+          "header": "Employee range",
+          "order": 8,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "service",
+          "header": "Description",
+          "order": 9,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_clay_evidence_url",
+          "header": "clay evidence url",
+          "order": 10,
+          "type": "manual",
+          "dataShape": "url",
+          "description": null
+        },
+        {
+          "id": "col_why_loopster_fit",
+          "header": "Why Loopster Fits",
+          "order": 11,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_alpha_combination",
+          "header": "Evidence",
+          "order": 12,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_cost_owner",
+          "header": "Agency Cost for Tools",
+          "order": 13,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "risks",
+          "header": "Risks",
+          "order": 14,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_retrieved_on",
+          "header": "retrieved on",
+          "order": 15,
+          "type": "manual",
+          "dataShape": "date",
+          "description": null
+        },
+        {
+          "id": "col_website_firecrawl_check",
+          "header": "website firecrawl check",
+          "order": 16,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_1b69519c293f",
+          "header": "preview fit score",
+          "order": 17,
+          "type": "manual",
+          "dataShape": "number",
+          "description": null
+        },
+        {
+          "id": "col_ce438a35cc78",
+          "header": "components",
+          "order": 18,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_52e841e7e792",
+          "header": "timing",
+          "order": 19,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_a548812d124a",
+          "header": "buying intent",
+          "order": 20,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_286dc8aff654",
+          "header": "score reason",
+          "order": 21,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_b5e43209231b",
+          "header": "review flag",
+          "order": 22,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_37a9bfb474c9",
+          "header": "evidence priority",
+          "order": 23,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_ce8ad8d672e0",
+          "header": "linkedin findings",
+          "order": 24,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_ab10cc3c5bd9",
+          "header": "linkedin source",
+          "order": 25,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_53dcbb15ccb3",
+          "header": "podcast findings",
+          "order": 26,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_66fabd68c454",
+          "header": "evidence checked on",
+          "order": 27,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_2aad8d3c50fd",
+          "header": "coverage limits",
+          "order": 28,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_69855dd7c902",
+          "header": "rubric",
+          "order": 29,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_257c11eff2f8",
+          "header": "GTM team evidenced",
+          "order": 30,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": "True only when an existing GTM engineering team/service is evidenced; false means not confirmed."
+        },
+        {
+          "id": "col_4710fa354441",
+          "header": "new GTM team 30d confirmed",
+          "order": 31,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": "Requires explicit dated new-team formation within window; hiring alone does not qualify."
+        },
+        {
+          "id": "col_9f17d8d1f6fe",
+          "header": "GTM hiring 30d confirmed",
+          "order": 32,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": "Relevant GTM/RevOps vacancy, dated employer hiring post within window, and live application."
+        },
+        {
+          "id": "col_350dd28237ff",
+          "header": "leadgen hiring 30d supported",
+          "order": 33,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": "Relevant open leadgen/SDR role with a precise recent date. May use provider date; inspect evidence notes."
+        },
+        {
+          "id": "col_b76679e02e2e",
+          "header": "recent hire 30d confirmed",
+          "order": 34,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": "Requires relevant current employment and a precise role-start date in window. Month-only starts do not qualify."
+        },
+        {
+          "id": "col_f7e1ec3d7899",
+          "header": "hiring signal status",
+          "order": 35,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "False in booleans means not confirmed, not proof of no hiring."
+        },
+        {
+          "id": "col_4ff892647322",
+          "header": "open roles and dates",
+          "order": 36,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Roles, date precision, source and application links; dates not established remain unknown."
+        },
+        {
+          "id": "col_b20527fa5347",
+          "header": "recent hires evidence",
+          "order": 37,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Profiles/announcements checked and limitations."
+        },
+        {
+          "id": "col_c37575da28e8",
+          "header": "outbound tools evidenced",
+          "order": 38,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Firsthand delivery/self-report evidence; dated/historical scope retained. Not a contract audit."
+        },
+        {
+          "id": "col_0618cde58e9d",
+          "header": "tools supported or unconfirmed",
+          "order": 39,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Partner badges, recommendations, desired skills and dropped tools are separated from actual use."
+        },
+        {
+          "id": "col_3214d3ced778",
+          "header": "hiring and stack sources",
+          "order": 40,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Primary source URLs and role pages supporting the findings."
+        },
+        {
+          "id": "col_7aa31e7d2ee5",
+          "header": "signal window",
+          "order": 41,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "30-day research window: 2 November to 2 December 2026."
+        },
+        {
+          "id": "col_93064de60f0a",
+          "header": "signals checked on",
+          "order": 42,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Research date."
+        },
+        {
+          "id": "col_8354ca9a493f",
+          "header": "signal personalization angle",
+          "order": 43,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Outcome-led messaging rationale; does not establish buying intent."
+        },
+        {
+          "id": "col_494363f2c747",
+          "header": "boolean signal logic",
+          "order": 44,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Definition of true/false and qualification rules."
+        },
+        {
+          "id": "col_e61caa1fb66a",
+          "header": "Stack summary",
+          "order": 45,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Compact stack context; full evidence and historical/dropped scope retained in research columns."
+        },
+        {
+          "id": "col_ad872d5cb956",
+          "header": "Signal summary",
+          "order": 46,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Compact hiring/mention context. Zero points means no qualifying verified evidence, not proof of absence."
+        },
+        {
+          "id": "col_33e49dcdb63e",
+          "header": "US fit /5",
+          "order": 47,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = US company base/HQ supported; 0 = not established or non-US."
+        },
+        {
+          "id": "col_db15819a14e9",
+          "header": "Size fit /15",
+          "order": 48,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "15 = 11–50 employees (4/5 public customer profiles); 12 = 2–10 or provider band 1–10 with multi-person agency evidence; 8 = 51–200; 3 = 201–500; 0 = unknown, solo or >500. Bands are a small-sample hypothesis, not a published Loopster customer distribution."
+        },
+        {
+          "id": "col_fc6e59ba505b",
+          "header": "Outbound fit /15",
+          "order": 49,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "15 = managed outbound/leadgen specialist; 10 = mixed GTM/engineering/marketing agency delivering outbound; 0 = no supported outbound motion."
+        },
+        {
+          "id": "col_7d68af360644",
+          "header": "Prospect data work /10",
+          "order": 50,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "How strongly the agency's services involve finding prospect details, checking emails or adding company/contact information to client lists. 10 = explicitly offers this work regularly; 5 = prospecting service with weaker evidence of enrichment/research; 0 = not established. This is service fit, not an email accuracy or data-quality score.",
+          "dependencies": []
+        },
+        {
+          "id": "col_ddd436214f5c",
+          "header": "Client delivery /5",
+          "order": 51,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = recurring managed client campaigns or delivery; 0 = not established."
+        },
+        {
+          "id": "col_8ad89eadbe79",
+          "header": "Stack fit /5",
+          "order": 52,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = own delivery page/job/current operator evidence of compatible GTM data/automation tools; 3 = dated firsthand historical use only; 0 = no reliable evidence. Logos/recommendations alone do not qualify."
+        },
+        {
+          "id": "col_a0c5871c77eb",
+          "header": "Tool mentions /5",
+          "order": 53,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = attributable founder/company public discussion of a named outbound tool, whether praise, neutral or criticism; 0 = no attributable mention. Not an intent score; no 30-day gate."
+        },
+        {
+          "id": "col_179822154597",
+          "header": "Credit mentions /5",
+          "order": 54,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = attributable public discussion of credits, credit costs or access restrictions; praise, resolved issues, hypotheticals and criticism all count but type is retained. 0 = none verified. No 30-day gate and no inferred personal spend."
+        },
+        {
+          "id": "col_73a25450285c",
+          "header": "GTM hiring 30d /10",
+          "order": 55,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "10 = dated employer GTM/RevOps hiring announcement within 3 Nov–3 Dec 2026 plus live official role checked 2 Dec; 0 = missing, stale or undated."
+        },
+        {
+          "id": "col_d8eb5eada8f7",
+          "header": "Leadgen hiring 30d /5",
+          "order": 56,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = relevant open SDR/leadgen vacancy with precise posting date in window; provider date + live employer role is accepted with medium confidence explicitly noted; 0 = missing, stale, undated or conflicting recency."
+        },
+        {
+          "id": "col_569530473465",
+          "header": "Recent hires 30d /10",
+          "order": 57,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "10 = relevant current hire with exact start day in window; 0 = none verified or month-only start. SalesRoads November-only start receives 0."
+        },
+        {
+          "id": "col_b44107759f91",
+          "header": "New GTM team 30d /5",
+          "order": 58,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = explicit dated new GTM/engineering team formation in window; 0 = not verified. Existing team or vacancies alone do not qualify."
+        },
+        {
+          "id": "col_d584a4d0d34b",
+          "header": "Verified buyer /5",
+          "order": 59,
+          "type": "manual",
+          "dataShape": "number",
+          "description": "5 = sourced relevant founder/leader with provider-found and separately verifier-valid company-domain email as of 2 Dec; 0 otherwise."
+        },
+        {
+          "id": "col_b89a5a77e3a1",
+          "header": "Total score /100",
+          "order": 60,
+          "type": "task",
+          "dataShape": "number",
+          "description": "Sum of the 13 numeric scoring columns. Prioritization score, not probability of buying; unknown evidence scores zero.",
+          "taskConfig": {
+            "formula": {
+              "expression": "Number(@{col_33e49dcdb63e} || 0) + Number(@{col_db15819a14e9} || 0) + Number(@{col_fc6e59ba505b} || 0) + Number(@{col_7d68af360644} || 0) + Number(@{col_ddd436214f5c} || 0) + Number(@{col_8ad89eadbe79} || 0) + Number(@{col_a0c5871c77eb} || 0) + Number(@{col_179822154597} || 0) + Number(@{col_73a25450285c} || 0) + Number(@{col_d8eb5eada8f7} || 0) + Number(@{col_569530473465} || 0) + Number(@{col_b44107759f91} || 0) + Number(@{col_d584a4d0d34b} || 0)",
+              "description": ""
+            },
+            "taskType": "formula"
+          },
+          "dependencies": [
+            {
+              "columnId": "col_33e49dcdb63e",
+              "required": true
+            },
+            {
+              "columnId": "col_db15819a14e9",
+              "required": true
+            },
+            {
+              "columnId": "col_fc6e59ba505b",
+              "required": true
+            },
+            {
+              "columnId": "col_7d68af360644",
+              "required": true
+            },
+            {
+              "columnId": "col_ddd436214f5c",
+              "required": true
+            },
+            {
+              "columnId": "col_8ad89eadbe79",
+              "required": true
+            },
+            {
+              "columnId": "col_a0c5871c77eb",
+              "required": true
+            },
+            {
+              "columnId": "col_179822154597",
+              "required": true
+            },
+            {
+              "columnId": "col_73a25450285c",
+              "required": true
+            },
+            {
+              "columnId": "col_d8eb5eada8f7",
+              "required": true
+            },
+            {
+              "columnId": "col_569530473465",
+              "required": true
+            },
+            {
+              "columnId": "col_b44107759f91",
+              "required": true
+            },
+            {
+              "columnId": "col_d584a4d0d34b",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "col_d6217645017a",
+          "header": "Priority",
+          "order": 61,
+          "type": "task",
+          "dataShape": "text",
+          "description": "High: 70–100; Medium: 50–69; Low: 0–49. Derived from Total score /100. High means review first, Medium validate/research further, Low park. Not evidence of active buying intent or permission to send.",
+          "taskConfig": {
+            "formula": {
+              "expression": "Number(@{col_b89a5a77e3a1} || 0) >= 70 ? \"High\" : Number(@{col_b89a5a77e3a1} || 0) >= 50 ? \"Medium\" : \"Low\"",
+              "description": ""
+            },
+            "taskType": "formula"
+          },
+          "dependencies": [
+            {
+              "columnId": "col_b89a5a77e3a1",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "887a5f9e-783b-40cc-b13f-c3e7a242a9a8",
+          "isDefault": true,
+          "name": "Compact scores",
+          "order": 1,
+          "sorting": [
+            {
+              "id": "col_b89a5a77e3a1",
+              "desc": true
+            }
+          ],
+          "columnVisibility": {
+            "name": true,
+            "risks": false,
+            "domain": true,
+            "country": true,
+            "service": false,
+            "location": true,
+            "col_company_id": false,
+            "col_cost_owner": false,
+            "col_hq_provider": false,
+            "col_0618cde58e9d": false,
+            "col_179822154597": true,
+            "col_1b69519c293f": false,
+            "col_257c11eff2f8": false,
+            "col_286dc8aff654": false,
+            "col_2aad8d3c50fd": false,
+            "col_3214d3ced778": false,
+            "col_33e49dcdb63e": true,
+            "col_350dd28237ff": false,
+            "col_37a9bfb474c9": false,
+            "col_4710fa354441": false,
+            "col_494363f2c747": false,
+            "col_4ff892647322": false,
+            "col_52e841e7e792": false,
+            "col_53dcbb15ccb3": false,
+            "col_569530473465": true,
+            "col_66fabd68c454": false,
+            "col_69855dd7c902": false,
+            "col_73a25450285c": true,
+            "col_7aa31e7d2ee5": false,
+            "col_7d68af360644": true,
+            "col_8354ca9a493f": false,
+            "col_8ad89eadbe79": true,
+            "col_93064de60f0a": false,
+            "col_9f17d8d1f6fe": false,
+            "col_a0c5871c77eb": true,
+            "col_a548812d124a": false,
+            "col_ab10cc3c5bd9": false,
+            "col_ad872d5cb956": true,
+            "col_b20527fa5347": false,
+            "col_b44107759f91": true,
+            "col_b5e43209231b": false,
+            "col_b76679e02e2e": false,
+            "col_b89a5a77e3a1": true,
+            "col_c37575da28e8": false,
+            "col_ce438a35cc78": false,
+            "col_ce8ad8d672e0": false,
+            "col_d584a4d0d34b": true,
+            "col_d6217645017a": true,
+            "col_d8eb5eada8f7": true,
+            "col_db15819a14e9": true,
+            "col_ddd436214f5c": true,
+            "col_e61caa1fb66a": true,
+            "col_f7e1ec3d7899": false,
+            "col_fc6e59ba505b": true,
+            "col_retrieved_on": false,
+            "col_hq_linkedin_url": false,
+            "col_why_loopster_fit": false,
+            "col_alpha_combination": false,
+            "col_clay_evidence_url": false,
+            "col_hq_source_call_id": false,
+            "col_provider_employee_range": true,
+            "col_website_firecrawl_check": false
+          },
+          "pinnedColumnIds": [
+            "name"
+          ]
+        },
+        {
+          "id": "9ec0f2ac-1e43-49ee-ab09-be0e4be924e9",
+          "isDefault": false,
+          "name": "Research and sources",
+          "order": 2,
+          "columnVisibility": {
+            "name": true,
+            "risks": true,
+            "domain": true,
+            "country": true,
+            "service": true,
+            "location": true,
+            "col_company_id": true,
+            "col_cost_owner": true,
+            "col_hq_provider": true,
+            "col_0618cde58e9d": true,
+            "col_1b69519c293f": false,
+            "col_257c11eff2f8": true,
+            "col_286dc8aff654": true,
+            "col_2aad8d3c50fd": true,
+            "col_3214d3ced778": true,
+            "col_350dd28237ff": true,
+            "col_37a9bfb474c9": true,
+            "col_4710fa354441": true,
+            "col_494363f2c747": true,
+            "col_4ff892647322": true,
+            "col_52e841e7e792": true,
+            "col_53dcbb15ccb3": true,
+            "col_66fabd68c454": true,
+            "col_69855dd7c902": false,
+            "col_7aa31e7d2ee5": true,
+            "col_8354ca9a493f": true,
+            "col_93064de60f0a": true,
+            "col_9f17d8d1f6fe": true,
+            "col_a548812d124a": true,
+            "col_ab10cc3c5bd9": true,
+            "col_b20527fa5347": true,
+            "col_b5e43209231b": true,
+            "col_b76679e02e2e": true,
+            "col_c37575da28e8": true,
+            "col_ce438a35cc78": false,
+            "col_ce8ad8d672e0": true,
+            "col_d6217645017a": true,
+            "col_f7e1ec3d7899": true,
+            "col_retrieved_on": true,
+            "col_hq_linkedin_url": true,
+            "col_why_loopster_fit": true,
+            "col_alpha_combination": true,
+            "col_clay_evidence_url": true,
+            "col_hq_source_call_id": true,
+            "col_provider_employee_range": true,
+            "col_website_firecrawl_check": true
+          },
+          "pinnedColumnIds": [
+            "name"
+          ]
+        }
+      ],
+      "main": {
+        "filters": [],
+        "filterJoinOperator": "and",
+        "sorting": [
+          {
+            "id": "col_b89a5a77e3a1",
+            "desc": true
+          }
+        ],
+        "columnVisibility": {
+          "__rowCreatedAt__": false,
+          "__rowUpdatedAt__": false,
+          "col_company_id": false,
+          "name": true,
+          "domain": true,
+          "location": true,
+          "country": true,
+          "col_hq_provider": false,
+          "col_hq_source_call_id": false,
+          "col_hq_linkedin_url": false,
+          "col_provider_employee_range": true,
+          "service": false,
+          "col_clay_evidence_url": false,
+          "col_why_loopster_fit": false,
+          "col_alpha_combination": false,
+          "col_cost_owner": false,
+          "risks": false,
+          "col_retrieved_on": false,
+          "col_website_firecrawl_check": false,
+          "col_1b69519c293f": false,
+          "col_ce438a35cc78": false,
+          "col_52e841e7e792": false,
+          "col_a548812d124a": false,
+          "col_286dc8aff654": false,
+          "col_b5e43209231b": false,
+          "col_37a9bfb474c9": false,
+          "col_ce8ad8d672e0": false,
+          "col_ab10cc3c5bd9": false,
+          "col_53dcbb15ccb3": false,
+          "col_66fabd68c454": false,
+          "col_2aad8d3c50fd": false,
+          "col_69855dd7c902": false,
+          "col_257c11eff2f8": false,
+          "col_4710fa354441": false,
+          "col_9f17d8d1f6fe": false,
+          "col_350dd28237ff": false,
+          "col_b76679e02e2e": false,
+          "col_f7e1ec3d7899": false,
+          "col_4ff892647322": false,
+          "col_b20527fa5347": false,
+          "col_c37575da28e8": false,
+          "col_0618cde58e9d": false,
+          "col_3214d3ced778": false,
+          "col_7aa31e7d2ee5": false,
+          "col_93064de60f0a": false,
+          "col_8354ca9a493f": false,
+          "col_494363f2c747": false,
+          "col_e61caa1fb66a": true,
+          "col_ad872d5cb956": true,
+          "col_33e49dcdb63e": true,
+          "col_db15819a14e9": true,
+          "col_fc6e59ba505b": true,
+          "col_7d68af360644": true,
+          "col_ddd436214f5c": true,
+          "col_8ad89eadbe79": true,
+          "col_a0c5871c77eb": true,
+          "col_179822154597": true,
+          "col_73a25450285c": true,
+          "col_d8eb5eada8f7": true,
+          "col_569530473465": true,
+          "col_b44107759f91": true,
+          "col_d584a4d0d34b": true,
+          "col_b89a5a77e3a1": true,
+          "col_d6217645017a": true
+        },
+        "pinnedColumnIds": [
+          "name"
+        ]
+      }
+    },
+    "people": {
+      "id": "3f00c035-df2b-4887-8384-3fb4fc5d5963",
+      "title": "Loopster | People | US 10",
+      "autoplay": false,
+      "columns": [
+        {
+          "id": "name",
+          "header": "Full Name",
+          "order": 0,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_HQ7GXKZIGl",
+          "header": "First Name",
+          "order": 1,
+          "type": "reference",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_qXwMLGKVRr",
+          "header": "Last Name",
+          "order": 2,
+          "type": "reference",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_433e8945de0e",
+          "header": "Company",
+          "order": 3,
+          "type": "manual",
+          "dataShape": "text",
+          "description": "Matched company from the company id; scoring remains on Companies."
+        },
+        {
+          "id": "col_qqE9lpSItX",
+          "header": "Normalized Comoany Name",
+          "order": 4,
+          "type": "task",
+          "dataShape": "text",
+          "description": null,
+          "taskConfig": {
+            "formula": {
+              "expression": "isPresent(@{col_433e8945de0e}) ? _.startCase(_.toLower(@{col_433e8945de0e}.replace(/\\bconsulting\\b|\\ba\\s*2[×x]\\s*company\\b/gi, \"\").trim())) : null",
+              "description": "Normalize company name, remove consulting, a 2x company from the names"
+            },
+            "taskType": "formula"
+          },
+          "dependencies": [
+            {
+              "columnId": "col_433e8945de0e",
+              "required": true
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "header": "Title",
+          "order": 5,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "email",
+          "header": "Email",
+          "order": 6,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_linkedin_url",
+          "header": "LinkedIn",
+          "order": 7,
+          "type": "manual",
+          "dataShape": "url",
+          "description": null
+        },
+        {
+          "id": "col_email_verdict",
+          "header": "Email status",
+          "order": 8,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_17c01c1a8dd9",
+          "header": "Email 1 subject",
+          "order": 9,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null,
+          "dependencies": []
+        },
+        {
+          "id": "col_9bd50d981098",
+          "header": "Email 1",
+          "order": 10,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null,
+          "dependencies": []
+        },
+        {
+          "id": "col_64df9f84df09",
+          "header": "Follow-up 1 subject",
+          "order": 11,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_8acadaf32e2b",
+          "header": "Follow-up 1",
+          "order": 12,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_8a250bdcacaa",
+          "header": "Follow-up 2 subject",
+          "order": 13,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_b09f5fcaa15e",
+          "header": "Follow-up 2",
+          "order": 14,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_person_id",
+          "header": "person id",
+          "order": 15,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_company_id",
+          "header": "company id",
+          "order": 16,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_role_source_url",
+          "header": "role source url",
+          "order": 17,
+          "type": "manual",
+          "dataShape": "url",
+          "description": null
+        },
+        {
+          "id": "col_email_find_provider",
+          "header": "email find provider",
+          "order": 18,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_email_verify_provider",
+          "header": "email verify provider",
+          "order": 19,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_email_domain_matches_requested",
+          "header": "email domain matches requested",
+          "order": 20,
+          "type": "manual",
+          "dataShape": "boolean",
+          "description": null
+        },
+        {
+          "id": "col_domain_note",
+          "header": "domain note",
+          "order": 21,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_call_id",
+          "header": "call id",
+          "order": 22,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_verified_on",
+          "header": "verified on",
+          "order": 23,
+          "type": "manual",
+          "dataShape": "date",
+          "description": null
+        },
+        {
+          "id": "col_outreach_clearance",
+          "header": "outreach clearance",
+          "order": 24,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_e65bf602fc80",
+          "header": "outreach id",
+          "order": 25,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_44d175e00dc9",
+          "header": "followups",
+          "order": 26,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_05dfa9b9ecd9",
+          "header": "source refs",
+          "order": 27,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_173a9e6f2f03",
+          "header": "sender note",
+          "order": 28,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_82dc1f909faf",
+          "header": "evidence caution",
+          "order": 29,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_ce2d777ebcae",
+          "header": "recommended approach",
+          "order": 30,
+          "type": "manual",
+          "dataShape": "text",
+          "description": null
+        },
+        {
+          "id": "col_Ur75dEpt34",
+          "header": "Formula",
+          "order": 31,
+          "type": "task",
+          "dataShape": "text",
+          "description": null,
+          "taskConfig": {
+            "formula": {
+              "expression": "(() => { const parts = String(@{name} ?? \"\").match(/\\S+/g) ?? []; if (parts.length === 0) return { first_name: \"\", last_name: \"\" }; const hasHonorific = /^(?:Dr\\.?|Mr\\.?|Mrs\\.?|Ms\\.?|Miss|Prof\\.?|Professor|Rev\\.?|Reverend|Hon\\.?|Sir|Dame)$/i.test(parts[0]) && parts.length > 1; const firstCount = hasHonorific ? 2 : 1; return { first_name: parts.slice(0, firstCount).join(\" \"), last_name: parts.slice(firstCount).join(\" \") }; })()",
+              "description": "<TASK>\nSplit the full name @{name} into a first name and last name.\n</TASK>\n\n<OUTPUT_FORMAT>\nReturn a JSON object with exactly two keys:\n\n{\"first_name\": \"Abbas\", \"last_name\": \"Somji\"}\n\n- \"first_name\": the first word of the full name\n- \"last_name\": everything after the first word (handles compound last names like \"van der Berg\")\n- If only one name is present, set \"last_name\" to \"\"\n- If the field is empty, return {\"first_name\": \"\", \"last_name\": \"\"}\n</OUTPUT_FORMAT>\n\n<WARNINGS>\n- Do not infer or guess missing name parts — only use what is in @{name}\n- Preserve original capitalization and spelling exactly\n- Do not strip honorifics (e.g. \"Dr. Sarah Jones\" → first_name: \"Dr. Sarah\", last_name: \"Jones\") — treat the input as-is\n</WARNINGS>"
+            },
+            "taskType": "formula"
+          },
+          "dependencies": [
+            {
+              "columnId": "name",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "7f5225d5-0986-4fe5-8254-aca3271eea42",
+          "isDefault": true,
+          "name": "People and emails",
+          "order": 1,
+          "sorting": [
+            {
+              "id": "col_433e8945de0e",
+              "desc": false
+            }
+          ],
+          "columnVisibility": {
+            "name": true,
+            "email": true,
+            "title": true,
+            "col_call_id": false,
+            "col_person_id": false,
+            "col_HQ7GXKZIGl": true,
+            "col_Ur75dEpt34": false,
+            "col_company_id": false,
+            "col_qXwMLGKVRr": true,
+            "col_qqE9lpSItX": true,
+            "col_domain_note": false,
+            "col_verified_on": false,
+            "col_05dfa9b9ecd9": false,
+            "col_173a9e6f2f03": false,
+            "col_17c01c1a8dd9": true,
+            "col_3ab07efa81ac": true,
+            "col_433e8945de0e": true,
+            "col_44d175e00dc9": false,
+            "col_64df9f84df09": true,
+            "col_82dc1f909faf": false,
+            "col_8a250bdcacaa": true,
+            "col_8acadaf32e2b": true,
+            "col_9bd50d981098": true,
+            "col_b09f5fcaa15e": true,
+            "col_ce2d777ebcae": false,
+            "col_e65bf602fc80": false,
+            "col_linkedin_url": true,
+            "col_email_verdict": true,
+            "col_role_source_url": false,
+            "col_outreach_clearance": false,
+            "col_email_find_provider": false,
+            "col_email_verify_provider": false,
+            "col_email_domain_matches_requested": false
+          },
+          "pinnedColumnIds": [
+            "name"
+          ]
+        }
+      ],
+      "main": {
+        "filters": [],
+        "filterJoinOperator": "and",
+        "sorting": [
+          {
+            "id": "col_433e8945de0e",
+            "desc": false
+          }
+        ],
+        "columnVisibility": {
+          "__rowCreatedAt__": false,
+          "__rowUpdatedAt__": false,
+          "name": true,
+          "col_HQ7GXKZIGl": true,
+          "col_qXwMLGKVRr": true,
+          "col_433e8945de0e": true,
+          "col_qqE9lpSItX": true,
+          "title": true,
+          "email": true,
+          "col_linkedin_url": true,
+          "col_email_verdict": true,
+          "col_17c01c1a8dd9": true,
+          "col_9bd50d981098": true,
+          "col_64df9f84df09": true,
+          "col_8acadaf32e2b": true,
+          "col_8a250bdcacaa": true,
+          "col_b09f5fcaa15e": true,
+          "col_person_id": false,
+          "col_company_id": false,
+          "col_role_source_url": false,
+          "col_email_find_provider": false,
+          "col_email_verify_provider": false,
+          "col_email_domain_matches_requested": false,
+          "col_domain_note": false,
+          "col_call_id": false,
+          "col_verified_on": false,
+          "col_outreach_clearance": false,
+          "col_e65bf602fc80": false,
+          "col_44d175e00dc9": false,
+          "col_05dfa9b9ecd9": false,
+          "col_173a9e6f2f03": false,
+          "col_82dc1f909faf": false,
+          "col_ce2d777ebcae": false,
+          "col_Ur75dEpt34": true
+        },
+        "pinnedColumnIds": [
+          "name",
+          "col_433e8945de0e"
+        ]
+      }
+    }
+  }
+}

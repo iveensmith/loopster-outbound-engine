@@ -9,7 +9,7 @@ This is the user's requested transparent ranking of the ten US agency prospects.
 | US fit /5 | 5 | 5 = US company base/HQ supported; 0 = not established or non-US. |
 | Size fit /15 | 15 | 15 = 11–50 employees (4/5 public customer profiles); 12 = 2–10 or provider band 1–10 with multi-person agency evidence; 8 = 51–200; 3 = 201–500; 0 = unknown, solo or >500. Bands are a small-sample hypothesis, not a published Loopster customer distribution. |
 | Outbound fit /15 | 15 | 15 = managed outbound/leadgen specialist; 10 = mixed GTM/engineering/marketing agency delivering outbound; 0 = no supported outbound motion. |
-| Enrichment /10 | 10 | 10 = explicit recurring list enrichment/research delivery; 5 = phone-led prospecting with weaker explicit enrichment evidence; 0 = not established. |
+| Prospect data work /10 | 10 | 10 = explicitly finds/checks/adds prospect data regularly for client lists; 5 = weaker evidence; 0 = not established. This measures service fit, not accuracy of enriched data. |
 | Client delivery /5 | 5 | 5 = recurring managed client campaigns or delivery; 0 = not established. |
 | Stack fit /5 | 5 | 5 = own delivery page/job/current operator evidence of compatible GTM data/automation tools; 3 = dated firsthand historical use only; 0 = no reliable evidence. Logos/recommendations alone do not qualify. |
 | Tool mentions /5 | 5 | 5 = attributable founder/company public discussion of a named outbound tool, whether praise, neutral or criticism; 0 = no attributable mention. Not an intent score; no 30-day gate. |
@@ -20,7 +20,7 @@ This is the user's requested transparent ranking of the ten US agency prospects.
 | New GTM team 30d /5 | 5 | 5 = explicit dated new GTM/engineering team formation in window; 0 = not verified. Existing team or vacancies alone do not qualify. |
 | Verified buyer /5 | 5 | 5 = sourced relevant founder/leader with provider-found and separately verifier-valid company-domain email as of 2 Dec; 0 otherwise. |
 
-**Total: 100.** The Loopster formula sums the 13 numeric columns. Scoring columns occupy the final 14 table positions, including total. The default Compact scores view shows company context followed by these numbers, sorted by total descending. Legacy packed components and preview totals are hidden, with research retained in a separate view.
+**Total: 100.** The Loopster formula sums the 13 numeric columns. The 13 numeric score columns are followed by Total score /100 and Priority. Priority is immediately after total and is formula-derived: High 70–100, Medium 50–69, Low 0–49. High means review first, Medium validate/research further, Low park; none establishes buying intent or sending clearance. The default Compact scores view shows company context followed by these numbers, sorted by total descending. Legacy packed components and preview totals are hidden, with research retained in a separate view.
 
 ## Employee-size benchmark
 
@@ -42,15 +42,15 @@ Scored on 3 December; hiring/contact/stack evidence was checked on 2 December. T
 
 ## Totals
 
-| Company | Total /100 |
-|---|---:|
-| Beanstalk Consulting | 70 |
-| Leadbird | 70 |
-| The Kiln, a 2X company | 65 |
-| LevelUp Leads | 63 |
-| OutboundView | 63 |
-| demandDrive | 63 |
-| BuyerSight | 62 |
-| FullFunnel | 60 |
-| Astra GTM | 57 |
-| SalesRoads | 56 |
+| Company | Total /100 | Priority |
+|---|---:|---|
+| Beanstalk Consulting | 70 | High |
+| Leadbird | 70 | High |
+| The Kiln, a 2X company | 65 | Medium |
+| LevelUp Leads | 63 | Medium |
+| OutboundView | 63 | Medium |
+| demandDrive | 63 | Medium |
+| BuyerSight | 62 | Medium |
+| FullFunnel | 60 | Medium |
+| Astra GTM | 57 | Medium |
+| SalesRoads | 56 | Medium |

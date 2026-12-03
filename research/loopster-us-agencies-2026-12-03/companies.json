@@ -1,7 +1,6 @@
 {
   "exported_on": "2026-12-03",
   "table": "Loopster | Companies | US 10",
-  "score_version": "Transparent 100-point model, 13 numeric criteria; supersedes preview-fit score.",
   "records": [
     {
       "company id": "US01",
@@ -51,7 +50,7 @@
       "US fit /5": "5",
       "Size fit /15": "12",
       "Outbound fit /15": "10",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -61,7 +60,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "57"
+      "Total score /100": "57",
+      "Priority": "Medium"
     },
     {
       "company id": "US02",
@@ -111,7 +111,7 @@
       "US fit /5": "5",
       "Size fit /15": "15",
       "Outbound fit /15": "15",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -121,7 +121,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "70"
+      "Total score /100": "70",
+      "Priority": "High"
     },
     {
       "company id": "US03",
@@ -171,7 +172,7 @@
       "US fit /5": "5",
       "Size fit /15": "12",
       "Outbound fit /15": "15",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -181,7 +182,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "62"
+      "Total score /100": "62",
+      "Priority": "Medium"
     },
     {
       "company id": "US04",
@@ -231,7 +233,7 @@
       "US fit /5": "5",
       "Size fit /15": "15",
       "Outbound fit /15": "15",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -241,7 +243,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "70"
+      "Total score /100": "70",
+      "Priority": "High"
     },
     {
       "company id": "US05",
@@ -291,7 +294,7 @@
       "US fit /5": "5",
       "Size fit /15": "8",
       "Outbound fit /15": "15",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -301,7 +304,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "63"
+      "Total score /100": "63",
+      "Priority": "Medium"
     },
     {
       "company id": "US06",
@@ -351,7 +355,7 @@
       "US fit /5": "5",
       "Size fit /15": "15",
       "Outbound fit /15": "10",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -361,7 +365,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "60"
+      "Total score /100": "60",
+      "Priority": "Medium"
     },
     {
       "company id": "US07",
@@ -411,7 +416,7 @@
       "US fit /5": "5",
       "Size fit /15": "15",
       "Outbound fit /15": "10",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -421,7 +426,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "65"
+      "Total score /100": "65",
+      "Priority": "Medium"
     },
     {
       "company id": "US08",
@@ -471,7 +477,7 @@
       "US fit /5": "5",
       "Size fit /15": "15",
       "Outbound fit /15": "15",
-      "Enrichment /10": "5",
+      "Prospect data work /10": "5",
       "Client delivery /5": "5",
       "Stack fit /5": "3",
       "Tool mentions /5": "5",
@@ -481,7 +487,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "63"
+      "Total score /100": "63",
+      "Priority": "Medium"
     },
     {
       "company id": "US09",
@@ -531,7 +538,7 @@
       "US fit /5": "5",
       "Size fit /15": "8",
       "Outbound fit /15": "15",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "3",
       "Tool mentions /5": "5",
@@ -541,7 +548,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "56"
+      "Total score /100": "56",
+      "Priority": "Medium"
     },
     {
       "company id": "US10",
@@ -591,7 +599,7 @@
       "US fit /5": "5",
       "Size fit /15": "3",
       "Outbound fit /15": "10",
-      "Enrichment /10": "10",
+      "Prospect data work /10": "10",
       "Client delivery /5": "5",
       "Stack fit /5": "5",
       "Tool mentions /5": "5",
@@ -601,7 +609,8 @@
       "Recent hires 30d /10": "0",
       "New GTM team 30d /5": "0",
       "Verified buyer /5": "5",
-      "Total score /100": "63"
+      "Total score /100": "63",
+      "Priority": "Medium"
     }
   ]
 }

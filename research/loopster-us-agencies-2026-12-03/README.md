@@ -5,14 +5,15 @@ Final user-requested export of the ten-prospect Loopster workbook. Companies con
 ## Files
 
 - companies.json — 10 account records, research sources, individual score columns and formula total; superseded packed components omitted.
-- people.json — 10 provider-found, separately verifier-valid contacts and current email drafts/follow-ups. Verification date: 2 December 2026.
+- people.json — latest live export of 10 verified contacts with separate subject/body fields for all three touches. Verification date: 2 December 2026.
 - scores.json — compact flat numeric score export, maxima and qualification rules.
 - scoring-rubric.md — the custom 100-point model and evidence boundaries.
 - customer-size-benchmarks.json — five Loopster public testimonial companies, size sources and the Scalantec discrepancy.
 - founder-evidence.md — LinkedIn, website and podcast checks, including counterevidence.
 - hiring-stack-signals.json / .md — 2 December research snapshot and scoped technology/hiring findings.
 - signal-rules.json — Boolean qualification definitions for that snapshot.
-- outreach.json / .md — final reviewed copy, with four first touches revised for stronger signal/stack fit.
+- outreach.json / .md — latest user-approved style: nine Clay-specific sequences and the OutboundView ZoomInfo sequence, with named subjects for both follow-ups.
+- table-layouts.json — current ordered columns, descriptions, formulas, default views and visibility for both tables.
 
 ## Live workbook
 
@@ -22,7 +23,7 @@ Companies table: dda2b4df-8cd7-47fa-9e10-bbf3cd54bc45
 
 People table: 3f00c035-df2b-4887-8384-3fb4fc5d5963
 
-Companies opens on Compact scores, sorted by Total score /100, with the company name pinned. The 13 numeric criteria and formula total are the final 14 columns. Research and sources retains detailed evidence; old preview totals/components are hidden rather than erased. No third combined scoring/outreach table exists.
+Companies opens on Compact scores, sorted by Total score /100, with the company name pinned. The 13 numeric criteria are followed by the formula total and the automatic High/Medium/Low priority label. The former Enrichment score is now Prospect data work /10 with a plain-language definition. Research and sources retains detailed evidence; old preview totals/components are hidden rather than erased. No third combined scoring/outreach table exists. People opens on People and emails, with Full Name and Company pinned and contact details followed by separate subjects/bodies for all three emails. The latest live export also preserves the user's First Name, Last Name, company-normalization and formula helper columns. Current column order, formulas and visibility are captured in table-layouts.json.
 
 ## Status and validation
 
